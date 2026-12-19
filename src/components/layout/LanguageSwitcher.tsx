@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { LOCALE_LABELS, LOCALES } from "@/i18n/locales";
+import { cn } from "@/lib/cn";
 
 /** EN | ქა toggle. Keeps you on the same page and only swaps the language part of the URL. */
 export function LanguageSwitcher() {
@@ -17,7 +18,7 @@ export function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t("label")}
-      className="flex rounded-lg border border-zinc-200 p-0.5 text-sm dark:border-zinc-800"
+      className="border-line flex rounded-2xl border-2 bg-white p-1 text-sm"
     >
       {LOCALES.map((option) => {
         const isActive = option === locale;
@@ -30,11 +31,10 @@ export function LanguageSwitcher() {
             aria-pressed={isActive}
             disabled={isPending}
             onClick={() => startTransition(() => router.replace(pathname, { locale: option }))}
-            className={`rounded-md px-2.5 py-1 font-medium transition ${
-              isActive
-                ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
-                : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-            }`}
+            className={cn(
+              "rounded-xl px-3 py-1 font-extrabold transition",
+              isActive ? "bg-ink text-white" : "text-ink-soft hover:bg-flame-100 hover:text-ink",
+            )}
           >
             {LOCALE_LABELS[option].short}
           </button>

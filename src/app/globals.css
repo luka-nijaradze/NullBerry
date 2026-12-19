@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * CodeStreak design tokens.
+ * Tailwind v4 turns each --color-* / --font-* / --animate-* below into utility classes,
+ * e.g. --color-flame-500 → bg-flame-500, text-flame-500, border-flame-500.
+ * Changing a colour here changes it everywhere.
+ */
+@theme {
+  /* Base */
+  --color-cream: #fff8ee;
+  --color-ink: #2b2340;
+  --color-ink-soft: #6b6485;
+  --color-line: #ecdfcc;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  /* Geist for Latin letters; Noto Sans Georgian fills in the Georgian ones. */
-  --font-sans: var(--font-geist-sans), var(--font-georgian), ui-sans-serif, system-ui, sans-serif;
+  /* Brand: the flame */
+  --color-flame-100: #ffe8d6;
+  --color-flame-300: #ffb36b;
+  --color-flame-500: #ff7a1a;
+  --color-flame-600: #ef6407;
+  --color-flame-700: #c24a00;
+
+  /* Sunny yellow: XP and rewards */
+  --color-sun-100: #fff4cc;
+  --color-sun-400: #ffc93c;
+  --color-sun-600: #d99e00;
+
+  /* One colour per course section (plus a darker shade for chunky 3D edges) */
+  --color-html: #ff6b4a;
+  --color-html-dark: #d34528;
+  --color-html-light: #ffe3dc;
+  --color-css: #3ba7ff;
+  --color-css-dark: #1a7ed4;
+  --color-css-light: #dcefff;
+  --color-js: #ffc93c;
+  --color-js-dark: #d99e00;
+  --color-js-light: #fff4cc;
+
+  /* Feedback */
+  --color-leaf: #3dd68c;
+  --color-leaf-dark: #22a867;
+  --color-leaf-light: #dcf8ea;
+  --color-berry: #ff5c7a;
+  --color-berry-dark: #d63a59;
+  --color-berry-light: #ffe0e6;
+
+  /* Nunito: rounded and friendly. Georgian letters fall back to Noto Sans Georgian. */
+  --font-sans: var(--font-nunito), var(--font-georgian), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Animations */
+  --animate-flicker: flicker 1.6s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+
+  @keyframes flicker {
+    0%,
+    100% {
+      transform: scale(1, 1) skewX(0deg);
+    }
+    33% {
+      transform: scale(0.97, 1.04) skewX(-2deg);
+    }
+    66% {
+      transform: scale(1.02, 0.98) skewX(2deg);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-6deg);
+    }
+    75% {
+      transform: rotate(6deg);
+    }
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background-color: var(--color-cream);
+  /* Soft dotted "notebook" background */
+  background-image: radial-gradient(rgb(43 35 64 / 0.07) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  color: var(--color-ink);
+}
+
+/* Respect people who turn off animations in their OS settings. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

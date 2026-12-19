@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans_Georgian } from "next/font/google";
+import { Geist_Mono, Noto_Sans_Georgian, Nunito } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -8,9 +8,9 @@ import { isLocale } from "@/i18n/locales";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-// Geist has no Georgian letters. The browser uses this font only for the characters Geist is missing.
+// Nunito has no Georgian letters. The browser uses this font only for the characters Nunito is missing.
 const notoGeorgian = Noto_Sans_Georgian({ variable: "--font-georgian", subsets: ["georgian"] });
 
 // Build both language versions of every page ahead of time (static HTML = fast).
@@ -39,7 +39,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} ${notoGeorgian.variable} h-full antialiased`}
+      className={`${nunito.variable} ${geistMono.variable} ${notoGeorgian.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

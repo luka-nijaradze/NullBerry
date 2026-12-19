@@ -15,16 +15,49 @@
     "subtitle": "Short lessons, real code in your browser, and a streak that keeps you coming back.",
     "cta": "See the course",
     "sectionsTitle": "What you'll learn",
-    "lessonCount": "{count, plural, =0 {Coming soon} one {# lesson} other {# lessons}}"
+    "lessonCount": "{count, plural, =0 {Coming soon} one {# lesson} other {# lessons}}",
+    "secondaryCta": "How it works",
+    "demo": {
+      "streak": "{count}-day streak",
+      "level": "Level {level}",
+      "dailyGoal": "Daily goal"
+    },
+    "howTitle": "How it works",
+    "steps": {
+      "learn": {
+        "title": "Read a tiny lesson",
+        "text": "Two minutes of explanation. No fluff."
+      },
+      "code": {
+        "title": "Write real code",
+        "text": "Type in the editor and watch the preview update live."
+      },
+      "streak": {
+        "title": "Keep the flame alive",
+        "text": "Earn XP, level up, and don't break your streak!"
+      }
+    }
   },
   "Sections": {
-    "html": { "name": "HTML", "description": "The structure of every web page." },
-    "css": { "name": "CSS", "description": "Colors, layout and style." },
-    "js": { "name": "JavaScript", "description": "Make pages think and react." }
+    "html": {
+      "name": "HTML",
+      "description": "The structure of every web page."
+    },
+    "css": {
+      "name": "CSS",
+      "description": "Colors, layout and style."
+    },
+    "js": {
+      "name": "JavaScript",
+      "description": "Make pages think and react."
+    }
   },
   "NotFound": {
     "title": "Page not found",
     "description": "This page doesn't exist, or it moved.",
     "back": "Back to home"
+  },
+  "Mascot": {
+    "label": "Sparky, the CodeStreak flame"
   }
 }

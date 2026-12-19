@@ -1,10 +1,14 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getLessonsBySection, SECTIONS } from "@/lib/content";
-import { isLocale } from "@/i18n/locales";
 import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FlameMascot } from "@/components/mascot/FlameMascot";
+import { Badge, buttonStyles, Card, ProgressBar } from "@/components/ui";
+import { isLocale } from "@/i18n/locales";
+import { cn } from "@/lib/cn";
+import { getLessonsBySection, SECTIONS } from "@/lib/content";
+import { sectionStyles } from "@/lib/section-styles";
 
-// Temporary landing page: proves translations, plural rules and lesson data work together.
-// The designed landing page comes in the polish step.
+const STEPS = ["learn", "code", "streak"] as const;
+
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -12,41 +16,96 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   const t = await getTranslations("Home");
   const tSections = await getTranslations("Sections");
+  const tMascot = await getTranslations("Mascot");
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-12 px-6 py-16">
-      <section className="flex flex-col items-center gap-4 text-center">
-        <span className="rounded-full bg-orange-100 px-3 py-1 text-sm font-medium text-orange-700 dark:bg-orange-950 dark:text-orange-300">
-          {t("badge")}
-        </span>
-        <h1 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">{t("title")}</h1>
-        <p className="max-w-xl text-lg text-zinc-600 dark:text-zinc-400">{t("subtitle")}</p>
-        <a
-          href="#sections"
-          className="mt-2 rounded-xl bg-orange-500 px-5 py-3 font-semibold text-white transition hover:bg-orange-600"
-        >
-          {t("cta")}
-        </a>
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-20 px-5 py-12 sm:py-20">
+      {/* Hero */}
+      <section className="grid items-center gap-12 md:grid-cols-[1.2fr_1fr]">
+        <div className="flex flex-col items-start gap-5">
+          <Badge tone="flame">{t("badge")}</Badge>
+          <h1 className="text-4xl leading-tight font-black tracking-tight sm:text-6xl">
+            {t("title")}
+          </h1>
+          <p className="text-ink-soft max-w-lg text-lg sm:text-xl">{t("subtitle")}</p>
+          <div className="mt-2 flex flex-wrap gap-4">
+            <a href="#sections" className={buttonStyles({ size: "lg" })}>
+              {t("cta")}
+            </a>
+            <a href="#how" className={buttonStyles({ variant: "secondary", size: "lg" })}>
+              {t("secondaryCta")}
+            </a>
+          </div>
+        </div>
+
+        {/* A little preview of the game: mascot + streak card (example numbers) */}
+        <div className="relative mx-auto flex w-full max-w-sm flex-col items-center">
+          <div className="animate-float">
+            <FlameMascot mood="excited" size={150} label={tMascot("label")} />
+          </div>
+          <Card className="animate-pop -mt-4 w-full rotate-2">
+            <div className="flex items-center justify-between">
+              <span className="text-flame-600 text-2xl font-black">
+                🔥 {t("demo.streak", { count: 7 })}
+              </span>
+              <Badge tone="sun">{t("demo.level", { level: 4 })}</Badge>
+            </div>
+            <p className="text-ink-soft mt-4 mb-2 text-sm font-bold">{t("demo.dailyGoal")}</p>
+            <ProgressBar value={0.65} label={t("demo.dailyGoal")} />
+          </Card>
+        </div>
       </section>
 
-      <section id="sections" className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold">{t("sectionsTitle")}</h2>
-        <ul className="grid gap-4 sm:grid-cols-3">
-          {SECTIONS.map((section) => (
-            <li
-              key={section}
-              className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800"
-            >
-              <h3 className="text-lg font-semibold">{tSections(`${section}.name`)}</h3>
-              <p className="mt-1 text-zinc-600 dark:text-zinc-400">
-                {tSections(`${section}.description`)}
-              </p>
-              <p className="mt-3 text-sm font-medium text-orange-600 dark:text-orange-400">
-                {t("lessonCount", { count: getLessonsBySection(section).length })}
-              </p>
+      {/* Course sections */}
+      <section id="sections" className="flex scroll-mt-24 flex-col gap-6">
+        <h2 className="text-3xl font-black">{t("sectionsTitle")}</h2>
+        <ul className="grid gap-6 sm:grid-cols-3">
+          {SECTIONS.map((section) => {
+            const style = sectionStyles[section];
+            return (
+              <li
+                key={section}
+                className={cn(
+                  "rounded-3xl border-2 bg-white p-6 transition hover:-translate-y-1",
+                  style.card,
+                )}
+              >
+                <span
+                  className={cn(
+                    "inline-flex h-12 min-w-12 items-center justify-center rounded-2xl px-2 font-mono text-lg font-bold",
+                    style.icon,
+                  )}
+                  aria-hidden
+                >
+                  {style.glyph}
+                </span>
+                <h3 className="mt-4 text-2xl font-black">{tSections(`${section}.name`)}</h3>
+                <p className="text-ink-soft mt-1">{tSections(`${section}.description`)}</p>
+                <p className={cn("mt-4 text-sm font-extrabold", style.text)}>
+                  {t("lessonCount", { count: getLessonsBySection(section).length })}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* How it works */}
+      <section id="how" className="flex scroll-mt-24 flex-col gap-6">
+        <h2 className="text-3xl font-black">{t("howTitle")}</h2>
+        <ol className="grid gap-6 sm:grid-cols-3">
+          {STEPS.map((step, index) => (
+            <li key={step}>
+              <Card className="h-full">
+                <span className="bg-sun-400 flex h-10 w-10 items-center justify-center rounded-full text-lg font-black">
+                  {index + 1}
+                </span>
+                <h3 className="mt-4 text-xl font-black">{t(`steps.${step}.title`)}</h3>
+                <p className="text-ink-soft mt-1">{t(`steps.${step}.text`)}</p>
+              </Card>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
     </main>
   );
