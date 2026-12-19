@@ -66,6 +66,11 @@ Sign-up, log-in and saved progress need a Supabase project: follow
 | `npm run typecheck` | Type-check with TypeScript |
 | `npm run format`    | Format code with Prettier  |
 
+## How I built it
+
+Built with [Claude Code](https://claude.com/claude-code) as an AI pair-programmer. I designed
+the features, directed the implementation, and reviewed and tested every change.
+
 ## License
 
 © 2026 luka-nijaradze. **All rights reserved.** The code is public to view as a portfolio
