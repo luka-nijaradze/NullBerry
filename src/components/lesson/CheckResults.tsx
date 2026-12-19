@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { BerryMascot } from "@/components/mascot/BerryMascot";
-import { buttonStyles } from "@/components/ui";
+import { buttonStyles, Confetti } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { CheckOutcome, CheckResult } from "@/lib/checker/types";
 import { cn } from "@/lib/cn";
@@ -21,7 +21,8 @@ export function CheckResults({ outcome, xp, nextLessonId }: CheckResultsProps) {
 
   if (outcome.status === "passed") {
     return (
-      <Box tone="leaf">
+      <Box tone="leaf" className="animate-pop relative">
+        <Confetti />
         <div className="flex items-center gap-4">
           <div className="animate-pop shrink-0">
             <BerryMascot mood="excited" size={64} />
@@ -46,7 +47,7 @@ export function CheckResults({ outcome, xp, nextLessonId }: CheckResultsProps) {
   if (outcome.status === "failed") {
     const passed = outcome.results.filter((r) => r.passed).length;
     return (
-      <Box tone="berry">
+      <Box tone="berry" className="animate-wiggle">
         <h2 className="text-berry-dark text-xl font-black">{t("failedTitle")}</h2>
         <p className="text-ink-soft mb-3">
           {t("failedText", { passed, total: outcome.results.length })}
@@ -124,8 +125,19 @@ const boxTones = {
   sun: "border-sun-400 bg-sun-100 shadow-[0_6px_0_var(--color-sun-600)]",
 } as const;
 
-function Box({ tone, children }: { tone: keyof typeof boxTones; children: React.ReactNode }) {
+function Box({
+  tone,
+  className,
+  children,
+}: {
+  tone: keyof typeof boxTones;
+  /** Defaults to the "pop in" animation. */
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className={cn("animate-pop rounded-3xl border-2 p-5", boxTones[tone])}>{children}</div>
+    <div className={cn("rounded-3xl border-2 p-5", boxTones[tone], className ?? "animate-pop")}>
+      {children}
+    </div>
   );
 }

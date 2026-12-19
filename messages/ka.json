@@ -59,7 +59,8 @@
     "back": "მთავარზე დაბრუნება"
   },
   "Mascot": {
-    "label": "ნალი, Nullberry-ის მოცვი"
+    "label": "ნალი, Nullberry-ის მოცვი",
+    "poke": "დააჭირე ნალის!"
   },
   "Lesson": {
     "backToCourse": "კურსი",
@@ -132,5 +133,9 @@
     "greeting": "გამარჯობა, {name}! 👋",
     "comingSoon": "შენი დონე, XP და სერია მალე აქ გამოჩნდება.",
     "startLearning": "სწავლის დაწყება"
+  },
+  "Sound": {
+    "turnOn": "ხმის ჩართვა",
+    "turnOff": "ხმის გამორთვა"
   }
 }

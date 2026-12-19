@@ -6,6 +6,7 @@ import { Button } from "@/components/ui";
 import { toOutcome, type CheckerPayload } from "@/lib/checker/protocol";
 import type { CheckOutcome } from "@/lib/checker/types";
 import type { Check, Exercise } from "@/lib/content/schema";
+import { playSound } from "@/lib/sound/player";
 import { CheckResults } from "./CheckResults";
 import { CodeEditor } from "./CodeEditor";
 import { Preview } from "./Preview";
@@ -47,17 +48,23 @@ export function LessonWorkspace({ exercise, xp, nextLessonId }: LessonWorkspaceP
     setCheckRun({ runId: crypto.randomUUID(), checks: exercise.checks });
   }
 
+  /** Shows the result and plays a matching sound (a happy chime or a friendly "bonk"). */
+  const showOutcome = useCallback((result: CheckOutcome) => {
+    setOutcome(result);
+    playSound(result.status === "passed" ? "success" : "fail");
+  }, []);
+
   const handleCheckerMessage = useCallback(
-    (_runId: string, payload: CheckerPayload) => setOutcome(toOutcome(exercise.checks, payload)),
-    [exercise.checks],
+    (_runId: string, payload: CheckerPayload) => showOutcome(toOutcome(exercise.checks, payload)),
+    [exercise.checks, showOutcome],
   );
 
   // Safety net: never leave the learner stuck on "Checking…".
   useEffect(() => {
     if (!isChecking) return;
-    const timer = setTimeout(() => setOutcome({ status: "timeout" }), CHECK_TIMEOUT_MS);
+    const timer = setTimeout(() => showOutcome({ status: "timeout" }), CHECK_TIMEOUT_MS);
     return () => clearTimeout(timer);
-  }, [isChecking]);
+  }, [isChecking, showOutcome]);
 
   return (
     <div className="flex flex-col gap-4">

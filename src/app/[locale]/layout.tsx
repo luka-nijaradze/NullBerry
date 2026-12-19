@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BackgroundShapes } from "@/components/layout/BackgroundShapes";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SoundEffects } from "@/components/sound/SoundEffects";
 import { isLocale } from "@/i18n/locales";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -44,6 +45,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     >
       <body className="relative isolate flex min-h-full flex-col">
         <BackgroundShapes />
+        <SoundEffects />
         <NextIntlClientProvider>
           <SiteHeader />
           {children}

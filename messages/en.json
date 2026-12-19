@@ -59,7 +59,8 @@
     "back": "Back to home"
   },
   "Mascot": {
-    "label": "Nully the blueberry, the Nullberry mascot"
+    "label": "Nully the blueberry, the Nullberry mascot",
+    "poke": "Poke Nully!"
   },
   "Lesson": {
     "backToCourse": "Course",
@@ -132,5 +133,9 @@
     "greeting": "Hi, {name}! 👋",
     "comingSoon": "Your level, XP and streak will appear here soon.",
     "startLearning": "Start learning"
+  },
+  "Sound": {
+    "turnOn": "Turn sound on",
+    "turnOff": "Turn sound off"
   }
 }

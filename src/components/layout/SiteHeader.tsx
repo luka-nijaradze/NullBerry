@@ -4,6 +4,7 @@ import { BerryMascot } from "@/components/mascot/BerryMascot";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/site";
 import { HeaderAuth } from "./HeaderAuth";
+import { SoundToggle } from "@/components/sound/SoundToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function SiteHeader() {
@@ -26,6 +27,7 @@ export function SiteHeader() {
           <Suspense fallback={<div className="bg-ink/10 h-9 w-32 animate-pulse rounded-xl" />}>
             <HeaderAuth />
           </Suspense>
+          <SoundToggle />
           <LanguageSwitcher />
         </div>
       </div>

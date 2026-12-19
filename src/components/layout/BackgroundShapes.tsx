@@ -10,7 +10,7 @@ export function BackgroundShapes() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {/* Big pink berry blob, top left */}
-      <Shape className="-top-16 -left-20 w-56 rotate-12 sm:w-72">
+      <Shape className="-top-16 -left-20 w-56 rotate-12 sm:w-72" motion="animate-float-slow">
         <svg viewBox="0 0 200 200">
           <path
             d="M100 18c34 0 74 22 80 62s-14 92-62 102S20 166 18 114 52 18 100 18Z"
@@ -21,7 +21,10 @@ export function BackgroundShapes() {
       </Shape>
 
       {/* Blue { } sticker, top right */}
-      <Shape className="top-24 -right-6 hidden w-44 -rotate-12 xl:block">
+      <Shape
+        className="top-24 -right-6 hidden w-44 -rotate-12 xl:block"
+        motion="animate-float [animation-delay:-1s]"
+      >
         <svg viewBox="0 0 160 120">
           <rect x="8" y="14" width="144" height="98" rx="26" fill="#1a7ed4" />
           <rect x="8" y="6" width="144" height="98" rx="26" fill="#3ba7ff" />
@@ -40,7 +43,10 @@ export function BackgroundShapes() {
       </Shape>
 
       {/* Orange </> circle, bottom right */}
-      <Shape className="-right-10 -bottom-10 w-44 rotate-6 sm:w-60">
+      <Shape
+        className="-right-10 -bottom-10 w-44 rotate-6 sm:w-60"
+        motion="animate-float-slow [animation-delay:-3s]"
+      >
         <svg viewBox="0 0 160 160">
           <circle cx="80" cy="86" r="72" fill="#c24a00" />
           <circle cx="80" cy="78" r="72" fill="#ff7a1a" />
@@ -59,7 +65,10 @@ export function BackgroundShapes() {
       </Shape>
 
       {/* Yellow star, bottom left */}
-      <Shape className="bottom-16 -left-8 hidden w-40 -rotate-12 xl:block">
+      <Shape
+        className="bottom-16 -left-8 hidden w-40 -rotate-12 xl:block"
+        motion="animate-spin-slow"
+      >
         <svg viewBox="0 0 100 100">
           <path
             d="M50 4l13 29 32 3-24 21 7 31-28-16-28 16 7-31L5 36l32-3Z"
@@ -72,7 +81,10 @@ export function BackgroundShapes() {
       </Shape>
 
       {/* Green squiggle, middle right */}
-      <Shape className="top-1/2 right-6 hidden w-28 xl:block">
+      <Shape
+        className="top-1/2 right-6 hidden w-28 xl:block"
+        motion="animate-float [animation-delay:-2s]"
+      >
         <svg viewBox="0 0 120 40">
           <path
             d="M6 20c12-16 24-16 36 0s24 16 36 0 24-16 36 0"
@@ -85,7 +97,10 @@ export function BackgroundShapes() {
       </Shape>
 
       {/* Purple ring, middle left */}
-      <Shape className="top-[42%] left-8 hidden w-24 xl:block">
+      <Shape
+        className="top-[42%] left-8 hidden w-24 xl:block"
+        motion="animate-float-slow [animation-delay:-4s]"
+      >
         <svg viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="34" fill="none" stroke="#6366f1" strokeWidth="16" />
         </svg>
@@ -99,13 +114,26 @@ export function BackgroundShapes() {
   );
 }
 
-function Shape({ className, children }: { className: string; children: React.ReactNode }) {
-  return <div className={cn("absolute", className)}>{children}</div>;
+/** The outer div places and rotates the shape; the inner one animates it (so they don't clash). */
+function Shape({
+  className,
+  motion,
+  children,
+}: {
+  className: string;
+  motion?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={cn("absolute", className)}>
+      <div className={motion}>{children}</div>
+    </div>
+  );
 }
 
 function Blueberry({ className }: { className: string }) {
   return (
-    <Shape className={className}>
+    <Shape className={className} motion="animate-float [animation-delay:-1.5s]">
       <svg viewBox="0 0 60 64">
         <path d="M32 10c3-7 11-10 18-8-2 7-10 11-18 8Z" fill="#3fbf6f" />
         <circle cx="30" cy="38" r="24" fill="#5b5fd6" />

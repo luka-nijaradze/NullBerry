@@ -32,8 +32,11 @@ export function buttonStyles({
   className,
 }: { variant?: ButtonVariant; size?: ButtonSize; fullWidth?: boolean; className?: string } = {}) {
   return cn(
-    "inline-flex select-none items-center justify-center gap-2 font-extrabold tracking-wide transition",
-    "active:translate-y-[5px] active:shadow-none",
+    "inline-flex select-none items-center justify-center gap-2 font-extrabold tracking-wide",
+    // Springy feel: the slight overshoot curve makes buttons "bounce" into place.
+    "transition duration-150 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+    "hover:-translate-y-0.5 hover:scale-[1.03]",
+    "active:translate-y-[5px] active:scale-[0.97] active:shadow-none",
     "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-css",
     "disabled:pointer-events-none disabled:opacity-50",
     variants[variant],

@@ -10,8 +10,15 @@ type BerryMascotProps = {
   animated?: boolean;
   /** If set, screen readers announce it; otherwise the mascot is decorative. */
   label?: string;
+  /** Where the happy eyes look, from -1 to 1 on each axis (used to follow the mouse). */
+  look?: { x: number; y: number };
+  /** Eyes closed for a moment (happy mood only). */
+  blinking?: boolean;
   className?: string;
 };
+
+/** How far (in SVG units) the pupils can move when looking around. */
+const LOOK_RANGE = 3;
 
 /*
  * "Nully", the blueberry mascot of Nullberry. Drawn as an inline SVG so it's sharp at any size,
@@ -33,9 +40,13 @@ export function BerryMascot({
   size = 96,
   animated = true,
   label,
+  look = { x: 0, y: 0 },
+  blinking = false,
   className,
 }: BerryMascotProps) {
   const c = palettes[mood];
+  const dx = look.x * LOOK_RANGE;
+  const dy = look.y * LOOK_RANGE;
   return (
     <svg
       viewBox="0 0 100 120"
@@ -83,10 +94,19 @@ export function BerryMascot({
 
       {mood === "happy" && (
         <g>
-          <circle cx="38" cy="72" r="5" fill={INK} />
-          <circle cx="62" cy="72" r="5" fill={INK} />
-          <circle cx="39.8" cy="70.2" r="1.7" fill="#fff" />
-          <circle cx="63.8" cy="70.2" r="1.7" fill="#fff" />
+          {blinking ? (
+            <g stroke={INK} strokeWidth="3" strokeLinecap="round">
+              <path d="M33 72H43" />
+              <path d="M57 72H67" />
+            </g>
+          ) : (
+            <g transform={`translate(${dx} ${dy})`}>
+              <circle cx="38" cy="72" r="5" fill={INK} />
+              <circle cx="62" cy="72" r="5" fill={INK} />
+              <circle cx="39.8" cy="70.2" r="1.7" fill="#fff" />
+              <circle cx="63.8" cy="70.2" r="1.7" fill="#fff" />
+            </g>
+          )}
           <path
             d="M43 84Q50 91 57 84"
             stroke={INK}
