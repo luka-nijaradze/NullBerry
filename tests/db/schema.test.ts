@@ -44,11 +44,10 @@ describe("row level security", () => {
     expect(rows.map((r) => r.id)).toEqual([alice]);
   });
 
-  it("shows nothing to visitors who aren't signed in", async () => {
-    const rows = await as(db, "anon", null, async (tx) => {
-      return (await tx.query("select * from profiles")).rows;
-    });
-    expect(rows).toEqual([]);
+  it("gives visitors who aren't signed in no access at all", async () => {
+    await expect(as(db, "anon", null, (tx) => tx.query("select * from profiles"))).rejects.toThrow(
+      /permission denied/,
+    );
   });
 
   it("lets a user change their settings", async () => {

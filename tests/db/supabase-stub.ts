@@ -7,7 +7,7 @@ import { PGlite, type Transaction } from "@electric-sql/pglite";
  * migration SQL can run in PGlite (Postgres compiled to WebAssembly) inside Vitest:
  *   - the roles Supabase uses for API requests: anon, authenticated, service_role
  *   - auth.users and auth.uid() (who is making the request)
- *   - Supabase's default table grants (RLS then narrows them down)
+ *   - no automatic table grants (the migration grants exactly what it needs)
  */
 const SUPABASE_STUB = `
   create role anon nologin;
@@ -26,8 +26,8 @@ const SUPABASE_STUB = `
   $$;
 
   grant usage on schema public, auth to anon, authenticated, service_role;
-  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-  alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+  -- Like a Supabase project with "Grant API access to new tables automatically" turned OFF:
+  -- no default table grants, so the migration must grant everything it needs itself.
 `;
 
 const MIGRATIONS_DIR = join(import.meta.dirname, "../../supabase/migrations");

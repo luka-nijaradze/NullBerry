@@ -111,15 +111,28 @@ create policy "Users can read their own activity"
   on public.daily_activity for select to authenticated
   using ((select auth.uid()) = user_id);
 
--- The UPDATE policy above says WHICH ROWS; these grants say WHICH COLUMNS.
--- Users may change their settings, but not total_xp, streaks or dates.
-revoke update on public.profiles from authenticated, anon;
+-- ---------------------------------------------------------------------------
+-- Table permissions ("grants"), spelled out explicitly.
+-- Newer Supabase projects can be created WITHOUT automatic API access to new tables,
+-- so we don't rely on defaults: start from nothing, then grant exactly what's needed.
+-- Grants say WHICH TABLES/COLUMNS a role may touch; the RLS policies above say WHICH ROWS.
+-- ---------------------------------------------------------------------------
+revoke all on public.profiles, public.lesson_completions, public.daily_activity
+  from anon, authenticated;
+
+-- Visitors who aren't signed in (anon) get nothing at all.
+
+-- Signed-in users can read their own rows (RLS filters to their own)…
+grant select on public.profiles, public.lesson_completions, public.daily_activity
+  to authenticated;
+-- …and change their settings, but never total_xp, streaks or dates.
 grant update (display_name, locale, timezone, daily_goal_xp) on public.profiles to authenticated;
 
--- No insert/update/delete policies on completions or activity: only the server
--- (service role, which bypasses RLS) writes those.
-revoke insert, update, delete on public.lesson_completions from authenticated, anon;
-revoke insert, update, delete on public.daily_activity from authenticated, anon;
+-- No insert/update/delete for users on completions or activity: only the server
+-- (service role, which bypasses RLS) writes those, e.g. when awarding XP.
+grant select, insert, update, delete
+  on public.profiles, public.lesson_completions, public.daily_activity
+  to service_role;
 
 -- Helpful index for "what did I complete recently?"
 create index lesson_completions_user_completed_idx
