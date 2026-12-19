@@ -11,17 +11,30 @@
   },
   "Home": {
     "badge": "HTML · CSS · JavaScript",
-    "title": "Learn web development, one day at a time",
-    "subtitle": "Short lessons, real code in your browser, and a streak that keeps you coming back.",
-    "cta": "See the course",
-    "sectionsTitle": "What you'll learn",
-    "lessonCount": "{count, plural, =0 {Coming soon} one {# lesson} other {# lessons}}",
-    "secondaryCta": "How it works",
+    "titleStart": "Learn to build websites,",
+    "titleHighlight": "one lesson a day",
+    "subtitle": "Bite-sized lessons, real code in your browser and a path that unlocks as you go. Keep your streak alive and level up.",
+    "ctaSignup": "Start learning for free",
+    "ctaLogin": "I have an account",
+    "ctaContinue": "Continue learning",
+    "stats": {
+      "lessons": "{count} lessons",
+      "courses": "{count} courses",
+      "languages": "English & Georgian"
+    },
+    "preview": {
+      "start": "Start"
+    },
     "demo": {
       "streak": "{count}-day streak",
       "level": "Level {level}",
       "dailyGoal": "Daily goal"
     },
+    "sectionsTitle": "What you'll learn",
+    "sectionsSubtitle": "Three units, from your first web page to apps that think for themselves.",
+    "unit": "Unit {number}",
+    "lessonCount": "{count, plural, =0 {Coming soon} one {# lesson} other {# lessons}}",
+    "moreLessons": "+ {count} more lessons",
     "howTitle": "How it works",
     "steps": {
       "learn": {
@@ -30,14 +43,18 @@
       },
       "code": {
         "title": "Write real code",
-        "text": "Type in the editor and watch the preview update live."
+        "text": "Type in the editor, watch the preview update live and get instant feedback."
       },
       "streak": {
-        "title": "Keep the flame alive",
-        "text": "Earn XP, level up, and don't break your streak!"
+        "title": "Unlock the next step",
+        "text": "Each lesson you pass opens the next one on your path. Earn XP and keep your streak!"
       }
     },
-    "start": "Start"
+    "rewardsTitle": "Level up, dress up",
+    "rewardsText": "Every level unlocks something new for Nully, your blueberry buddy: hats, glasses, skins, plus frames and titles for your profile.",
+    "rewardLevel": "Level {level}",
+    "finalTitle": "Your first lesson takes two minutes",
+    "finalText": "Make an account, open the first bubble on your path and write your first line of HTML."
   },
   "Sections": {
     "html": {
@@ -138,23 +155,20 @@
     "loadError": "We couldn't load your progress. Please refresh the page.",
     "level": "Level {level}",
     "customize": "Customize",
-    "levelTitle": "Level",
     "xpToNext": "XP to level {level}",
-    "xpProgress": "{current} / {total} XP to level {level}",
     "totalXp": "{xp} XP earned in total",
     "streakTitle": "Streak",
     "streakSafe": "Streak safe for today. See you tomorrow!",
     "streakAtRisk": "Finish a lesson today to keep your streak!",
     "streakStart": "Finish a lesson to start a streak.",
-    "longestStreak": "Longest: {days, plural, one {# day} other {# days}}",
     "goalTitle": "Daily goal",
     "goalProgress": "{earned} / {goal} XP today",
-    "courseTitle": "Your course",
-    "lessonsDone": "{done} / {total} lessons",
     "courseComplete": "🎉 You finished every lesson. Amazing work!",
     "nextUnlockTitle": "Next unlock",
     "nextUnlockText": "Reach level {level} to unlock:",
-    "allUnlocked": "You've unlocked everything. Legend! 👑"
+    "allUnlocked": "You've unlocked everything. Legend! 👑",
+    "lessonsTitle": "Lessons",
+    "pathHint": "Finish a lesson to unlock the next one."
   },
   "Sound": {
     "turnOn": "Turn sound on",
@@ -197,5 +211,18 @@
     "levelUp": "Level up! You're now level {level}",
     "unlocked": "New items unlocked:",
     "openWardrobe": "Open wardrobe"
+  },
+  "Path": {
+    "unit": "Unit {number}",
+    "lessonsDone": "{done} / {total} done",
+    "start": "Start",
+    "node": {
+      "done": "{title} (done)",
+      "current": "{title} (start here)",
+      "open": "{title}",
+      "locked": "{title} (locked)"
+    },
+    "trophyEarned": "{section} complete!",
+    "trophyLocked": "Finish every {section} lesson to win this trophy"
   }
 }

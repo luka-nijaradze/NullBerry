@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
 import { canEquip, resolveLoadout, SLOTS, unlocksBetween } from "@/lib/cosmetics/catalog";
-import { getLesson } from "@/lib/content";
+import { getAdjacentLessons, getLesson } from "@/lib/content";
 import { applyLessonCompletion, levelFromXp, type StreakState } from "@/lib/gamification";
 import { createAdminClient, isAdminConfigured } from "@/lib/supabase/admin";
 import { localToday } from "./today";
@@ -102,6 +102,18 @@ export async function completeLesson(
   } as const satisfies CompleteLessonResult;
 
   if (existing) return alreadyDone;
+
+  // Lessons unlock in order: the one before this must be done first (same rule as the path).
+  const { previous } = getAdjacentLessons(lesson.id);
+  if (previous) {
+    const { data: previousDone } = await db
+      .from("lesson_completions")
+      .select("id")
+      .eq("user_id", user.id)
+      .eq("lesson_id", previous.id)
+      .maybeSingle();
+    if (!previousDone) return { status: "error" };
+  }
 
   // The unique (user_id, lesson_id) constraint is the real guard against double XP:
   // if two requests race (double click), only one insert can succeed.

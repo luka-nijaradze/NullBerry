@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LessonMarkdown } from "@/components/lesson/LessonMarkdown";
@@ -15,6 +15,8 @@ import {
   getLessonsBySection,
   localize,
 } from "@/lib/content";
+import { isLessonUnlocked } from "@/lib/progress/path";
+import { getLearnerProgress } from "@/lib/progress/queries";
 
 // Pre-build every lesson page (the [locale] layout adds both languages).
 export function generateStaticParams() {
@@ -49,7 +51,15 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
   if (!isLocale(locale) || !lesson) notFound();
   setRequestLocale(locale);
   // Lessons are for signed-in learners only: visitors go to /login and come back here after.
-  await requireUser(locale, `/${locale}/learn/${lesson.id}`);
+  const user = await requireUser(locale, `/${locale}/learn/${lesson.id}`);
+
+  // Lessons unlock one by one: a locked lesson sends the learner back to their path.
+  // If progress can't be read, don't lock anyone out.
+  const progress = await getLearnerProgress(user.id);
+  const course = getAllLessons().map((l) => l.id);
+  const canOpen = (id: string) =>
+    !progress || isLessonUnlocked(course, progress.completedLessonIds, id);
+  if (!canOpen(lesson.id)) redirect(`/${locale}/dashboard`);
 
   const t = await getTranslations("Lesson");
   const tSections = await getTranslations("Sections");
@@ -62,7 +72,7 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
       {/* Title row */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <Link href="/#sections" className={buttonStyles({ variant: "ghost", size: "sm" })}>
+          <Link href="/dashboard" className={buttonStyles({ variant: "ghost", size: "sm" })}>
             ← {t("backToCourse")}
           </Link>
           <Badge tone={lesson.section}>{tSections(`${lesson.section}.name`)}</Badge>
@@ -114,7 +124,7 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
         ) : (
           <span />
         )}
-        {next && (
+        {next && canOpen(next.id) && (
           <Link href={`/learn/${next.id}`} className={buttonStyles()}>
             {t("next")} →
           </Link>

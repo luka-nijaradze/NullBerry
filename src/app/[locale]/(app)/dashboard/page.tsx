@@ -3,17 +3,18 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { BerryMascot } from "@/components/mascot/BerryMascot";
-import { ProfileCard } from "@/components/profile/ProfileCard";
+import { LearningPath, type PathUnit } from "@/components/path/LearningPath";
+import { CosmeticThumb } from "@/components/profile/CosmeticThumb";
+import { ProfileAvatar } from "@/components/profile/ProfileAvatar";
 import { buttonStyles, Card, ProgressBar } from "@/components/ui";
 import { isLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/lib/auth/session";
-import { getLessonsBySection, SECTIONS } from "@/lib/content";
-import { COSMETICS, nextUnlockLevel } from "@/lib/cosmetics/catalog";
 import { cn } from "@/lib/cn";
+import { getAllLessons, localize, SECTIONS } from "@/lib/content";
+import { COSMETICS, getCosmetic, nextUnlockLevel } from "@/lib/cosmetics/catalog";
+import { getLessonStates } from "@/lib/progress/path";
 import { getLearnerProgress } from "@/lib/progress/queries";
-import { sectionStyles } from "@/lib/section-styles";
-import { CosmeticThumb } from "@/components/profile/CosmeticThumb";
 
 export async function generateMetadata({
   params,
@@ -26,7 +27,7 @@ export async function generateMetadata({
 
 export default function DashboardPage({ params }: PageProps<"/[locale]/dashboard">) {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-5 py-10">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-5 py-8">
       <Suspense fallback={<DashboardSkeleton />}>
         <DashboardContent params={params} />
       </Suspense>
@@ -39,10 +40,9 @@ async function DashboardContent({ params }: Pick<PageProps<"/[locale]/dashboard"
   if (!isLocale(locale)) notFound();
   // Protected: not signed in → redirected to /login?next=/<locale>/dashboard
   const user = await requireUser(locale, `/${locale}/dashboard`);
-  const [progress, t, tSections] = await Promise.all([
+  const [progress, t] = await Promise.all([
     getLearnerProgress(user.id),
     getTranslations({ locale, namespace: "Dashboard" }),
-    getTranslations({ locale, namespace: "Sections" }),
   ]);
 
   if (!progress) {
@@ -55,132 +55,108 @@ async function DashboardContent({ params }: Pick<PageProps<"/[locale]/dashboard"
   }
 
   const { profile, level, loadout, streak, activeToday, dailyGoal, completedLessonIds } = progress;
+
+  // Lessons unlock one at a time, in course order.
+  const allLessons = getAllLessons();
+  const states = getLessonStates(
+    allLessons.map((lesson) => lesson.id),
+    completedLessonIds,
+  );
+  const units: PathUnit[] = SECTIONS.map((section) => ({
+    section,
+    lessons: allLessons
+      .filter((lesson) => lesson.section === section)
+      .map((lesson) => ({
+        id: lesson.id,
+        order: lesson.order,
+        title: localize(lesson.title, locale),
+        state: states.get(lesson.id) ?? "locked",
+      })),
+  }));
+  const currentLesson = allLessons.find((lesson) => states.get(lesson.id) === "current");
+  const doneCount = allLessons.filter((lesson) => states.get(lesson.id) === "done").length;
+
   const upcomingLevel = nextUnlockLevel(level.level);
   const upcomingItems = upcomingLevel
     ? COSMETICS.filter((item) => item.level === upcomingLevel)
     : [];
-
-  // Where to continue: the first lesson in course order that isn't done yet.
-  const sections = SECTIONS.map((section) => {
-    const lessons = getLessonsBySection(section);
-    const done = lessons.filter((lesson) => completedLessonIds.has(lesson.id)).length;
-    return { section, lessons, done };
-  });
-  const nextLesson = sections
-    .flatMap((s) => s.lessons)
-    .find((lesson) => !completedLessonIds.has(lesson.id));
+  const title = getCosmetic(loadout.title);
 
   return (
-    <>
-      <ProfileCard
-        displayName={profile.display_name}
-        loadout={loadout}
-        locale={locale}
-        levelLabel={t("level", { level: level.level })}
-        actions={
-          <Link href="/wardrobe" className={buttonStyles({ variant: "secondary" })}>
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+      {/* Sidebar: on top on phones, on the right on wide screens */}
+      <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:order-last">
+        {/* Mini profile */}
+        <Card className="flex flex-col gap-4">
+          <div className="flex items-center gap-4">
+            <ProfileAvatar loadout={loadout} size={64} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xl font-black">{profile.display_name}</p>
+              {title && (
+                <p className="text-flame-700 truncate text-sm font-extrabold">
+                  {title.name[locale]}
+                </p>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <div className="flex justify-between text-sm font-extrabold">
+              <span>⭐ {t("level", { level: level.level })}</span>
+              <span className="text-ink-soft">
+                {level.xpIntoLevel} / {level.xpForThisLevel} XP
+              </span>
+            </div>
+            <ProgressBar
+              value={level.progress}
+              label={t("xpToNext", { level: level.level + 1 })}
+              tone="sun"
+            />
+          </div>
+          <Link href="/wardrobe" className={buttonStyles({ variant: "secondary", size: "sm" })}>
             👕 {t("customize")}
           </Link>
-        }
-      />
+        </Card>
 
-      {/* Level, streak, daily goal */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="flex flex-col gap-3">
-          <h2 className="text-ink-soft text-sm font-black tracking-wide uppercase">
-            {t("levelTitle")}
-          </h2>
-          <p className="text-4xl font-black">⭐ {level.level}</p>
-          <ProgressBar
-            value={level.progress}
-            label={t("xpToNext", { level: level.level + 1 })}
-            tone="sun"
+        {/* Streak + daily goal + lessons done */}
+        <div className="grid grid-cols-3 gap-3 lg:grid-cols-1">
+          <StatTile
+            icon="🔥"
+            value={streak}
+            label={t("streakTitle")}
+            hint={activeToday ? t("streakSafe") : streak > 0 ? t("streakAtRisk") : t("streakStart")}
+            dim={!activeToday}
           />
-          <p className="text-ink-soft text-sm font-bold">
-            {t("xpProgress", {
-              current: level.xpIntoLevel,
-              total: level.xpForThisLevel,
-              level: level.level + 1,
-            })}
-          </p>
-          <p className="text-ink-soft text-sm">{t("totalXp", { xp: profile.total_xp })}</p>
-        </Card>
+          <StatTile
+            icon={dailyGoal.isMet ? "🎯" : "🏁"}
+            value={`${dailyGoal.earned}/${dailyGoal.goal}`}
+            label={t("goalTitle")}
+            hint={t("goalProgress", { earned: dailyGoal.earned, goal: dailyGoal.goal })}
+            bar={dailyGoal.progress}
+          />
+          <StatTile
+            icon="📚"
+            value={`${doneCount}/${allLessons.length}`}
+            label={t("lessonsTitle")}
+            hint={t("totalXp", { xp: profile.total_xp })}
+          />
+        </div>
 
-        <Card className="flex flex-col gap-3">
-          <h2 className="text-ink-soft text-sm font-black tracking-wide uppercase">
-            {t("streakTitle")}
-          </h2>
-          <p className={cn("text-4xl font-black", !activeToday && "opacity-60")}>🔥 {streak}</p>
-          <p className="text-ink-soft text-sm font-bold">
-            {activeToday ? t("streakSafe") : streak > 0 ? t("streakAtRisk") : t("streakStart")}
-          </p>
-          <p className="text-ink-soft text-sm">
-            {t("longestStreak", { days: profile.longest_streak })}
-          </p>
-        </Card>
-
-        <Card className="flex flex-col gap-3">
-          <h2 className="text-ink-soft text-sm font-black tracking-wide uppercase">
-            {t("goalTitle")}
-          </h2>
-          <p className="text-4xl font-black">{dailyGoal.isMet ? "🎯" : "🏁"}</p>
-          <ProgressBar value={dailyGoal.progress} label={t("goalTitle")} tone="leaf" />
-          <p className="text-ink-soft text-sm font-bold">
-            {t("goalProgress", { earned: dailyGoal.earned, goal: dailyGoal.goal })}
-          </p>
-        </Card>
-      </div>
-
-      {/* Continue + next unlock */}
-      <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
-        <Card className="flex flex-col gap-4">
-          <h2 className="text-2xl font-black">{t("courseTitle")}</h2>
-          <ul className="flex flex-col gap-4">
-            {sections.map(({ section, lessons, done }) => (
-              <li key={section} className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-2 font-bold">
-                  <span className={sectionStyles[section].text}>
-                    {sectionStyles[section].glyph} {tSections(`${section}.name`)}
-                  </span>
-                  <span className="text-ink-soft text-sm">
-                    {t("lessonsDone", { done, total: lessons.length })}
-                  </span>
-                </div>
-                <ProgressBar
-                  value={lessons.length ? done / lessons.length : 0}
-                  label={tSections(`${section}.name`)}
-                  tone="flame"
-                />
-              </li>
-            ))}
-          </ul>
-          {nextLesson ? (
-            <Link
-              href={`/learn/${nextLesson.id}`}
-              className={buttonStyles({ size: "lg", className: "self-start" })}
-            >
-              {completedLessonIds.size === 0 ? t("startLearning") : t("continue")} →
-            </Link>
-          ) : (
-            <p className="text-leaf-dark text-lg font-black">{t("courseComplete")}</p>
-          )}
-        </Card>
-
-        <Card className="flex flex-col gap-4">
-          <h2 className="text-2xl font-black">{t("nextUnlockTitle")}</h2>
+        {/* Next reward (wide screens only: on phones the path comes first) */}
+        <Card className="hidden flex-col gap-3 lg:flex">
+          <h2 className="text-lg font-black">🎁 {t("nextUnlockTitle")}</h2>
           {upcomingLevel ? (
             <>
-              <p className="text-ink-soft font-bold">
+              <p className="text-ink-soft text-sm font-bold">
                 {t("nextUnlockText", { level: upcomingLevel })}
               </p>
-              <ul className="grid grid-cols-2 gap-3">
-                {upcomingItems.map((item) => (
+              <ul className="grid grid-cols-2 gap-2">
+                {upcomingItems.slice(0, 4).map((item) => (
                   <li
                     key={item.id}
-                    className="border-line flex flex-col items-center gap-2 rounded-2xl border-2 p-3 text-center"
+                    className="border-line flex flex-col items-center gap-1 rounded-2xl border-2 p-2 text-center"
                   >
                     <CosmeticThumb item={item} locale={locale} />
-                    <span className="text-sm font-bold">{item.name[locale]}</span>
+                    <span className="text-xs font-bold">{item.name[locale]}</span>
                   </li>
                 ))}
               </ul>
@@ -189,20 +165,74 @@ async function DashboardContent({ params }: Pick<PageProps<"/[locale]/dashboard"
             <p className="text-ink-soft font-bold">{t("allUnlocked")}</p>
           )}
         </Card>
+      </aside>
+
+      {/* The learning path */}
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-black sm:text-4xl">
+              {t("greeting", { name: profile.display_name })}
+            </h1>
+            <p className="text-ink-soft font-bold">
+              {currentLesson ? t("pathHint") : t("courseComplete")}
+            </p>
+          </div>
+          {currentLesson && (
+            <Link href={`/learn/${currentLesson.id}`} className={buttonStyles()}>
+              {doneCount === 0 ? t("startLearning") : t("continue")} →
+            </Link>
+          )}
+        </div>
+        <LearningPath
+          units={units}
+          outfit={{ hat: loadout.hat, eyewear: loadout.eyewear, skin: loadout.skin }}
+        />
       </div>
-    </>
+    </div>
+  );
+}
+
+function StatTile({
+  icon,
+  value,
+  label,
+  hint,
+  bar,
+  dim = false,
+}: {
+  icon: string;
+  value: string | number;
+  label: string;
+  hint: string;
+  /** Optional progress (0 to 1) shown under the value on wide screens. */
+  bar?: number;
+  dim?: boolean;
+}) {
+  return (
+    <Card className="flex flex-col items-center gap-1 p-3 text-center lg:items-start lg:p-5 lg:text-left">
+      <p className="text-ink-soft text-xs font-black tracking-wide uppercase">{label}</p>
+      <p className={cn("text-2xl font-black lg:text-3xl", dim && "opacity-60")}>
+        {icon} {value}
+      </p>
+      {bar !== undefined && (
+        <ProgressBar value={bar} label={label} tone="leaf" className="hidden h-3 lg:block" />
+      )}
+      <p className="text-ink-soft hidden text-sm font-bold lg:block">{hint}</p>
+    </Card>
   );
 }
 
 function DashboardSkeleton() {
   return (
-    <div aria-busy className="flex animate-pulse flex-col gap-6">
-      <div className="bg-ink/10 h-56 rounded-3xl" />
-      <div className="grid gap-4 md:grid-cols-3">
-        <div className="bg-ink/10 h-44 rounded-3xl" />
-        <div className="bg-ink/10 h-44 rounded-3xl" />
-        <div className="bg-ink/10 h-44 rounded-3xl" />
+    <div aria-busy className="grid animate-pulse gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="flex flex-col items-center gap-7">
+        <div className="bg-ink/10 h-28 w-full rounded-3xl" />
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="bg-ink/10 h-20 w-20 rounded-full" />
+        ))}
       </div>
+      <div className="bg-ink/10 order-first h-64 rounded-3xl lg:order-last" />
     </div>
   );
 }
