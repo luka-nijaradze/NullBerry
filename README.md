@@ -68,5 +68,5 @@ Sign-up, log-in and saved progress need a Supabase project: follow
 
 ## License
 
-© 2026 JustMistDragoon. **All rights reserved.** The code is public to view as a portfolio
+© 2026 luka-nijaradze. **All rights reserved.** The code is public to view as a portfolio
 project only; it may not be copied, reused or redistributed. See [LICENSE](LICENSE).
