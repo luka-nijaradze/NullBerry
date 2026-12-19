@@ -1,0 +1,12 @@
+# Only the settings declared here are pushed to the hosted project
+# (`npx supabase config push`); everything else is left as it is.
+project_id = "nullberry"
+
+[auth]
+# Where links in auth emails point to, and which URLs Supabase may redirect back to.
+site_url = "https://nullberry.vercel.app"
+additional_redirect_urls = ["http://localhost:3000/**", "https://nullberry.vercel.app/**"]
+
+[auth.email]
+# Demo-friendly: new users can log in right away without confirming their email.
+enable_confirmations = false
