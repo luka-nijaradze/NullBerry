@@ -63,7 +63,7 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
             ← {t("backToCourse")}
           </Link>
           <Badge tone={lesson.section}>{tSections(`${lesson.section}.name`)}</Badge>
-          <span className="text-ink-soft text-sm font-bold">
+          <span className="text-ink/85 text-sm font-bold">
             {t("lessonOf", { current: lesson.order, total: sectionTotal })}
           </span>
         </div>

@@ -10,7 +10,10 @@
   /* Base */
   --color-cream: #fff8ee;
   --color-ink: #2b2340;
-  --color-ink-soft: #6b6485;
+  --color-ink-soft: #5a5375;
+  /* Page background: bright blueberry purple (blobs of colour are added on body::before) */
+  --color-grape: #9b87ff;
+  --color-grape-dark: #6c55e8;
   --color-line: #ecdfcc;
 
   /* Brand: the flame */
@@ -100,11 +103,36 @@
 }
 
 body {
-  background-color: var(--color-cream);
-  /* Soft dotted "notebook" background */
-  background-image: radial-gradient(rgb(43 35 64 / 0.07) 1.5px, transparent 1.5px);
-  background-size: 22px 22px;
+  background-color: var(--color-grape);
   color: var(--color-ink);
+}
+
+/*
+ * The colourful background lives on a fixed layer behind everything, so it stays put while
+ * you scroll (background-attachment: fixed is janky on phones). Big soft blobs of the
+ * section colours + white polka dots on top.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-grape);
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.28) 2px, transparent 2px),
+    radial-gradient(circle at 8% 12%, #ff7eb6 0, transparent 34%),
+    radial-gradient(circle at 92% 8%, #5fb4ff 0, transparent 32%),
+    radial-gradient(circle at 85% 88%, #4fe3a7 0, transparent 32%),
+    radial-gradient(circle at 12% 92%, #ffd447 0, transparent 30%),
+    radial-gradient(circle at 50% 50%, #b39dff 0, transparent 60%);
+  background-size:
+    26px 26px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
 }
 
 /* Respect people who turn off animations in their OS settings. */

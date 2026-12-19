@@ -9,7 +9,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 export function SiteHeader() {
   const t = useTranslations("Header");
   return (
-    <header className="border-line bg-cream/90 sticky top-0 z-20 border-b-2 backdrop-blur">
+    <header className="border-b-ink/10 sticky top-0 z-20 border-b-2 bg-white/85 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-5">
         <Link
           href="/"

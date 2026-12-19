@@ -9,7 +9,7 @@ export default function NotFound() {
     <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
       <BerryMascot mood="sleepy" size={110} />
       <h1 className="text-4xl font-black">{t("title")}</h1>
-      <p className="text-ink-soft text-lg">{t("description")}</p>
+      <p className="text-ink/85 text-lg font-semibold">{t("description")}</p>
       <Link href="/" className={buttonStyles({ className: "mt-2" })}>
         {t("back")}
       </Link>

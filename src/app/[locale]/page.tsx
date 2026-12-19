@@ -28,7 +28,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <h1 className="text-4xl leading-tight font-black tracking-tight sm:text-6xl">
             {t("title")}
           </h1>
-          <p className="text-ink-soft max-w-lg text-lg sm:text-xl">{t("subtitle")}</p>
+          <p className="text-ink/85 max-w-lg text-lg font-semibold sm:text-xl">{t("subtitle")}</p>
           <div className="mt-2 flex flex-wrap gap-4">
             <a href="#sections" className={buttonStyles({ size: "lg" })}>
               {t("cta")}
