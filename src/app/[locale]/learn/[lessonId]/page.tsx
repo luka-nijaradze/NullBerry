@@ -94,7 +94,10 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
             language: exercise.language,
             starterCode: exercise.starterCode,
             html: exercise.html,
+            checks: exercise.checks,
           }}
+          xp={lesson.xp}
+          nextLessonId={next?.id}
         />
       </div>
 

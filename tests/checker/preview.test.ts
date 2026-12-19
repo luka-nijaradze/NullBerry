@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { buildPreviewDocument, escapeClosingTag } from "@/lib/checker/preview";
+import type { Check } from "@/lib/content/schema";
+
+const message = { en: "m", ka: "m" };
+const h1Check: Check = { type: "elementExists", selector: "h1", message };
+const jsCheck: Check = {
+  type: "jsTest",
+  functionName: "add",
+  cases: [{ args: [1, 2], expected: 3 }],
+  message,
+};
 
 describe("buildPreviewDocument", () => {
   it("puts HTML code in the body", () => {
@@ -17,11 +27,6 @@ describe("buildPreviewDocument", () => {
     expect(doc).toMatch(/<body>\s*<h1>Styled<\/h1>/);
   });
 
-  it("runs JS after the console is set up, so early console.log calls are shown", () => {
-    const doc = buildPreviewDocument({ language: "js", code: 'console.log("hi")' });
-    expect(doc.indexOf("console[kind] =")).toBeLessThan(doc.indexOf('console.log("hi")'));
-  });
-
   it("blocks network requests with a Content-Security-Policy", () => {
     for (const language of ["html", "css", "js"] as const) {
       const doc = buildPreviewDocument({ language, code: "" });
@@ -29,15 +34,45 @@ describe("buildPreviewDocument", () => {
     }
   });
 
-  it("can't be broken out of by typing a closing script tag", () => {
-    const doc = buildPreviewDocument({ language: "js", code: 'let s = "</script><h1>x";' });
-    expect(doc).not.toContain('"</script><h1>');
-    expect(doc).toContain('"<\\/script><h1>');
+  it("runs JS in a Web Worker, passing the code as a string (not inline)", () => {
+    const doc = buildPreviewDocument({ language: "js", code: 'console.log("hi")' });
+    expect(doc).toContain("new Worker(");
+    expect(doc).toContain(JSON.stringify('console.log("hi")'));
   });
 
-  it("safely embeds the console placeholder text", () => {
-    const doc = buildPreviewDocument({ language: "js", code: "", consoleEmptyText: 'Say "hi"' });
-    expect(doc).toContain('"Say \\"hi\\""');
+  it("can't be broken out of by typing a closing script tag", () => {
+    const doc = buildPreviewDocument({ language: "js", code: 'let s = "</script><h1>x";' });
+    expect(doc).not.toMatch(/<\/script><h1>x/);
+  });
+
+  it("only adds the checker when asked to", () => {
+    const live = buildPreviewDocument({ language: "html", code: "<h1>Hi</h1>" });
+    const checked = buildPreviewDocument({
+      language: "html",
+      code: "<h1>Hi</h1>",
+      check: { runId: "run-123", checks: [h1Check] },
+    });
+    expect(live).not.toContain("codestreak-checker");
+    expect(checked).toContain("codestreak-checker");
+    expect(checked).toContain('"run-123"');
+  });
+
+  it("puts the HTML checker after the learner's code", () => {
+    const doc = buildPreviewDocument({
+      language: "html",
+      code: "<h1>Hi</h1>",
+      check: { runId: "r", checks: [h1Check] },
+    });
+    expect(doc.indexOf("<h1>Hi</h1>")).toBeLessThan(doc.indexOf("codestreak-checker"));
+  });
+
+  it("looks up tested JS functions by name inside the worker", () => {
+    const doc = buildPreviewDocument({
+      language: "js",
+      code: "function add(a, b) { return a + b; }",
+      check: { runId: "r", checks: [jsCheck] },
+    });
+    expect(doc).toContain('add: typeof add === \\"function\\" ? add : undefined');
   });
 });
 

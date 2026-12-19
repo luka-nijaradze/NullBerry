@@ -1,22 +1,63 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui";
-import type { Exercise } from "@/lib/content/schema";
+import { toOutcome, type CheckerPayload } from "@/lib/checker/protocol";
+import type { CheckOutcome } from "@/lib/checker/types";
+import type { Check, Exercise } from "@/lib/content/schema";
+import { CheckResults } from "./CheckResults";
 import { CodeEditor } from "./CodeEditor";
 import { Preview } from "./Preview";
 
+/** If the preview hasn't answered by then, something is stuck. */
+const CHECK_TIMEOUT_MS = 5000;
+
 type LessonWorkspaceProps = {
   /** Only the parts the browser needs — the solution is never sent to the client. */
-  exercise: Pick<Exercise, "language" | "starterCode" | "html">;
+  exercise: Pick<Exercise, "language" | "starterCode" | "html" | "checks">;
+  xp: number;
+  nextLessonId?: string;
 };
 
-/** Editor on top, live preview below. Owns the learner's code while they work. */
-export function LessonWorkspace({ exercise }: LessonWorkspaceProps) {
+type CheckRun = { runId: string; checks: Check[] };
+
+/** Editor, live preview, the "Check answer" button and the feedback. */
+export function LessonWorkspace({ exercise, xp, nextLessonId }: LessonWorkspaceProps) {
   const t = useTranslations("Lesson");
+  const tChecker = useTranslations("Checker");
   const [code, setCode] = useState(exercise.starterCode);
+  const [checkRun, setCheckRun] = useState<CheckRun | null>(null);
+  const [outcome, setOutcome] = useState<CheckOutcome | null>(null);
+  const isChecking = checkRun !== null && outcome === null;
   const isJs = exercise.language === "js";
+
+  const consoleText = useMemo(
+    () => ({ empty: t("consoleEmpty"), timeout: t("consoleTimeout") }),
+    [t],
+  );
+
+  function handleCodeChange(value: string) {
+    setCode(value);
+    setCheckRun(null); // back to the live preview; the last feedback stays visible
+  }
+
+  function handleCheck() {
+    setOutcome(null);
+    setCheckRun({ runId: crypto.randomUUID(), checks: exercise.checks });
+  }
+
+  const handleCheckerMessage = useCallback(
+    (_runId: string, payload: CheckerPayload) => setOutcome(toOutcome(exercise.checks, payload)),
+    [exercise.checks],
+  );
+
+  // Safety net: never leave the learner stuck on "Checking…".
+  useEffect(() => {
+    if (!isChecking) return;
+    const timer = setTimeout(() => setOutcome({ status: "timeout" }), CHECK_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [isChecking]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -26,7 +67,7 @@ export function LessonWorkspace({ exercise }: LessonWorkspaceProps) {
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => setCode(exercise.starterCode)}
+            onClick={() => handleCodeChange(exercise.starterCode)}
             disabled={code === exercise.starterCode}
           >
             ↺ {t("reset")}
@@ -36,10 +77,19 @@ export function LessonWorkspace({ exercise }: LessonWorkspaceProps) {
         <CodeEditor
           language={exercise.language}
           value={code}
-          onChange={setCode}
+          onChange={handleCodeChange}
           label={t("editorLabel")}
         />
       </Panel>
+
+      <Button variant="success" size="lg" onClick={handleCheck} disabled={isChecking}>
+        {isChecking ? tChecker("checking") : `✓ ${tChecker("check")}`}
+      </Button>
+
+      {/* aria-live: screen readers announce the result when it appears */}
+      <div aria-live="polite">
+        {outcome && <CheckResults outcome={outcome} xp={xp} nextLessonId={nextLessonId} />}
+      </div>
 
       <Panel
         title={isJs ? t("consoleTitle") : t("previewTitle")}
@@ -50,7 +100,9 @@ export function LessonWorkspace({ exercise }: LessonWorkspaceProps) {
           language={exercise.language}
           code={code}
           html={exercise.html}
-          consoleEmptyText={t("consoleEmpty")}
+          consoleText={consoleText}
+          check={checkRun ?? undefined}
+          onCheckerMessage={handleCheckerMessage}
         />
       </Panel>
     </div>

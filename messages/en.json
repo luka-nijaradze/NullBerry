@@ -73,6 +73,26 @@
     "consoleEmpty": "Use console.log() to see output here.",
     "livePreview": "Updates as you type",
     "previous": "Previous",
-    "next": "Next lesson"
+    "next": "Next lesson",
+    "consoleTimeout": "⏱ Stopped: your code ran for more than 2 seconds."
+  },
+  "Checker": {
+    "check": "Check answer",
+    "checking": "Checking…",
+    "passedTitle": "You did it!",
+    "passedText": "All checks passed. +{xp} XP",
+    "failedTitle": "Not quite yet",
+    "failedText": "{passed} of {total} checks passed. Fix the red ones and try again.",
+    "codeErrorTitle": "Your code has an error",
+    "codeErrorText": "Fix it and check again. Here's what JavaScript said:",
+    "timeoutTitle": "Your code took too long",
+    "timeoutText": "It ran for over 2 seconds, so we stopped it. Is there a loop that never ends?",
+    "errorTitle": "Something went wrong",
+    "errorText": "We couldn't check your answer. Please try again.",
+    "notFound": "No function named {name} was found.",
+    "threw": "{call} threw an error: {error}",
+    "wrongValue": "{call} returned {actual}, but should return {expected}.",
+    "passedCheck": "Passed",
+    "failedCheck": "Not passed"
   }
 }
