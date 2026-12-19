@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FlameMascot } from "@/components/mascot/FlameMascot";
 import { Badge, buttonStyles, Card, ProgressBar } from "@/components/ui";
 import { isLocale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { getLessonsBySection, SECTIONS } from "@/lib/content";
 import { sectionStyles } from "@/lib/section-styles";
@@ -62,28 +63,37 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <ul className="grid gap-6 sm:grid-cols-3">
           {SECTIONS.map((section) => {
             const style = sectionStyles[section];
+            const lessons = getLessonsBySection(section);
             return (
-              <li
-                key={section}
-                className={cn(
-                  "rounded-3xl border-2 bg-white p-6 transition hover:-translate-y-1",
-                  style.card,
-                )}
-              >
-                <span
+              <li key={section}>
+                <Link
+                  href={lessons[0] ? `/learn/${lessons[0].id}` : "/"}
                   className={cn(
-                    "inline-flex h-12 min-w-12 items-center justify-center rounded-2xl px-2 font-mono text-lg font-bold",
-                    style.icon,
+                    "flex h-full flex-col rounded-3xl border-2 bg-white p-6 transition hover:-translate-y-1",
+                    style.card,
                   )}
-                  aria-hidden
                 >
-                  {style.glyph}
-                </span>
-                <h3 className="mt-4 text-2xl font-black">{tSections(`${section}.name`)}</h3>
-                <p className="text-ink-soft mt-1">{tSections(`${section}.description`)}</p>
-                <p className={cn("mt-4 text-sm font-extrabold", style.text)}>
-                  {t("lessonCount", { count: getLessonsBySection(section).length })}
-                </p>
+                  <span
+                    className={cn(
+                      "inline-flex h-12 min-w-12 items-center justify-center rounded-2xl px-2 font-mono text-lg font-bold",
+                      style.icon,
+                    )}
+                    aria-hidden
+                  >
+                    {style.glyph}
+                  </span>
+                  <h3 className="mt-4 text-2xl font-black">{tSections(`${section}.name`)}</h3>
+                  <p className="text-ink-soft mt-1">{tSections(`${section}.description`)}</p>
+                  <p
+                    className={cn(
+                      "mt-auto flex justify-between pt-4 text-sm font-extrabold",
+                      style.text,
+                    )}
+                  >
+                    <span>{t("lessonCount", { count: lessons.length })}</span>
+                    <span>{t("start")} →</span>
+                  </p>
+                </Link>
               </li>
             );
           })}

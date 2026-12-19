@@ -36,7 +36,8 @@
         "title": "არ ჩააქრო ცეცხლი",
         "text": "მოაგროვე XP, აიწიე დონეზე და არ გაწყვიტო სერია!"
       }
-    }
+    },
+    "start": "დაწყება"
   },
   "Sections": {
     "html": {
@@ -59,5 +60,19 @@
   },
   "Mascot": {
     "label": "სპარკი, CodeStreak-ის ცეცხლი"
+  },
+  "Lesson": {
+    "backToCourse": "კურსი",
+    "lessonOf": "გაკვეთილი {current} / {total}",
+    "xp": "+{xp} XP",
+    "task": "შენი დავალება",
+    "editorLabel": "კოდის რედაქტორი",
+    "reset": "კოდის აღდგენა",
+    "previewTitle": "შედეგი",
+    "consoleTitle": "კონსოლი",
+    "consoleEmpty": "გამოიყენე console.log(), რომ შედეგი აქ ნახო.",
+    "livePreview": "ახლდება წერისას",
+    "previous": "წინა",
+    "next": "შემდეგი გაკვეთილი"
   }
 }

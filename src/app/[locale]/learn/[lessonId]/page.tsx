@@ -1,0 +1,135 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { LessonMarkdown } from "@/components/lesson/LessonMarkdown";
+import { LessonWorkspace } from "@/components/lesson/LessonWorkspace";
+import { Badge, buttonStyles } from "@/components/ui";
+import { isLocale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import {
+  getAdjacentLessons,
+  getAllLessons,
+  getLesson,
+  getLessonsBySection,
+  localize,
+} from "@/lib/content";
+
+// Pre-build every lesson page (the [locale] layout adds both languages).
+export function generateStaticParams() {
+  return getAllLessons().map((lesson) => ({ lessonId: lesson.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/learn/[lessonId]">): Promise<Metadata> {
+  const { locale, lessonId } = await params;
+  const lesson = getLesson(lessonId);
+  if (!lesson || !isLocale(locale)) return {};
+  return { title: localize(lesson.title, locale) };
+}
+
+/*
+ * The page itself doesn't read the URL. LessonContent does, inside <Suspense>.
+ * That way Next.js can prefetch one shared "shell" for every lesson link, and only the
+ * lesson-specific part depends on which URL was clicked (instant navigation).
+ */
+export default function LessonPage({ params }: PageProps<"/[locale]/learn/[lessonId]">) {
+  return (
+    <Suspense fallback={<LessonSkeleton />}>
+      <LessonContent params={params} />
+    </Suspense>
+  );
+}
+
+async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lessonId]">, "params">) {
+  const { locale, lessonId } = await params;
+  const lesson = getLesson(lessonId);
+  if (!isLocale(locale) || !lesson) notFound();
+  setRequestLocale(locale);
+
+  const t = await getTranslations("Lesson");
+  const tSections = await getTranslations("Sections");
+  const { previous, next } = getAdjacentLessons(lesson.id);
+  const sectionTotal = getLessonsBySection(lesson.section).length;
+  const { exercise } = lesson;
+
+  return (
+    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-5 py-8">
+      {/* Title row */}
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href="/#sections" className={buttonStyles({ variant: "ghost", size: "sm" })}>
+            ← {t("backToCourse")}
+          </Link>
+          <Badge tone={lesson.section}>{tSections(`${lesson.section}.name`)}</Badge>
+          <span className="text-ink-soft text-sm font-bold">
+            {t("lessonOf", { current: lesson.order, total: sectionTotal })}
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-3xl font-black sm:text-4xl">{localize(lesson.title, locale)}</h1>
+          <Badge tone="sun" className="text-base">
+            ⭐ {t("xp", { xp: lesson.xp })}
+          </Badge>
+        </div>
+      </div>
+
+      {/* Explanation (left) and workspace (right). Stacked on phones. */}
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <article className="border-line flex flex-col gap-4 rounded-3xl border-2 bg-white p-6 shadow-[0_6px_0_var(--color-line)]">
+          <LessonMarkdown>{localize(lesson.body, locale)}</LessonMarkdown>
+          <div className="border-sun-400 bg-sun-100 rounded-2xl border-2 p-4">
+            <h2 className="text-sun-600 mb-1 text-sm font-black tracking-wide uppercase">
+              🎯 {t("task")}
+            </h2>
+            <LessonMarkdown>{localize(exercise.instructions, locale)}</LessonMarkdown>
+          </div>
+        </article>
+
+        {/* `key` resets the editor state when moving to another lesson. */}
+        <LessonWorkspace
+          key={lesson.id}
+          exercise={{
+            language: exercise.language,
+            starterCode: exercise.starterCode,
+            html: exercise.html,
+          }}
+        />
+      </div>
+
+      {/* Previous / next */}
+      <nav className="flex justify-between gap-4">
+        {previous ? (
+          <Link href={`/learn/${previous.id}`} className={buttonStyles({ variant: "secondary" })}>
+            ← {t("previous")}
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <Link href={`/learn/${next.id}`} className={buttonStyles()}>
+            {t("next")} →
+          </Link>
+        )}
+      </nav>
+    </main>
+  );
+}
+
+/** Grey placeholder blocks shown for a moment while a lesson loads. */
+function LessonSkeleton() {
+  return (
+    <main
+      aria-busy
+      className="mx-auto flex w-full max-w-7xl flex-1 animate-pulse flex-col gap-6 px-5 py-8"
+    >
+      <div className="bg-ink/10 h-8 w-48 rounded-xl" />
+      <div className="bg-ink/10 h-10 w-2/3 rounded-xl" />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="bg-ink/10 h-96 rounded-3xl" />
+        <div className="bg-ink/10 h-96 rounded-3xl" />
+      </div>
+    </main>
+  );
+}

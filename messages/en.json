@@ -36,7 +36,8 @@
         "title": "Keep the flame alive",
         "text": "Earn XP, level up, and don't break your streak!"
       }
-    }
+    },
+    "start": "Start"
   },
   "Sections": {
     "html": {
@@ -59,5 +60,19 @@
   },
   "Mascot": {
     "label": "Sparky, the CodeStreak flame"
+  },
+  "Lesson": {
+    "backToCourse": "Course",
+    "lessonOf": "Lesson {current} of {total}",
+    "xp": "+{xp} XP",
+    "task": "Your task",
+    "editorLabel": "Code editor",
+    "reset": "Reset code",
+    "previewTitle": "Preview",
+    "consoleTitle": "Console",
+    "consoleEmpty": "Use console.log() to see output here.",
+    "livePreview": "Updates as you type",
+    "previous": "Previous",
+    "next": "Next lesson"
   }
 }
