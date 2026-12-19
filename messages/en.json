@@ -1,0 +1,30 @@
+{
+  "Metadata": {
+    "title": "CodeStreak",
+    "description": "Learn HTML, CSS and JavaScript with one short lesson a day."
+  },
+  "Header": {
+    "homeLink": "CodeStreak home"
+  },
+  "LanguageSwitcher": {
+    "label": "Language"
+  },
+  "Home": {
+    "badge": "HTML · CSS · JavaScript",
+    "title": "Learn web development, one day at a time",
+    "subtitle": "Short lessons, real code in your browser, and a streak that keeps you coming back.",
+    "cta": "See the course",
+    "sectionsTitle": "What you'll learn",
+    "lessonCount": "{count, plural, =0 {Coming soon} one {# lesson} other {# lessons}}"
+  },
+  "Sections": {
+    "html": { "name": "HTML", "description": "The structure of every web page." },
+    "css": { "name": "CSS", "description": "Colors, layout and style." },
+    "js": { "name": "JavaScript", "description": "Make pages think and react." }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "This page doesn't exist, or it moved.",
+    "back": "Back to home"
+  }
+}

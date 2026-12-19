@@ -1,0 +1,30 @@
+{
+  "Metadata": {
+    "title": "CodeStreak",
+    "description": "ისწავლე HTML, CSS და JavaScript — ყოველდღე ერთი მოკლე გაკვეთილით."
+  },
+  "Header": {
+    "homeLink": "CodeStreak — მთავარი"
+  },
+  "LanguageSwitcher": {
+    "label": "ენა"
+  },
+  "Home": {
+    "badge": "HTML · CSS · JavaScript",
+    "title": "ისწავლე ვებ-დეველოპმენტი, დღითიდღე",
+    "subtitle": "მოკლე გაკვეთილები, ნამდვილი კოდი შენს ბრაუზერში და სერია, რომელიც ყოველდღე დაგაბრუნებს.",
+    "cta": "კურსის ნახვა",
+    "sectionsTitle": "რას ისწავლი",
+    "lessonCount": "{count, plural, =0 {მალე} other {# გაკვეთილი}}"
+  },
+  "Sections": {
+    "html": { "name": "HTML", "description": "ყველა ვებგვერდის სტრუქტურა." },
+    "css": { "name": "CSS", "description": "ფერები, განლაგება და სტილი." },
+    "js": { "name": "JavaScript", "description": "აამოქმედე გვერდი." }
+  },
+  "NotFound": {
+    "title": "გვერდი ვერ მოიძებნა",
+    "description": "ეს გვერდი არ არსებობს ან სხვაგან გადავიდა.",
+    "back": "მთავარზე დაბრუნება"
+  }
+}
