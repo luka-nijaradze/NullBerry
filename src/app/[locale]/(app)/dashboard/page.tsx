@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
-import { FlameMascot } from "@/components/mascot/FlameMascot";
+import { BerryMascot } from "@/components/mascot/BerryMascot";
 import { buttonStyles, Card } from "@/components/ui";
 import { isLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -38,7 +38,7 @@ async function Greeting({ params }: Pick<PageProps<"/[locale]/dashboard">, "para
 
   return (
     <Card className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
-      <FlameMascot mood="happy" size={72} />
+      <BerryMascot mood="happy" size={72} />
       <div className="flex-1">
         <h1 className="text-3xl font-black">
           {t("greeting", { name: profile?.display_name ?? user.email })}

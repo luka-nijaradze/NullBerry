@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { FlameMascot } from "@/components/mascot/FlameMascot";
+import { BerryMascot } from "@/components/mascot/BerryMascot";
 import { buttonStyles } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { CheckOutcome, CheckResult } from "@/lib/checker/types";
@@ -24,7 +24,7 @@ export function CheckResults({ outcome, xp, nextLessonId }: CheckResultsProps) {
       <Box tone="leaf">
         <div className="flex items-center gap-4">
           <div className="animate-pop shrink-0">
-            <FlameMascot mood="excited" size={64} />
+            <BerryMascot mood="excited" size={64} />
           </div>
           <div className="flex-1">
             <h2 className="text-leaf-dark text-2xl font-black">{t("passedTitle")}</h2>

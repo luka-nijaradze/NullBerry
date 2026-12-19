@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
-import { FlameMascot } from "@/components/mascot/FlameMascot";
+import { BerryMascot } from "@/components/mascot/BerryMascot";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/site";
 import { HeaderAuth } from "./HeaderAuth";
@@ -17,7 +17,7 @@ export function SiteHeader() {
           className="group flex items-center gap-2 text-xl font-black tracking-tight"
         >
           <span className="group-hover:animate-wiggle">
-            <FlameMascot size={28} animated={false} />
+            <BerryMascot size={28} animated={false} />
           </span>
           <span className="hidden sm:inline">{siteConfig.name}</span>
         </Link>

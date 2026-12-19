@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * CodeStreak design tokens.
+ * Nullberry design tokens.
  * Tailwind v4 turns each --color-* / --font-* / --animate-* below into utility classes,
  * e.g. --color-flame-500 → bg-flame-500, text-flame-500, border-flame-500.
  * Changing a colour here changes it everywhere.

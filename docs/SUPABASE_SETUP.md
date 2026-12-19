@@ -1,12 +1,12 @@
 # Setting up Supabase
 
-CodeStreak uses [Supabase](https://supabase.com) for login (Auth) and the database (Postgres).
+Nullberry uses [Supabase](https://supabase.com) for login (Auth) and the database (Postgres).
 The free plan is enough.
 
 ## 1. Create a project
 
 1. Sign in at [supabase.com](https://supabase.com) and click **New project**.
-2. Pick a name (e.g. `codestreak`), a strong database password (save it in a password
+2. Pick a name (e.g. `nullberry`), a strong database password (save it in a password
    manager), and a region close to you (e.g. Frankfurt for Georgia).
 
 ## 2. Create the tables

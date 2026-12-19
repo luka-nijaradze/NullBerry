@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseCheckerMessage, toOutcome } from "@/lib/checker/protocol";
 import type { Check } from "@/lib/content/schema";
 
-const msg = (data: object) => ({ source: "codestreak-checker", runId: "run-1", ...data });
+const msg = (data: object) => ({ source: "nullberry-checker", runId: "run-1", ...data });
 
 describe("parseCheckerMessage", () => {
   it("accepts messages for the current run", () => {

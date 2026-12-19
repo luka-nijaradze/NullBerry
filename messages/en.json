@@ -1,10 +1,10 @@
 {
   "Metadata": {
-    "title": "CodeStreak",
+    "title": "Nullberry",
     "description": "Learn HTML, CSS and JavaScript with one short lesson a day."
   },
   "Header": {
-    "homeLink": "CodeStreak home"
+    "homeLink": "Nullberry home"
   },
   "LanguageSwitcher": {
     "label": "Language"
@@ -59,7 +59,7 @@
     "back": "Back to home"
   },
   "Mascot": {
-    "label": "Sparky, the CodeStreak flame"
+    "label": "Nully the blueberry, the Nullberry mascot"
   },
   "Lesson": {
     "backToCourse": "Course",

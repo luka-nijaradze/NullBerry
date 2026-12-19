@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { FlameMascot, type MascotMood } from "@/components/mascot/FlameMascot";
+import { BerryMascot, type MascotMood } from "@/components/mascot/BerryMascot";
 import { Badge, Button, Card, ProgressBar } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
@@ -83,11 +83,11 @@ export default function DesignPage() {
         </div>
       </Section>
 
-      <Section title="Mascot: Sparky">
+      <Section title="Mascot: Nully">
         <div className="flex flex-wrap items-end gap-10">
           {MOODS.map((mood) => (
             <div key={mood} className="flex flex-col items-center gap-2">
-              <FlameMascot mood={mood} size={110} />
+              <BerryMascot mood={mood} size={110} />
               <code className="text-ink-soft text-sm font-bold">{mood}</code>
             </div>
           ))}

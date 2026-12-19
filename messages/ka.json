@@ -1,10 +1,10 @@
 {
   "Metadata": {
-    "title": "CodeStreak",
+    "title": "Nullberry",
     "description": "ისწავლე HTML, CSS და JavaScript — ყოველდღე ერთი მოკლე გაკვეთილით."
   },
   "Header": {
-    "homeLink": "CodeStreak — მთავარი"
+    "homeLink": "Nullberry — მთავარი"
   },
   "LanguageSwitcher": {
     "label": "ენა"
@@ -59,7 +59,7 @@
     "back": "მთავარზე დაბრუნება"
   },
   "Mascot": {
-    "label": "სპარკი, CodeStreak-ის ცეცხლი"
+    "label": "ნალი, Nullberry-ის მოცვი"
   },
   "Lesson": {
     "backToCourse": "კურსი",

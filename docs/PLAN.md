@@ -1,4 +1,4 @@
-# CodeStreak — Project Plan
+# Nullberry — Project Plan
 
 A gamified app that teaches HTML, CSS and JavaScript through one short lesson a day.
 
@@ -107,7 +107,7 @@ Check types: `elementExists`, `elementCount`, `textEquals`, `attributeEquals` (H
 ## 4. Folder structure
 
 ```
-codestreak/
+nullberry/
 ├─ content/lessons/            # lesson data (html/, css/, js/ — ~14 JSON files)
 ├─ messages/                   # UI translations: en.json, ka.json
 ├─ supabase/migrations/        # SQL: tables, trigger, RLS policies
@@ -144,7 +144,7 @@ codestreak/
 2. **Gamification logic + tests** — `level.ts`, `streak.ts`, `xp.ts` with Vitest. (No UI yet; pure logic first.)
 3. **Content layer** — Zod schema, 2 sample lessons, loader, a test that validates _all_ lesson files.
 4. **i18n** — next-intl, `/en` & `/ka`, language switcher, Georgian font.
-   4b. **Design direction** — playful style: bright colours, chunky rounded buttons, flame mascot, celebration animations. Agreed before building pages.
+   4b. **Design direction** — playful style: bright colours, chunky rounded buttons, blueberry mascot (Nully), a flame for the streak, celebration animations. Agreed before building pages.
 5. **Lesson page (no login yet)** — explanation + CodeMirror + live preview iframe.
 6. **Answer checker** — injected runner, `postMessage` results, HTML/CSS/JS checks + tests.
 7. **Supabase** — project, migration (tables, trigger, RLS), sign up / log in / log out, protected routes.

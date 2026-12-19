@@ -11,7 +11,7 @@ import type { CheckOutcome, Fact } from "./types";
  * acceptable for a learning app — cheating only cheats yourself — and XP is still
  * decided on the server.
  */
-export const CHECKER_MESSAGE_SOURCE = "codestreak-checker";
+export const CHECKER_MESSAGE_SOURCE = "nullberry-checker";
 
 /** How long JS code may run before we stop it (infinite loops!). */
 export const JS_TIMEOUT_MS = 2000;

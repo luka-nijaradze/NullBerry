@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useActionState } from "react";
-import { FlameMascot } from "@/components/mascot/FlameMascot";
+import { BerryMascot } from "@/components/mascot/BerryMascot";
 import { Button, Card } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { AuthFormState } from "@/lib/auth/actions";
@@ -36,7 +36,7 @@ export function AuthForm({ mode, action, next, initialError }: AuthFormProps) {
   if (state.checkEmail) {
     return (
       <Card className="flex flex-col items-center gap-3 text-center">
-        <FlameMascot mood="excited" size={72} />
+        <BerryMascot mood="excited" size={72} />
         <h1 className="text-2xl font-black">{t("checkEmailTitle")}</h1>
         <p className="text-ink-soft">{t("checkEmailText", { email: state.checkEmail })}</p>
       </Card>
@@ -48,7 +48,7 @@ export function AuthForm({ mode, action, next, initialError }: AuthFormProps) {
   return (
     <Card className="flex flex-col gap-6">
       <div className="flex flex-col items-center gap-2 text-center">
-        <FlameMascot mood="happy" size={56} />
+        <BerryMascot mood="happy" size={56} />
         <h1 className="text-3xl font-black">{isSignup ? t("signupTitle") : t("loginTitle")}</h1>
         <p className="text-ink-soft">{isSignup ? t("signupSubtitle") : t("loginSubtitle")}</p>
       </div>

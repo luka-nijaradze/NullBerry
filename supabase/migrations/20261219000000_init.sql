@@ -1,5 +1,5 @@
 -- =============================================================================
--- CodeStreak — initial schema
+-- Nullberry — initial schema
 --
 -- Lessons live in JSON files in the repo. The database only stores USER PROGRESS.
 --

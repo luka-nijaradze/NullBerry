@@ -1,4 +1,4 @@
-# CodeStreak 🔥
+# Nullberry 🫐
 
 A gamified app that teaches web development (HTML, CSS, JavaScript) with one short lesson a day.
 

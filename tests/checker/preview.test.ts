@@ -52,8 +52,8 @@ describe("buildPreviewDocument", () => {
       code: "<h1>Hi</h1>",
       check: { runId: "run-123", checks: [h1Check] },
     });
-    expect(live).not.toContain("codestreak-checker");
-    expect(checked).toContain("codestreak-checker");
+    expect(live).not.toContain("nullberry-checker");
+    expect(checked).toContain("nullberry-checker");
     expect(checked).toContain('"run-123"');
   });
 
@@ -63,7 +63,7 @@ describe("buildPreviewDocument", () => {
       code: "<h1>Hi</h1>",
       check: { runId: "r", checks: [h1Check] },
     });
-    expect(doc.indexOf("<h1>Hi</h1>")).toBeLessThan(doc.indexOf("codestreak-checker"));
+    expect(doc.indexOf("<h1>Hi</h1>")).toBeLessThan(doc.indexOf("nullberry-checker"));
   });
 
   it("looks up tested JS functions by name inside the worker", () => {

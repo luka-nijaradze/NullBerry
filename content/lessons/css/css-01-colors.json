@@ -14,7 +14,7 @@
       "en": "Make the `h1` text **red** and give the `p` a **yellow** background.",
       "ka": "გახადე `h1`-ის ტექსტი **წითელი** (`red`), ხოლო `p`-ს მიეცი **ყვითელი** ფონი (`yellow`)."
     },
-    "html": "<h1>CodeStreak</h1>\n<p>One lesson a day keeps the bugs away.</p>\n",
+    "html": "<h1>Nullberry</h1>\n<p>One lesson a day keeps the bugs away.</p>\n",
     "starterCode": "h1 {\n  \n}\n\np {\n  \n}\n",
     "solution": "h1 {\n  color: red;\n}\n\np {\n  background-color: yellow;\n}\n",
     "checks": [

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { FlameMascot } from "@/components/mascot/FlameMascot";
+import { BerryMascot } from "@/components/mascot/BerryMascot";
 import { Badge, buttonStyles, Card, ProgressBar } from "@/components/ui";
 import { isLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -42,7 +42,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         {/* A little preview of the game: mascot + streak card (example numbers) */}
         <div className="relative mx-auto flex w-full max-w-sm flex-col items-center">
           <div className="animate-float">
-            <FlameMascot mood="excited" size={150} label={tMascot("label")} />
+            <BerryMascot mood="excited" size={150} label={tMascot("label")} />
           </div>
           <Card className="animate-pop -mt-4 w-full rotate-2">
             <div className="flex items-center justify-between">

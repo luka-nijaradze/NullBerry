@@ -1,3 +1,3 @@
 export const siteConfig = {
-  name: "CodeStreak",
+  name: "Nullberry",
 } as const;
