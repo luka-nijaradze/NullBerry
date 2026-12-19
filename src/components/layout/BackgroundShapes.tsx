@@ -59,7 +59,7 @@ export function BackgroundShapes() {
       </Shape>
 
       {/* Yellow star, bottom left */}
-      <Shape className="bottom-16 -left-8 hidden w-32 -rotate-12 md:block lg:w-40">
+      <Shape className="bottom-16 -left-8 hidden w-40 -rotate-12 xl:block">
         <svg viewBox="0 0 100 100">
           <path
             d="M50 4l13 29 32 3-24 21 7 31-28-16-28 16 7-31L5 36l32-3Z"
