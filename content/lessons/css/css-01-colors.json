@@ -1,0 +1,43 @@
+{
+  "id": "css-01-colors",
+  "section": "css",
+  "order": 1,
+  "xp": 20,
+  "title": { "en": "Colors", "ka": "ფერები" },
+  "body": {
+    "en": "## Colors in CSS\n\nCSS (Cascading Style Sheets) controls how a page **looks**. A CSS rule has a **selector** (which elements to style) and **properties** (what to change):\n\n```css\nh1 {\n  color: green;\n}\n```\n\n- `color` changes the text color\n- `background-color` changes the background\n\nYou can write a color as a name (`red`), a hex code (`#ff0000`) or `rgb(255, 0, 0)`.",
+    "ka": "## ფერები CSS-ში\n\nCSS (Cascading Style Sheets) განსაზღვრავს, როგორ **გამოიყურება** გვერდი. CSS წესი შედგება **სელექტორისგან** (რომელ ელემენტებს ვასტილებთ) და **თვისებებისგან** (რას ვცვლით):\n\n```css\nh1 {\n  color: green;\n}\n```\n\n- `color` ცვლის ტექსტის ფერს\n- `background-color` ცვლის ფონის ფერს\n\nფერი შეგიძლია ჩაწერო სახელით (`red`), hex კოდით (`#ff0000`) ან `rgb(255, 0, 0)`-ით."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Make the `h1` text **red** and give the `p` a **yellow** background.",
+      "ka": "გახადე `h1`-ის ტექსტი **წითელი** (`red`), ხოლო `p`-ს მიეცი **ყვითელი** ფონი (`yellow`)."
+    },
+    "html": "<h1>CodeStreak</h1>\n<p>One lesson a day keeps the bugs away.</p>\n",
+    "starterCode": "h1 {\n  \n}\n\np {\n  \n}\n",
+    "solution": "h1 {\n  color: red;\n}\n\np {\n  background-color: yellow;\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": "h1",
+        "property": "color",
+        "value": "rgb(255, 0, 0)",
+        "message": {
+          "en": "The `h1` text should be red.",
+          "ka": "`h1`-ის ტექსტი უნდა იყოს წითელი."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": "p",
+        "property": "background-color",
+        "value": "rgb(255, 255, 0)",
+        "message": {
+          "en": "The `p` background should be yellow.",
+          "ka": "`p`-ის ფონი უნდა იყოს ყვითელი."
+        }
+      }
+    ]
+  }
+}
