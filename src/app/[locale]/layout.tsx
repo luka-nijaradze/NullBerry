@@ -3,6 +3,7 @@ import { Geist_Mono, Noto_Sans_Georgian, Nunito } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BackgroundShapes } from "@/components/layout/BackgroundShapes";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { isLocale } from "@/i18n/locales";
 import { routing } from "@/i18n/routing";
@@ -41,7 +42,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       lang={locale}
       className={`${nunito.variable} ${geistMono.variable} ${notoGeorgian.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="relative isolate flex min-h-full flex-col">
+        <BackgroundShapes />
         <NextIntlClientProvider>
           <SiteHeader />
           {children}
