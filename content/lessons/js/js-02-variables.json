@@ -1,0 +1,51 @@
+{
+  "id": "js-02-variables",
+  "section": "js",
+  "order": 2,
+  "xp": 10,
+  "title": {
+    "en": "Variables and numbers",
+    "ka": "ცვლადები და რიცხვები"
+  },
+  "body": {
+    "en": "## Storing values\n\nA **variable** is a name for a value, so you can use it later. Modern JavaScript has two keywords:\n\n```js\nconst pricePerMonth = 9;   // can't be reassigned\nlet lessonsDone = 0;       // can change later\nlessonsDone = lessonsDone + 1;\n```\n\n- **`const`** — use it by default. It tells readers \"this won't change\", which prevents a whole class of bugs.\n- **`let`** — use it only when the value really must change (counters, totals in a loop).\n- `var` — the old way. You'll see it in old code; don't use it in new code.\n\n### Numbers and math\n\n```js\nconst total = 9 * 12;      // 108\nconst half = 10 / 4;       // 2.5\nconst left = 10 % 3;       // 1  (remainder)\nconst big = 2 ** 10;       // 1024 (power)\n```\n\nThe usual math rules apply: `*` and `/` happen before `+` and `-`. Use parentheses to be clear: `(a + b) * 2`.\n\n### Naming\n\nUse **camelCase** and descriptive names: `secondsPerMinute` beats `x` or `spm`. Good names are the cheapest documentation you'll ever write.\n\n> Tip: `console.log(total)` prints a value in the console below the editor — use it to check your thinking at any time.",
+    "ka": "## მნიშვნელობების შენახვა\n\n**ცვლადი** არის სახელი მნიშვნელობისთვის, რომ მოგვიანებით გამოიყენო. თანამედროვე JavaScript-ს ორი საკვანძო სიტყვა აქვს:\n\n```js\nconst pricePerMonth = 9;   // ვერ მიენიჭება ახალი მნიშვნელობა\nlet lessonsDone = 0;       // შეიძლება მოგვიანებით შეიცვალოს\nlessonsDone = lessonsDone + 1;\n```\n\n- **`const`** — გამოიყენე ნაგულისხმევად. ის მკითხველს ეუბნება „ეს არ შეიცვლება“, რაც შეცდომების მთელ კლასს აცილებს.\n- **`let`** — გამოიყენე მხოლოდ მაშინ, როცა მნიშვნელობა ნამდვილად უნდა შეიცვალოს (მთვლელები, ჯამები ციკლში).\n- `var` — ძველი გზა. ძველ კოდში ნახავ; ახალ კოდში ნუ გამოიყენებ.\n\n### რიცხვები და მათემატიკა\n\n```js\nconst total = 9 * 12;      // 108\nconst half = 10 / 4;       // 2.5\nconst left = 10 % 3;       // 1  (ნაშთი)\nconst big = 2 ** 10;       // 1024 (ხარისხი)\n```\n\nმოქმედებს ჩვეულებრივი მათემატიკური წესები: `*` და `/` სრულდება `+`-სა და `-`-მდე. სიცხადისთვის გამოიყენე ფრჩხილები: `(a + b) * 2`.\n\n### დასახელება\n\nგამოიყენე **camelCase** და აღწერითი სახელები: `secondsPerMinute` ჯობია `x`-ს ან `spm`-ს. კარგი სახელები ყველაზე იაფი დოკუმენტაციაა, რასაც ოდესმე დაწერ.\n\n> რჩევა: `console.log(total)` მნიშვნელობას რედაქტორის ქვემოთ კონსოლში ბეჭდავს — გამოიყენე ნებისმიერ დროს, შენი ლოგიკის შესამოწმებლად."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `secondsInDays(days)`. Inside, create `const` variables `hoursPerDay`, `minutesPerHour` and `secondsPerMinute`, then return how many seconds are in `days` days.",
+      "ka": "დაწერე `secondsInDays(days)`. შიგნით შექმენი `const` ცვლადები `hoursPerDay`, `minutesPerHour` და `secondsPerMinute`, და დააბრუნე, რამდენი წამია `days` დღეში."
+    },
+    "starterCode": "function secondsInDays(days) {\n  // create your const variables here\n\n  // return the total number of seconds\n}\n",
+    "solution": "function secondsInDays(days) {\n  const hoursPerDay = 24;\n  const minutesPerHour = 60;\n  const secondsPerMinute = 60;\n  return days * hoursPerDay * minutesPerHour * secondsPerMinute;\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "secondsInDays",
+        "cases": [
+          {
+            "args": [1],
+            "expected": 86400
+          },
+          {
+            "args": [2],
+            "expected": 172800
+          },
+          {
+            "args": [0],
+            "expected": 0
+          },
+          {
+            "args": [7],
+            "expected": 604800
+          }
+        ],
+        "message": {
+          "en": "`secondsInDays(1)` should return `86400` (24 × 60 × 60).",
+          "ka": "`secondsInDays(1)` უნდა აბრუნებდეს `86400`-ს (24 × 60 × 60)."
+        }
+      }
+    ]
+  }
+}

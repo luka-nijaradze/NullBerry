@@ -1,0 +1,87 @@
+{
+  "id": "js-20-classes",
+  "section": "js",
+  "order": 20,
+  "xp": 30,
+  "title": {
+    "en": "Classes",
+    "ka": "კლასები"
+  },
+  "body": {
+    "en": "## Blueprints for objects\n\nWhen you need many objects of the same kind — accounts, players, products — each with its own data **and** behavior, use a **class**:\n\n```js\nclass Account {\n  constructor(owner, balance = 0) {\n    this.owner = owner;\n    this.balance = balance;\n  }\n\n  deposit(amount) {\n    this.balance += amount;\n  }\n\n  withdraw(amount) {\n    if (amount > this.balance) {\n      throw new Error(\"Insufficient funds\");\n    }\n    this.balance -= amount;\n  }\n}\n\nconst account = new Account(\"Nino\", 100);\naccount.deposit(50);\naccount.balance;   // 150\n```\n\n- `class Account` — the blueprint. Class names use **PascalCase**.\n- `constructor` — runs once when you write `new Account(...)`, to set up the object.\n- `this` — the specific object being created or used.\n- **Methods** like `deposit` — functions that belong to every account.\n\n### Why classes?\n\nThe rules live **next to the data they protect**. Nobody can forget to check the balance before withdrawing, because the only way to withdraw is the method that checks it. This idea is called **encapsulation**.\n\nYou'll meet classes constantly: in browser APIs (`new Date()`, `new Set()`, `new Error()`), in Node.js, and in many frameworks.",
+    "ka": "## ობიექტების შაბლონები\n\nროცა ერთი სახის ბევრი ობიექტი გჭირდება — ანგარიშები, მოთამაშეები, პროდუქტები — თითოეული საკუთარი მონაცემებით **და** ქცევით, გამოიყენე **კლასი**:\n\n```js\nclass Account {\n  constructor(owner, balance = 0) {\n    this.owner = owner;\n    this.balance = balance;\n  }\n\n  deposit(amount) {\n    this.balance += amount;\n  }\n\n  withdraw(amount) {\n    if (amount > this.balance) {\n      throw new Error(\"Insufficient funds\");\n    }\n    this.balance -= amount;\n  }\n}\n\nconst account = new Account(\"Nino\", 100);\naccount.deposit(50);\naccount.balance;   // 150\n```\n\n- `class Account` — შაბლონი. კლასების სახელები **PascalCase**-ით იწერება.\n- `constructor` — სრულდება ერთხელ, როცა წერ `new Account(...)`, ობიექტის მოსამზადებლად.\n- `this` — კონკრეტული ობიექტი, რომელიც იქმნება ან გამოიყენება.\n- **მეთოდები**, მაგალითად `deposit` — ფუნქციები, რომლებიც ყველა ანგარიშს ეკუთვნის.\n\n### რატომ კლასები?\n\nწესები **იმ მონაცემების გვერდით ცხოვრობენ, რომლებსაც იცავენ**. ვერავინ დაივიწყებს ბალანსის შემოწმებას გატანამდე, რადგან გატანის ერთადერთი გზა ის მეთოდია, რომელიც ამოწმებს. ამ იდეას **ინკაფსულაცია** ჰქვია.\n\nკლასებს მუდმივად შეხვდები: ბრაუზერის API-ებში (`new Date()`, `new Set()`, `new Error()`), Node.js-ში და ბევრ ფრეიმვორკში."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write a class `Account` with a `constructor(owner, balance)`, a `deposit(amount)` method, and a `withdraw(amount)` method that **throws** an error if there isn't enough money. Then write `runTransactions(start, operations)`: create an `Account` with `start`, apply each operation (`{ type: \"deposit\" | \"withdraw\", amount }`), **skip** withdrawals that fail, and return the final balance.",
+      "ka": "დაწერე კლასი `Account` `constructor(owner, balance)`-ით, `deposit(amount)` მეთოდით და `withdraw(amount)` მეთოდით, რომელიც შეცდომას **ისვრის**, თუ თანხა არ არის საკმარისი. შემდეგ დაწერე `runTransactions(start, operations)`: შექმენი `Account` `start` თანხით, შეასრულე თითოეული ოპერაცია (`{ type: \"deposit\" | \"withdraw\", amount }`), **გამოტოვე** წარუმატებელი გატანები და დააბრუნე საბოლოო ბალანსი."
+    },
+    "starterCode": "class Account {\n  // constructor, deposit, withdraw\n}\n\nfunction runTransactions(start, operations) {\n  // create an Account, apply operations (use try/catch for withdraw), return the balance\n}\n",
+    "solution": "class Account {\n  constructor(owner, balance = 0) {\n    this.owner = owner;\n    this.balance = balance;\n  }\n\n  deposit(amount) {\n    this.balance += amount;\n  }\n\n  withdraw(amount) {\n    if (amount > this.balance) {\n      throw new Error(\"Insufficient funds\");\n    }\n    this.balance -= amount;\n  }\n}\n\nfunction runTransactions(start, operations) {\n  const account = new Account(\"me\", start);\n  for (const op of operations) {\n    try {\n      if (op.type === \"deposit\") account.deposit(op.amount);\n      if (op.type === \"withdraw\") account.withdraw(op.amount);\n    } catch (error) {\n      // not enough money: skip this withdrawal\n    }\n  }\n  return account.balance;\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "runTransactions",
+        "cases": [
+          {
+            "args": [
+              100,
+              [
+                {
+                  "type": "deposit",
+                  "amount": 50
+                },
+                {
+                  "type": "withdraw",
+                  "amount": 30
+                }
+              ]
+            ],
+            "expected": 120
+          },
+          {
+            "args": [
+              20,
+              [
+                {
+                  "type": "withdraw",
+                  "amount": 50
+                },
+                {
+                  "type": "deposit",
+                  "amount": 10
+                }
+              ]
+            ],
+            "expected": 30
+          },
+          {
+            "args": [0, []],
+            "expected": 0
+          },
+          {
+            "args": [
+              50,
+              [
+                {
+                  "type": "withdraw",
+                  "amount": 50
+                },
+                {
+                  "type": "withdraw",
+                  "amount": 1
+                }
+              ]
+            ],
+            "expected": 0
+          }
+        ],
+        "message": {
+          "en": "`runTransactions(100, [deposit 50, withdraw 30])` should return `120`; failed withdrawals must be skipped.",
+          "ka": "`runTransactions(100, [deposit 50, withdraw 30])` უნდა აბრუნებდეს `120`-ს; წარუმატებელი გატანები უნდა გამოტოვდეს."
+        }
+      }
+    ]
+  }
+}

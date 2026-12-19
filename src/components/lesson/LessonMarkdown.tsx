@@ -12,6 +12,13 @@ const components: Components = {
   ul: (props) => <ul className="my-3 flex list-disc flex-col gap-1.5 pl-6" {...props} />,
   ol: (props) => <ol className="my-3 flex list-decimal flex-col gap-1.5 pl-6" {...props} />,
   strong: (props) => <strong className="text-flame-700 font-extrabold" {...props} />,
+  // "> Tip: …" callouts in lessons.
+  blockquote: (props) => (
+    <blockquote
+      className="border-flame-300 bg-flame-100/60 my-4 rounded-r-2xl border-l-4 px-4 py-1"
+      {...props}
+    />
+  ),
   a: (props) => <a className="text-css-dark font-bold underline" {...props} />,
   pre: (props) => (
     <pre

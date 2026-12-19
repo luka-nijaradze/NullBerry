@@ -1,0 +1,75 @@
+{
+  "id": "html-18-input-types",
+  "section": "html",
+  "order": 18,
+  "xp": 30,
+  "title": {
+    "en": "Smarter input types",
+    "ka": "უფრო ჭკვიანი ველის ტიპები"
+  },
+  "body": {
+    "en": "## The right field for the right data\n\nPicking the correct `type` is one of the cheapest UX wins on the web. The browser gives you the right keyboard, a built-in picker and validation — for free.\n\n```html\n<input type=\"number\" min=\"1\" max=\"10\" step=\"1\">\n<input type=\"date\">\n<input type=\"range\" min=\"0\" max=\"100\">\n<input type=\"tel\" autocomplete=\"tel\">\n<input type=\"password\" autocomplete=\"new-password\">\n<input type=\"search\">\n```\n\n- `number` — a numeric keypad on phones; `min`, `max` and `step` limit the value.\n- `date` — a calendar picker, and the value is always sent as `YYYY-MM-DD`, whatever the user's language.\n- `range` — a slider, for when the exact number doesn't matter (volume, brightness).\n- `tel` — a phone keypad. (Phone numbers aren't real numbers: never use `type=\"number\"` for them — it drops leading zeros!)\n\n### `autocomplete`: help people fill forms faster\n\n`autocomplete` tells the browser and password managers what a field is, so they can fill it in one tap: `name`, `email`, `tel`, `street-address`, `postal-code`, `current-password`, `new-password`, `one-time-code`…\n\nCheckout forms with good `autocomplete` values measurably convert better — fewer typing steps means fewer people give up.",
+    "ka": "## სწორი ველი სწორი მონაცემისთვის\n\nსწორი `type`-ის არჩევა ვებში მომხმარებლის გამოცდილების ერთ-ერთი ყველაზე იაფი გაუმჯობესებაა. ბრაუზერი უფასოდ გაძლევს სწორ კლავიატურას, ჩაშენებულ ამომრჩევს და ვალიდაციას.\n\n```html\n<input type=\"number\" min=\"1\" max=\"10\" step=\"1\">\n<input type=\"date\">\n<input type=\"range\" min=\"0\" max=\"100\">\n<input type=\"tel\" autocomplete=\"tel\">\n<input type=\"password\" autocomplete=\"new-password\">\n<input type=\"search\">\n```\n\n- `number` — ციფრული კლავიატურა ტელეფონზე; `min`, `max` და `step` ზღუდავს მნიშვნელობას.\n- `date` — კალენდარი, და მნიშვნელობა ყოველთვის იგზავნება `YYYY-MM-DD` ფორმატში, მომხმარებლის ენის მიუხედავად.\n- `range` — სლაიდერი, როცა ზუსტ რიცხვს მნიშვნელობა არ აქვს (ხმა, სიკაშკაშე).\n- `tel` — სატელეფონო კლავიატურა. (ტელეფონის ნომრები ნამდვილი რიცხვები არ არის: არასდროს გამოიყენო მათთვის `type=\"number\"` — ის საწყის ნულებს შლის!)\n\n### `autocomplete`: დაეხმარე ადამიანებს ფორმების სწრაფად შევსებაში\n\n`autocomplete` ბრაუზერს და პაროლების მენეჯერებს ეუბნება, რა არის ველი, რომ ერთი შეხებით შეავსონ: `name`, `email`, `tel`, `street-address`, `postal-code`, `current-password`, `new-password`, `one-time-code`…\n\nგადახდის ფორმები კარგი `autocomplete` მნიშვნელობებით გაზომვადად უკეთ მუშაობს — ნაკლები აკრეფა ნიშნავს, რომ ნაკლები ადამიანი თმობს."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Fix the sign-up form: `#age` should be `type=\"number\"` with `min=\"13\"`, `#birthday` should be `type=\"date\"`, and `#phone` should be `type=\"tel\"` with `autocomplete=\"tel\"`.",
+      "ka": "გაასწორე რეგისტრაციის ფორმა: `#age` უნდა იყოს `type=\"number\"` `min=\"13\"`-ით, `#birthday` — `type=\"date\"`, ხოლო `#phone` — `type=\"tel\"` `autocomplete=\"tel\"`-ით."
+    },
+    "starterCode": "<form>\n  <label for=\"age\">Age</label>\n  <input type=\"text\" id=\"age\" name=\"age\">\n\n  <label for=\"birthday\">Birthday</label>\n  <input type=\"text\" id=\"birthday\" name=\"birthday\">\n\n  <label for=\"phone\">Phone</label>\n  <input type=\"text\" id=\"phone\" name=\"phone\">\n\n  <button type=\"submit\">Create account</button>\n</form>\n",
+    "solution": "<form>\n  <label for=\"age\">Age</label>\n  <input type=\"number\" id=\"age\" name=\"age\" min=\"13\">\n\n  <label for=\"birthday\">Birthday</label>\n  <input type=\"date\" id=\"birthday\" name=\"birthday\">\n\n  <label for=\"phone\">Phone</label>\n  <input type=\"tel\" id=\"phone\" name=\"phone\" autocomplete=\"tel\">\n\n  <button type=\"submit\">Create account</button>\n</form>\n",
+    "checks": [
+      {
+        "type": "attributeEquals",
+        "selector": "#age",
+        "attribute": "type",
+        "value": "number",
+        "message": {
+          "en": "`#age` should be `type=\"number\"`.",
+          "ka": "`#age` უნდა იყოს `type=\"number\"`."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "#age",
+        "attribute": "min",
+        "value": "13",
+        "message": {
+          "en": "Give `#age` `min=\"13\"`.",
+          "ka": "`#age`-ს მიეცი `min=\"13\"`."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "#birthday",
+        "attribute": "type",
+        "value": "date",
+        "message": {
+          "en": "`#birthday` should be `type=\"date\"`.",
+          "ka": "`#birthday` უნდა იყოს `type=\"date\"`."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "#phone",
+        "attribute": "type",
+        "value": "tel",
+        "message": {
+          "en": "`#phone` should be `type=\"tel\"`.",
+          "ka": "`#phone` უნდა იყოს `type=\"tel\"`."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "#phone",
+        "attribute": "autocomplete",
+        "value": "tel",
+        "message": {
+          "en": "Give `#phone` `autocomplete=\"tel\"`.",
+          "ka": "`#phone`-ს მიეცი `autocomplete=\"tel\"`."
+        }
+      }
+    ]
+  }
+}

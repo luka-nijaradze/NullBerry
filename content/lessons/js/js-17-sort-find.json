@@ -1,0 +1,120 @@
+{
+  "id": "js-17-sort-find",
+  "section": "js",
+  "order": 17,
+  "xp": 30,
+  "title": {
+    "en": "Sorting and searching arrays",
+    "ka": "მასივების დალაგება და ძებნა"
+  },
+  "body": {
+    "en": "## Finding things\n\n```js\nconst users = [\n  { name: \"Ana\", xp: 340 },\n  { name: \"Luka\", xp: 980 },\n  { name: \"Nino\", xp: 610 },\n];\n\nusers.find((u) => u.xp > 500);        // { name: \"Luka\", xp: 980 } — the FIRST match\nusers.findIndex((u) => u.name === \"Nino\"); // 2\nusers.some((u) => u.xp > 900);        // true  — at least one matches\nusers.every((u) => u.xp > 100);       // true  — all of them match\n```\n\n`find` returns the item itself (or `undefined`), which is often exactly what you need — no loop required.\n\n## Sorting\n\n`sort` takes a **compare function** `(a, b) => number`:\n\n- negative → `a` comes first\n- positive → `b` comes first\n\n```js\nnumbers.sort((a, b) => a - b);          // ascending: 1, 2, 10\nusers.sort((a, b) => b.xp - a.xp);      // highest XP first\nnames.sort((a, b) => a.localeCompare(b)); // alphabetical, language-aware\n```\n\n### Two classic traps\n\n1. **Without a compare function, `sort` compares as text**: `[10, 2, 1].sort()` gives `[1, 10, 2]`! Always pass one for numbers.\n2. **`sort` changes the original array.** If the caller didn't expect that, it's a nasty bug. Copy first: `[...users].sort(...)` — or use the newer `users.toSorted(...)`.",
+    "ka": "## რაიმეს პოვნა\n\n```js\nconst users = [\n  { name: \"Ana\", xp: 340 },\n  { name: \"Luka\", xp: 980 },\n  { name: \"Nino\", xp: 610 },\n];\n\nusers.find((u) => u.xp > 500);        // { name: \"Luka\", xp: 980 } — პირველი დამთხვევა\nusers.findIndex((u) => u.name === \"Nino\"); // 2\nusers.some((u) => u.xp > 900);        // true  — ერთი მაინც ემთხვევა\nusers.every((u) => u.xp > 100);       // true  — ყველა ემთხვევა\n```\n\n`find` აბრუნებს თავად ელემენტს (ან `undefined`-ს), რაც ხშირად ზუსტად ის არის, რაც გჭირდება — ციკლის გარეშე.\n\n## დალაგება\n\n`sort` იღებს **შედარების ფუნქციას** `(a, b) => number`:\n\n- უარყოფითი → `a` წინ მოდის\n- დადებითი → `b` წინ მოდის\n\n```js\nnumbers.sort((a, b) => a - b);          // ზრდადობით: 1, 2, 10\nusers.sort((a, b) => b.xp - a.xp);      // ყველაზე მეტი XP პირველი\nnames.sort((a, b) => a.localeCompare(b)); // ანბანურად, ენის გათვალისწინებით\n```\n\n### ორი კლასიკური ხაფანგი\n\n1. **შედარების ფუნქციის გარეშე `sort` ტექსტად ადარებს**: `[10, 2, 1].sort()` იძლევა `[1, 10, 2]`-ს! რიცხვებისთვის ყოველთვის გადაეცი.\n2. **`sort` ორიგინალ მასივს ცვლის.** თუ გამომძახებელი ამას არ ელოდა, ეს საზიზღარი შეცდომაა. ჯერ დააკოპირე: `[...users].sort(...)` — ან გამოიყენე უფრო ახალი `users.toSorted(...)`."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `topPlayers(players, n)` that returns the **names** of the `n` players with the most `xp`, highest first, **without changing** the original array. Also write `findPlayer(players, name)` that returns the matching player object, or `null` if there isn't one.",
+      "ka": "დაწერე `topPlayers(players, n)`, რომელიც აბრუნებს ყველაზე მეტი `xp`-ის მქონე `n` მოთამაშის **სახელებს**, უდიდესიდან დაწყებული, ორიგინალი მასივის **შეცვლის გარეშე**. ასევე დაწერე `findPlayer(players, name)`, რომელიც აბრუნებს შესაბამის მოთამაშის ობიექტს, ან `null`-ს, თუ ასეთი არ არის."
+    },
+    "starterCode": "function topPlayers(players, n) {\n  // copy, sort by xp (highest first), take n, return names\n}\n\nfunction findPlayer(players, name) {\n  // use find; return null when nobody matches\n}\n",
+    "solution": "function topPlayers(players, n) {\n  return [...players]\n    .sort((a, b) => b.xp - a.xp)\n    .slice(0, n)\n    .map((player) => player.name);\n}\n\nfunction findPlayer(players, name) {\n  return players.find((player) => player.name === name) ?? null;\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "topPlayers",
+        "cases": [
+          {
+            "args": [
+              [
+                {
+                  "name": "Ana",
+                  "xp": 340
+                },
+                {
+                  "name": "Luka",
+                  "xp": 980
+                },
+                {
+                  "name": "Nino",
+                  "xp": 610
+                },
+                {
+                  "name": "Gio",
+                  "xp": 120
+                }
+              ],
+              2
+            ],
+            "expected": ["Luka", "Nino"]
+          },
+          {
+            "args": [
+              [
+                {
+                  "name": "Ana",
+                  "xp": 5
+                },
+                {
+                  "name": "Luka",
+                  "xp": 50
+                }
+              ],
+              5
+            ],
+            "expected": ["Luka", "Ana"]
+          },
+          {
+            "args": [[], 3],
+            "expected": []
+          }
+        ],
+        "message": {
+          "en": "`topPlayers` should return the top `n` names by xp, highest first.",
+          "ka": "`topPlayers` უნდა აბრუნებდეს xp-ით საუკეთესო `n` სახელს, უდიდესიდან დაწყებული."
+        }
+      },
+      {
+        "type": "jsTest",
+        "functionName": "findPlayer",
+        "cases": [
+          {
+            "args": [
+              [
+                {
+                  "name": "Ana",
+                  "xp": 340
+                },
+                {
+                  "name": "Luka",
+                  "xp": 980
+                }
+              ],
+              "Luka"
+            ],
+            "expected": {
+              "name": "Luka",
+              "xp": 980
+            }
+          },
+          {
+            "args": [
+              [
+                {
+                  "name": "Ana",
+                  "xp": 340
+                }
+              ],
+              "Zura"
+            ],
+            "expected": null
+          }
+        ],
+        "message": {
+          "en": "`findPlayer` should return the matching object, or `null`.",
+          "ka": "`findPlayer` უნდა აბრუნებდეს შესაბამის ობიექტს, ან `null`-ს."
+        }
+      }
+    ]
+  }
+}

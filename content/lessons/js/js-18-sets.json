@@ -1,0 +1,69 @@
+{
+  "id": "js-18-sets",
+  "section": "js",
+  "order": 18,
+  "xp": 20,
+  "title": {
+    "en": "Unique values with Set",
+    "ka": "უნიკალური მნიშვნელობები Set-ით"
+  },
+  "body": {
+    "en": "## A collection without duplicates\n\nA **`Set`** stores values with **no duplicates**. Adding something that's already there does nothing.\n\n```js\nconst tags = new Set();\ntags.add(\"css\");\ntags.add(\"html\");\ntags.add(\"css\");   // ignored — already in the set\n\ntags.size;          // 2\ntags.has(\"html\");   // true — and very fast, even with millions of items\ntags.delete(\"css\");\n```\n\n### Removing duplicates in one line\n\n```js\nconst visits = [\"home\", \"blog\", \"home\", \"pricing\", \"blog\"];\nconst unique = [...new Set(visits)];   // [\"home\", \"blog\", \"pricing\"]\n```\n\n`new Set(array)` drops the duplicates, and the spread `[...set]` turns it back into an array. The original order is kept.\n\n### Why not just use an array?\n\n`array.includes(x)` checks items one by one — fine for 10 items, slow for 100,000. `set.has(x)` is near-instant at any size. Whenever you keep asking \"have I seen this already?\", reach for a `Set`.\n\n### Comparing values\n\nSets use `===`-style comparison, so they work great for strings and numbers. Two different objects that *look* the same count as two separate values.",
+    "ka": "## კოლექცია დუბლიკატების გარეშე\n\n**`Set`** ინახავს მნიშვნელობებს **დუბლიკატების გარეშე**. იმის დამატება, რაც უკვე არის, არაფერს აკეთებს.\n\n```js\nconst tags = new Set();\ntags.add(\"css\");\ntags.add(\"html\");\ntags.add(\"css\");   // იგნორირდება — უკვე არის\n\ntags.size;          // 2\ntags.has(\"html\");   // true — და ძალიან სწრაფად, მილიონობით ელემენტზეც კი\ntags.delete(\"css\");\n```\n\n### დუბლიკატების მოშორება ერთ ხაზში\n\n```js\nconst visits = [\"home\", \"blog\", \"home\", \"pricing\", \"blog\"];\nconst unique = [...new Set(visits)];   // [\"home\", \"blog\", \"pricing\"]\n```\n\n`new Set(array)` შლის დუბლიკატებს, ხოლო spread `[...set]` მას ისევ მასივად აქცევს. საწყისი თანმიმდევრობა ნარჩუნდება.\n\n### რატომ არა უბრალოდ მასივი?\n\n`array.includes(x)` ელემენტებს სათითაოდ ამოწმებს — 10 ელემენტისთვის კარგია, 100 000-ისთვის ნელი. `set.has(x)` თითქმის მყისიერია ნებისმიერ ზომაზე. როცა მუდმივად კითხულობ „ეს უკვე ვნახე?“, გამოიყენე `Set`.\n\n### მნიშვნელობების შედარება\n\nSet-ები `===`-ის მსგავს შედარებას იყენებს, ამიტომ შესანიშნავად მუშაობს სტრიქონებსა და რიცხვებზე. ორი სხვადასხვა ობიექტი, რომლებიც ერთნაირად *გამოიყურება*, ორ ცალკე მნიშვნელობად ითვლება."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `uniqueTags(tags)` that returns the tags without duplicates, in their original order. Then write `hasDuplicates(items)` that returns `true` if any value appears more than once.",
+      "ka": "დაწერე `uniqueTags(tags)`, რომელიც აბრუნებს თეგებს დუბლიკატების გარეშე, საწყისი თანმიმდევრობით. შემდეგ დაწერე `hasDuplicates(items)`, რომელიც აბრუნებს `true`-ს, თუ რომელიმე მნიშვნელობა ერთზე მეტჯერ გვხვდება."
+    },
+    "starterCode": "function uniqueTags(tags) {\n  // use a Set\n}\n\nfunction hasDuplicates(items) {\n  // compare sizes\n}\n",
+    "solution": "function uniqueTags(tags) {\n  return [...new Set(tags)];\n}\n\nfunction hasDuplicates(items) {\n  return new Set(items).size !== items.length;\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "uniqueTags",
+        "cases": [
+          {
+            "args": [["css", "html", "css", "js", "html"]],
+            "expected": ["css", "html", "js"]
+          },
+          {
+            "args": [["solo"]],
+            "expected": ["solo"]
+          },
+          {
+            "args": [[]],
+            "expected": []
+          }
+        ],
+        "message": {
+          "en": "`uniqueTags([\"css\", \"html\", \"css\"])` should return `[\"css\", \"html\"]`.",
+          "ka": "`uniqueTags([\"css\", \"html\", \"css\"])` უნდა აბრუნებდეს `[\"css\", \"html\"]`-ს."
+        }
+      },
+      {
+        "type": "jsTest",
+        "functionName": "hasDuplicates",
+        "cases": [
+          {
+            "args": [[1, 2, 3, 2]],
+            "expected": true
+          },
+          {
+            "args": [["a", "b", "c"]],
+            "expected": false
+          },
+          {
+            "args": [[]],
+            "expected": false
+          }
+        ],
+        "message": {
+          "en": "`hasDuplicates([1, 2, 3, 2])` should be `true`, and `hasDuplicates([\"a\", \"b\"])` `false`.",
+          "ka": "`hasDuplicates([1, 2, 3, 2])` უნდა იყოს `true`, ხოლო `hasDuplicates([\"a\", \"b\"])` — `false`."
+        }
+      }
+    ]
+  }
+}

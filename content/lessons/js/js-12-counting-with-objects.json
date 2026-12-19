@@ -1,0 +1,54 @@
+{
+  "id": "js-12-counting-with-objects",
+  "section": "js",
+  "order": 12,
+  "xp": 30,
+  "title": {
+    "en": "Counting with objects",
+    "ka": "დათვლა ობიექტებით"
+  },
+  "body": {
+    "en": "## Objects as lookup tables\n\nObjects aren't only for describing one thing. They're also perfect **lookup tables**: a key goes in, a value comes out. A classic use is counting how often things appear.\n\n```js\nconst votes = [\"pizza\", \"sushi\", \"pizza\", \"khinkali\", \"pizza\"];\n\nconst counts = {};\nfor (const vote of votes) {\n  if (counts[vote] === undefined) {\n    counts[vote] = 1;\n  } else {\n    counts[vote]++;\n  }\n}\n// { pizza: 3, sushi: 1, khinkali: 1 }\n```\n\nNotice `counts[vote]` uses **bracket notation**, because the key comes from a variable.\n\n### A shorter version\n\n```js\ncounts[vote] = (counts[vote] || 0) + 1;\n```\n\n`counts[vote] || 0` means \"the current count, or 0 if there isn't one yet\".\n\n### Looping over an object\n\n```js\nObject.keys(counts);     // [\"pizza\", \"sushi\", \"khinkali\"]\nObject.values(counts);   // [3, 1, 1]\nObject.entries(counts);  // [[\"pizza\", 3], [\"sushi\", 1], [\"khinkali\", 1]]\n\nfor (const [food, n] of Object.entries(counts)) {\n  console.log(`${food}: ${n}`);\n}\n```\n\nAnalytics dashboards, word clouds, \"most popular\" lists — they all start with this pattern.",
+    "ka": "## ობიექტები, როგორც საძიებო ცხრილები\n\nობიექტები მხოლოდ ერთი რაღაცის აღსაწერად არ არის. ისინი იდეალური **საძიებო ცხრილებიცაა**: გასაღები შედის, მნიშვნელობა გამოდის. კლასიკური გამოყენებაა იმის დათვლა, რამდენჯერ ჩნდება რაღაც.\n\n```js\nconst votes = [\"pizza\", \"sushi\", \"pizza\", \"khinkali\", \"pizza\"];\n\nconst counts = {};\nfor (const vote of votes) {\n  if (counts[vote] === undefined) {\n    counts[vote] = 1;\n  } else {\n    counts[vote]++;\n  }\n}\n// { pizza: 3, sushi: 1, khinkali: 1 }\n```\n\nშენიშნე, რომ `counts[vote]` იყენებს **ფრჩხილების ნოტაციას**, რადგან გასაღები ცვლადიდან მოდის.\n\n### უფრო მოკლე ვერსია\n\n```js\ncounts[vote] = (counts[vote] || 0) + 1;\n```\n\n`counts[vote] || 0` ნიშნავს „მიმდინარე რაოდენობა, ან 0, თუ ჯერ არ არსებობს“.\n\n### ობიექტზე ციკლი\n\n```js\nObject.keys(counts);     // [\"pizza\", \"sushi\", \"khinkali\"]\nObject.values(counts);   // [3, 1, 1]\nObject.entries(counts);  // [[\"pizza\", 3], [\"sushi\", 1], [\"khinkali\", 1]]\n\nfor (const [food, n] of Object.entries(counts)) {\n  console.log(`${food}: ${n}`);\n}\n```\n\nანალიტიკის დაფები, სიტყვების ღრუბლები, „ყველაზე პოპულარული“ სიები — ყველა ამ ნიმუშით იწყება."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `countVotes(votes)` that takes an array of strings and returns an object counting each one. `countVotes([\"a\", \"b\", \"a\"])` → `{ a: 2, b: 1 }`. An empty array returns `{}`.",
+      "ka": "დაწერე `countVotes(votes)`, რომელიც იღებს სტრიქონების მასივს და აბრუნებს ობიექტს, სადაც თითოეული დათვლილია. `countVotes([\"a\", \"b\", \"a\"])` → `{ a: 2, b: 1 }`. ცარიელი მასივი აბრუნებს `{}`-ს."
+    },
+    "starterCode": "function countVotes(votes) {\n  const counts = {};\n  // loop and count\n\n}\n",
+    "solution": "function countVotes(votes) {\n  const counts = {};\n  for (const vote of votes) {\n    counts[vote] = (counts[vote] || 0) + 1;\n  }\n  return counts;\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "countVotes",
+        "cases": [
+          {
+            "args": [["pizza", "sushi", "pizza", "khinkali", "pizza"]],
+            "expected": {
+              "pizza": 3,
+              "sushi": 1,
+              "khinkali": 1
+            }
+          },
+          {
+            "args": [["a", "b", "a"]],
+            "expected": {
+              "a": 2,
+              "b": 1
+            }
+          },
+          {
+            "args": [[]],
+            "expected": {}
+          }
+        ],
+        "message": {
+          "en": "`countVotes([\"a\", \"b\", \"a\"])` should return `{ a: 2, b: 1 }`.",
+          "ka": "`countVotes([\"a\", \"b\", \"a\"])` უნდა აბრუნებდეს `{ a: 2, b: 1 }`-ს."
+        }
+      }
+    ]
+  }
+}

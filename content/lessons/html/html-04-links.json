@@ -1,0 +1,64 @@
+{
+  "id": "html-04-links",
+  "section": "html",
+  "order": 4,
+  "xp": 10,
+  "title": {
+    "en": "Links",
+    "ka": "ბმულები"
+  },
+  "body": {
+    "en": "## The \"hyper\" in HyperText\n\nLinks are what make the web a *web*. A link is an `<a>` (anchor) tag with an `href` attribute that says where it goes:\n\n```html\n<a href=\"https://example.com\">Visit Example</a>\n```\n\nAn **attribute** is extra information written inside the opening tag, as `name=\"value\"`.\n\n### Kinds of `href`\n\n- **Absolute URL** — a full address: `https://developer.mozilla.org`\n- **Relative URL** — a page on the same site: `about.html` or `/pricing`\n- **Email** — `mailto:hello@example.com`\n- **Same page** — `#contact` jumps to the element with `id=\"contact\"`\n\n### Opening in a new tab\n\n```html\n<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Docs</a>\n```\n\n`target=\"_blank\"` opens a new tab. Add `rel=\"noopener\"` too: it stops the new page from controlling yours — a small but real security habit.\n\n### Write good link text\n\nThe text between the tags is what users (and screen readers) read. \"Read the pricing guide\" is clear on its own; \"click here\" is not.",
+    "ka": "## „ჰიპერ“ სიტყვაში HyperText\n\nბმულები აქცევს ვებს *ქსელად*. ბმული არის `<a>` (anchor) თეგი `href` ატრიბუტით, რომელიც მიუთითებს, სად მიდის ის:\n\n```html\n<a href=\"https://example.com\">ეწვიე Example-ს</a>\n```\n\n**ატრიბუტი** არის დამატებითი ინფორმაცია, რომელიც გამხსნელ თეგში იწერება ასე: `name=\"value\"`.\n\n### `href`-ის სახეები\n\n- **აბსოლუტური URL** — სრული მისამართი: `https://developer.mozilla.org`\n- **ფარდობითი URL** — გვერდი იმავე საიტზე: `about.html` ან `/pricing`\n- **ელფოსტა** — `mailto:hello@example.com`\n- **იმავე გვერდზე** — `#contact` გადაგიყვანს ელემენტთან, რომელსაც აქვს `id=\"contact\"`\n\n### ახალ ჩანართში გახსნა\n\n```html\n<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">დოკუმენტაცია</a>\n```\n\n`target=\"_blank\"` ხსნის ახალ ჩანართს. დაამატე `rel=\"noopener\"`-იც: ის ახალ გვერდს არ აძლევს შენი გვერდის მართვის საშუალებას — პატარა, მაგრამ რეალური უსაფრთხოების ჩვევა.\n\n### დაწერე კარგი ბმულის ტექსტი\n\nთეგებს შორის ტექსტს კითხულობენ მომხმარებლები (და ეკრანის წამკითხველები). „წაიკითხე ფასების გზამკვლევი“ თავისთავად გასაგებია; „დააჭირე აქ“ — არა."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Create a link with the text **MDN Web Docs** that goes to `https://developer.mozilla.org` and opens in a **new tab** (`target=\"_blank\"`, with `rel=\"noopener\"`).",
+      "ka": "შექმენი ბმული ტექსტით **MDN Web Docs**, რომელიც მიდის `https://developer.mozilla.org`-ზე და იხსნება **ახალ ჩანართში** (`target=\"_blank\"`, `rel=\"noopener\"`-თან ერთად)."
+    },
+    "starterCode": "<p>The best free reference for web developers:</p>\n<!-- Your link goes here -->\n",
+    "solution": "<p>The best free reference for web developers:</p>\n<a href=\"https://developer.mozilla.org\" target=\"_blank\" rel=\"noopener\">MDN Web Docs</a>\n",
+    "checks": [
+      {
+        "type": "textEquals",
+        "selector": "a",
+        "text": "MDN Web Docs",
+        "message": {
+          "en": "Add an `<a>` with the text “MDN Web Docs”.",
+          "ka": "დაამატე `<a>` ტექსტით „MDN Web Docs“."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "a",
+        "attribute": "href",
+        "value": "https://developer.mozilla.org",
+        "message": {
+          "en": "The link’s `href` should be `https://developer.mozilla.org`.",
+          "ka": "ბმულის `href` უნდა იყოს `https://developer.mozilla.org`."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "a",
+        "attribute": "target",
+        "value": "_blank",
+        "message": {
+          "en": "Add `target=\"_blank\"` so the link opens in a new tab.",
+          "ka": "დაამატე `target=\"_blank\"`, რომ ბმული ახალ ჩანართში გაიხსნას."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "a",
+        "attribute": "rel",
+        "value": "noopener",
+        "message": {
+          "en": "Add `rel=\"noopener\"` for safety.",
+          "ka": "უსაფრთხოებისთვის დაამატე `rel=\"noopener\"`."
+        }
+      }
+    ]
+  }
+}

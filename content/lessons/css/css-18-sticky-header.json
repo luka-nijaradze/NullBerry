@@ -1,0 +1,66 @@
+{
+  "id": "css-18-sticky-header",
+  "section": "css",
+  "order": 18,
+  "xp": 30,
+  "title": {
+    "en": "Sticky headers",
+    "ka": "მიმაგრებული ჰედერები"
+  },
+  "body": {
+    "en": "## Navigation that stays in reach\n\nOn long pages, users shouldn't have to scroll all the way back up to navigate. A **sticky** header scrolls normally until it reaches the top of the screen, then stays there.\n\n```css\n.site-header {\n  position: sticky;\n  top: 0;\n  z-index: 10;\n  background-color: white;\n}\n```\n\n- `position: sticky` — behaves like normal flow until the threshold…\n- `top: 0` — …which is \"0 pixels from the top of the viewport\". **Without a `top` value, sticky does nothing** — the #1 reason \"sticky isn't working\".\n- `z-index` — keeps the header above the content scrolling under it.\n- `background-color` — without one, the header is transparent and text shows through it.\n\n### `sticky` vs `fixed`\n\n- `fixed` is **removed** from the page flow: content slides underneath, so you must add padding to make room for it.\n- `sticky` **keeps its space** in the flow: nothing to compensate. Prefer it for headers.\n\n### Other great uses\n\n- Table headers that stay visible while scrolling long tables: `th { position: sticky; top: 0; }`\n- A sidebar table of contents next to a long article\n\n> Sticky stops working if any parent has `overflow: hidden`. If it misbehaves, check the ancestors.",
+    "ka": "## ნავიგაცია, რომელიც ყოველთვის ხელმისაწვდომია\n\nგრძელ გვერდებზე მომხმარებლებს არ უნდა უწევდეთ ნავიგაციისთვის ბოლომდე ზემოთ ასქროლვა. **Sticky** ჰედერი ჩვეულებრივ სქროლავს, სანამ ეკრანის ზედა კიდეს არ მიაღწევს, მერე კი იქ რჩება.\n\n```css\n.site-header {\n  position: sticky;\n  top: 0;\n  z-index: 10;\n  background-color: white;\n}\n```\n\n- `position: sticky` — იქცევა ნორმალური ნაკადივით ზღვრამდე…\n- `top: 0` — …რომელიც არის „ხედვის არის ზედა კიდიდან 0 პიქსელი“. **`top` მნიშვნელობის გარეშე sticky არაფერს აკეთებს** — მიზეზი №1, რატომ „არ მუშაობს sticky“.\n- `z-index` — ჰედერს ზემოთ ინახავს მის ქვეშ მოსქროლავ შინაარსზე.\n- `background-color` — მის გარეშე ჰედერი გამჭვირვალეა და ტექსტი მასში ჩანს.\n\n### `sticky` თუ `fixed`\n\n- `fixed` ნაკადიდან **ამოღებულია**: შინაარსი ქვეშ შედის, ამიტომ ადგილის გასათავისუფლებლად padding უნდა დაამატო.\n- `sticky` ნაკადში **ინარჩუნებს თავის ადგილს**: არაფრის კომპენსირება არ არის საჭირო. ჰედერებისთვის ის ამჯობინე.\n\n### სხვა შესანიშნავი გამოყენება\n\n- ცხრილის სათაურები, რომლებიც გრძელი ცხრილის სქროლვისას ხილული რჩება: `th { position: sticky; top: 0; }`\n- სარჩევი გრძელი სტატიის გვერდით\n\n> Sticky წყვეტს მუშაობას, თუ რომელიმე მშობელს აქვს `overflow: hidden`. თუ უცნაურად იქცევა, წინაპრები შეამოწმე."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Make `.site-header` sticky: `position: sticky`, `top: 0`, `z-index: 10` and a `white` background. Scroll the preview to see it work!",
+      "ka": "`.site-header` გახადე sticky: `position: sticky`, `top: 0`, `z-index: 10` და `white` ფონი. ჩამოსქროლე პრევიუ და ნახე, როგორ მუშაობს!"
+    },
+    "html": "<header class=\"site-header\">\n  <strong>Nullberry</strong>\n  <nav><a href=\"#\">Courses</a> · <a href=\"#\">Pricing</a></nav>\n</header>\n<main>\n  <h1>Learn web development</h1>\n  <p>Scroll down to test the header.</p>\n  <p>Lesson 1: Your first web page</p>\n  <p>Lesson 2: Headings and page outline</p>\n  <p>Lesson 3: Emphasis and strong importance</p>\n  <p>Lesson 4: Links</p>\n  <p>Lesson 5: Images and alt text</p>\n  <p>Lesson 6: Lists</p>\n  <p>Lesson 7: Tables</p>\n  <p>Lesson 8: Forms, inputs and labels</p>\n  <p>Lesson 9: Checkboxes, radio buttons and dropdowns</p>\n  <p>Lesson 10: Textareas and validation</p>\n  <p>Lesson 11: Semantic page layout</p>\n  <p>Lesson 12: Articles, sections and asides</p>\n</main>\n",
+    "starterCode": ".site-header {\n  display: flex;\n  justify-content: space-between;\n  padding: 12px 0;\n  border-bottom: 1px solid #ddd;\n\n}\n",
+    "solution": ".site-header {\n  display: flex;\n  justify-content: space-between;\n  padding: 12px 0;\n  border-bottom: 1px solid #ddd;\n  position: sticky;\n  top: 0;\n  z-index: 10;\n  background-color: white;\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": ".site-header",
+        "property": "position",
+        "value": "sticky",
+        "message": {
+          "en": "Give `.site-header` `position: sticky`.",
+          "ka": "`.site-header`-ს მიეცი `position: sticky`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".site-header",
+        "property": "top",
+        "value": "0px",
+        "message": {
+          "en": "Add `top: 0` — sticky needs a threshold.",
+          "ka": "დაამატე `top: 0` — sticky-ს ზღვარი სჭირდება."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".site-header",
+        "property": "z-index",
+        "value": "10",
+        "message": {
+          "en": "Give `.site-header` `z-index: 10`.",
+          "ka": "`.site-header`-ს მიეცი `z-index: 10`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".site-header",
+        "property": "background-color",
+        "value": "rgb(255, 255, 255)",
+        "message": {
+          "en": "Give `.site-header` a `white` background so content doesn't show through.",
+          "ka": "`.site-header`-ს მიეცი `white` ფონი, რომ შინაარსი არ გამოჩნდეს."
+        }
+      }
+    ]
+  }
+}

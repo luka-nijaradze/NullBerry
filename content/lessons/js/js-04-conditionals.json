@@ -1,0 +1,67 @@
+{
+  "id": "js-04-conditionals",
+  "section": "js",
+  "order": 4,
+  "xp": 20,
+  "title": {
+    "en": "Making decisions with if / else",
+    "ka": "გადაწყვეტილებები if / else-ით"
+  },
+  "body": {
+    "en": "## Branching\n\nPrograms constantly make decisions: is the user logged in? Is the password long enough? `if` runs code only when a condition is **true**:\n\n```js\nif (xp >= 100) {\n  level = 2;\n}\n```\n\nAdd `else if` and `else` for more branches. JavaScript checks them **top to bottom** and runs only the **first** one that matches:\n\n```js\nfunction getShippingCost(total) {\n  if (total >= 100) {\n    return 0;\n  } else if (total >= 50) {\n    return 5;\n  } else {\n    return 10;\n  }\n}\n```\n\n### Comparison operators\n\n- `>` `<` `>=` `<=` — greater / less (or equal)\n- `===` — equal, `!==` — not equal\n\n### Order matters\n\nBecause the first match wins, check the **most specific** condition first. If you tested `total >= 50` before `total >= 100`, an order of 150 would get the wrong price.\n\n### Early return\n\nWhen a function returns inside an `if`, you don't even need `else` — the function has already ended. Many professionals prefer this style because it keeps code flat:\n\n```js\nif (total >= 100) return 0;\nif (total >= 50) return 5;\nreturn 10;\n```",
+    "ka": "## განშტოება\n\nპროგრამები მუდმივად იღებენ გადაწყვეტილებებს: შესულია მომხმარებელი? საკმარისად გრძელია პაროლი? `if` კოდს მხოლოდ მაშინ ასრულებს, როცა პირობა **ჭეშმარიტია**:\n\n```js\nif (xp >= 100) {\n  level = 2;\n}\n```\n\nმეტი განშტოებისთვის დაამატე `else if` და `else`. JavaScript მათ **ზემოდან ქვემოთ** ამოწმებს და ასრულებს მხოლოდ **პირველს**, რომელიც დაემთხვევა:\n\n```js\nfunction getShippingCost(total) {\n  if (total >= 100) {\n    return 0;\n  } else if (total >= 50) {\n    return 5;\n  } else {\n    return 10;\n  }\n}\n```\n\n### შედარების ოპერატორები\n\n- `>` `<` `>=` `<=` — მეტი / ნაკლები (ან ტოლი)\n- `===` — ტოლი, `!==` — არა ტოლი\n\n### თანმიმდევრობას მნიშვნელობა აქვს\n\nრადგან პირველი დამთხვევა იმარჯვებს, ჯერ **ყველაზე სპეციფიკური** პირობა შეამოწმე. თუ `total >= 50`-ს `total >= 100`-მდე შეამოწმებდი, 150-ის შეკვეთა არასწორ ფასს მიიღებდა.\n\n### ადრეული return\n\nროცა ფუნქცია `if`-ის შიგნით აბრუნებს მნიშვნელობას, `else` საერთოდ არ გჭირდება — ფუნქცია უკვე დასრულდა. ბევრი პროფესიონალი ამ სტილს ამჯობინებს, რადგან კოდი ბრტყელი რჩება:\n\n```js\nif (total >= 100) return 0;\nif (total >= 50) return 5;\nreturn 10;\n```"
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `getGrade(score)`: return `\"A\"` for 90 and above, `\"B\"` for 80–89, `\"C\"` for 70–79, and `\"F\"` for anything below 70.",
+      "ka": "დაწერე `getGrade(score)`: დააბრუნე `\"A\"` 90-სა და მეტისთვის, `\"B\"` 80–89-ისთვის, `\"C\"` 70–79-ისთვის და `\"F\"` ყველაფრისთვის, რაც 70-ზე ნაკლებია."
+    },
+    "starterCode": "function getGrade(score) {\n  // your if / else if / else here\n}\n",
+    "solution": "function getGrade(score) {\n  if (score >= 90) {\n    return \"A\";\n  } else if (score >= 80) {\n    return \"B\";\n  } else if (score >= 70) {\n    return \"C\";\n  } else {\n    return \"F\";\n  }\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "getGrade",
+        "cases": [
+          {
+            "args": [95],
+            "expected": "A"
+          },
+          {
+            "args": [90],
+            "expected": "A"
+          },
+          {
+            "args": [85],
+            "expected": "B"
+          },
+          {
+            "args": [80],
+            "expected": "B"
+          },
+          {
+            "args": [75],
+            "expected": "C"
+          },
+          {
+            "args": [70],
+            "expected": "C"
+          },
+          {
+            "args": [69],
+            "expected": "F"
+          },
+          {
+            "args": [0],
+            "expected": "F"
+          }
+        ],
+        "message": {
+          "en": "Check each grade boundary: 90 → \"A\", 80 → \"B\", 70 → \"C\", 69 → \"F\".",
+          "ka": "შეამოწმე ყველა ზღვარი: 90 → \"A\", 80 → \"B\", 70 → \"C\", 69 → \"F\"."
+        }
+      }
+    ]
+  }
+}

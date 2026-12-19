@@ -66,7 +66,7 @@ Used for the daily-goal progress ring and a small "last 7 days" flame calendar.
 ### Game rules (pure functions, unit tested)
 
 - **XP per lesson:** from the lesson file (10 / 20 / 30 by difficulty).
-- **Levels:** reaching level `L` needs `50 × L × (L−1)` total XP → L2 = 100, L3 = 300, L4 = 600… (each level a bit longer than the last).
+- **Levels:** reaching level `L` needs `25 × L × (L−1)` total XP → L2 = 50, L3 = 150, L4 = 300, L8 = 1400… Finishing the whole course reaches about level 8, and every level unlocks cosmetics (see `src/lib/cosmetics`). (each level a bit longer than the last).
 - **Streak:** completing a lesson on day D:
   - last active = D → no change
   - last active = D−1 → streak + 1

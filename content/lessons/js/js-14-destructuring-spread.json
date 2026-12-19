@@ -1,0 +1,89 @@
+{
+  "id": "js-14-destructuring-spread",
+  "section": "js",
+  "order": 14,
+  "xp": 30,
+  "title": {
+    "en": "Destructuring and spread",
+    "ka": "დესტრუქტურიზაცია და spread"
+  },
+  "body": {
+    "en": "## Modern syntax you'll see everywhere\n\nOpen any React or Node.js codebase and you'll see these two features on almost every screen.\n\n### Destructuring: unpack values into variables\n\n```js\nconst user = { name: \"Nino\", xp: 340, city: \"Tbilisi\" };\n\nconst { name, xp } = user;        // name = \"Nino\", xp = 340\n\nconst colors = [\"red\", \"green\", \"blue\"];\nconst [first, second] = colors;   // first = \"red\", second = \"green\"\n```\n\nIt works directly in function parameters too:\n\n```js\nfunction greet({ name, city }) {\n  return `${name} from ${city}`;\n}\ngreet(user);   // \"Nino from Tbilisi\"\n```\n\n### Spread `...`: copy and combine\n\n```js\nconst more = [...colors, \"purple\"];           // a new array with an extra item\nconst updated = { ...user, xp: 400 };          // a copy of user with xp changed\n```\n\nWhen two objects share a key, the **later one wins**. That makes spread perfect for settings:\n\n```js\nconst defaults = { theme: \"light\", sound: true };\nconst settings = { ...defaults, ...userChoices };\n```\n\nSpread creates a **new** object, leaving the original untouched — the foundation of how React manages state.",
+    "ka": "## თანამედროვე სინტაქსი, რომელსაც ყველგან ნახავ\n\nგახსენი ნებისმიერი React ან Node.js პროექტი და ამ ორ შესაძლებლობას თითქმის ყველა ეკრანზე ნახავ.\n\n### დესტრუქტურიზაცია: მნიშვნელობების ცვლადებში ამოღება\n\n```js\nconst user = { name: \"Nino\", xp: 340, city: \"Tbilisi\" };\n\nconst { name, xp } = user;        // name = \"Nino\", xp = 340\n\nconst colors = [\"red\", \"green\", \"blue\"];\nconst [first, second] = colors;   // first = \"red\", second = \"green\"\n```\n\nის პირდაპირ ფუნქციის პარამეტრებშიც მუშაობს:\n\n```js\nfunction greet({ name, city }) {\n  return `${name} from ${city}`;\n}\ngreet(user);   // \"Nino from Tbilisi\"\n```\n\n### Spread `...`: კოპირება და გაერთიანება\n\n```js\nconst more = [...colors, \"purple\"];           // ახალი მასივი დამატებითი ელემენტით\nconst updated = { ...user, xp: 400 };          // user-ის ასლი შეცვლილი xp-ით\n```\n\nროცა ორ ობიექტს ერთი და იგივე გასაღები აქვს, **მოგვიანებით მოსული იმარჯვებს**. ეს spread-ს იდეალურს ხდის პარამეტრებისთვის:\n\n```js\nconst defaults = { theme: \"light\", sound: true };\nconst settings = { ...defaults, ...userChoices };\n```\n\nspread ქმნის **ახალ** ობიექტს და ორიგინალს ხელუხლებლად ტოვებს — ეს არის საფუძველი იმისა, თუ როგორ მართავს React მდგომარეობას."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `formatName({ first, last })` using destructuring in the parameter; it returns `\"LAST, FIRST\"` style text like `\"Beridze, Nino\"`. Then write `mergeSettings(defaults, overrides)` that returns a new object combining both, with `overrides` winning.",
+      "ka": "დაწერე `formatName({ first, last })` პარამეტრში დესტრუქტურიზაციით; ის აბრუნებს ტექსტს ფორმით `\"გვარი, სახელი\"`, მაგ. `\"Beridze, Nino\"`. შემდეგ დაწერე `mergeSettings(defaults, overrides)`, რომელიც აბრუნებს ორივეს გამაერთიანებელ ახალ ობიექტს, სადაც `overrides` იმარჯვებს."
+    },
+    "starterCode": "function formatName(person) {\n  // destructure first and last\n}\n\nfunction mergeSettings(defaults, overrides) {\n  // use spread\n}\n",
+    "solution": "function formatName({ first, last }) {\n  return `${last}, ${first}`;\n}\n\nfunction mergeSettings(defaults, overrides) {\n  return { ...defaults, ...overrides };\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "formatName",
+        "cases": [
+          {
+            "args": [
+              {
+                "first": "Nino",
+                "last": "Beridze"
+              }
+            ],
+            "expected": "Beridze, Nino"
+          },
+          {
+            "args": [
+              {
+                "first": "Ada",
+                "last": "Lovelace"
+              }
+            ],
+            "expected": "Lovelace, Ada"
+          }
+        ],
+        "message": {
+          "en": "`formatName({ first: \"Nino\", last: \"Beridze\" })` should return `\"Beridze, Nino\"`.",
+          "ka": "`formatName({ first: \"Nino\", last: \"Beridze\" })` უნდა აბრუნებდეს `\"Beridze, Nino\"`-ს."
+        }
+      },
+      {
+        "type": "jsTest",
+        "functionName": "mergeSettings",
+        "cases": [
+          {
+            "args": [
+              {
+                "theme": "light",
+                "sound": true
+              },
+              {
+                "theme": "dark"
+              }
+            ],
+            "expected": {
+              "theme": "dark",
+              "sound": true
+            }
+          },
+          {
+            "args": [
+              {
+                "lang": "en"
+              },
+              {}
+            ],
+            "expected": {
+              "lang": "en"
+            }
+          }
+        ],
+        "message": {
+          "en": "`mergeSettings({ theme: \"light\", sound: true }, { theme: \"dark\" })` should return `{ theme: \"dark\", sound: true }`.",
+          "ka": "`mergeSettings({ theme: \"light\", sound: true }, { theme: \"dark\" })` უნდა აბრუნებდეს `{ theme: \"dark\", sound: true }`-ს."
+        }
+      }
+    ]
+  }
+}

@@ -6,16 +6,20 @@ import { buttonStyles, Confetti } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { CheckOutcome, CheckResult } from "@/lib/checker/types";
 import { cn } from "@/lib/cn";
+import { getCosmetic } from "@/lib/cosmetics/catalog";
+import type { CompleteLessonResult } from "@/lib/progress/actions";
 import { InlineCode } from "./InlineCode";
 
 type CheckResultsProps = {
   outcome: CheckOutcome;
   xp: number;
+  /** What the server saved after a pass ("saving" while it's working). */
+  saved?: CompleteLessonResult | "saving" | null;
   nextLessonId?: string;
 };
 
 /** The feedback card shown after "Check answer". */
-export function CheckResults({ outcome, xp, nextLessonId }: CheckResultsProps) {
+export function CheckResults({ outcome, xp, saved, nextLessonId }: CheckResultsProps) {
   const t = useTranslations("Checker");
   const tLesson = useTranslations("Lesson");
 
@@ -29,7 +33,9 @@ export function CheckResults({ outcome, xp, nextLessonId }: CheckResultsProps) {
           </div>
           <div className="flex-1">
             <h2 className="text-leaf-dark text-2xl font-black">{t("passedTitle")}</h2>
-            <p className="font-bold">{t("passedText", { xp })}</p>
+            <p className="font-bold">
+              <SavedLine saved={saved} xp={xp} />
+            </p>
           </div>
           {nextLessonId && (
             <Link
@@ -40,6 +46,9 @@ export function CheckResults({ outcome, xp, nextLessonId }: CheckResultsProps) {
             </Link>
           )}
         </div>
+        {saved && saved !== "saving" && saved.status === "saved" && saved.leveledUp && (
+          <LevelUp level={saved.level} unlocked={saved.unlocked} />
+        )}
       </Box>
     );
   }
@@ -79,6 +88,59 @@ export function CheckResults({ outcome, xp, nextLessonId }: CheckResultsProps) {
       <h2 className="text-sun-600 text-xl font-black">{t(`${key}Title`)}</h2>
       <p className="text-ink-soft">{t(`${key}Text`)}</p>
     </Box>
+  );
+}
+
+/** The line under "You did it!": how much XP was saved, or why it wasn't. */
+function SavedLine({ saved, xp }: { saved?: CompleteLessonResult | "saving" | null; xp: number }) {
+  const t = useTranslations("Progress");
+  if (!saved || saved === "saving") return <>{t("saving")}</>;
+  switch (saved.status) {
+    case "saved":
+      if (saved.alreadyCompleted) return <>{t("practice")}</>;
+      return (
+        <>
+          {t("earned", { xp: saved.xpAwarded, total: saved.totalXp })}
+          {saved.streak > 0 && <> · 🔥 {t("streak", { days: saved.streak })}</>}
+          {saved.dailyGoalJustMet && <> · 🎯 {t("goalMet")}</>}
+        </>
+      );
+    case "notSaved":
+      return <>{t("notSaved", { xp })}</>;
+    case "notSignedIn":
+      return <>{t("notSignedIn")}</>;
+    default:
+      return <>{t("error")}</>;
+  }
+}
+
+/** Shown inside the success box when this lesson pushed the learner to a new level. */
+function LevelUp({ level, unlocked }: { level: number; unlocked: string[] }) {
+  const t = useTranslations("Progress");
+  const locale = useLocale() as "en" | "ka";
+  const items = unlocked.map(getCosmetic).filter((item) => item !== undefined);
+  return (
+    <div className="animate-pop border-sun-400 bg-sun-100 mt-4 rounded-2xl border-2 p-4">
+      <p className="text-sun-600 text-xl font-black">⭐ {t("levelUp", { level })}</p>
+      {items.length > 0 && (
+        <>
+          <p className="mt-1 font-bold">{t("unlocked")}</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {items.map((item) => (
+              <li key={item.id} className="rounded-full bg-white px-3 py-1 text-sm font-extrabold">
+                🎁 {item.name[locale]}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/wardrobe"
+            className={buttonStyles({ variant: "secondary", size: "sm", className: "mt-3" })}
+          >
+            👕 {t("openWardrobe")}
+          </Link>
+        </>
+      )}
+    </div>
   );
 }
 

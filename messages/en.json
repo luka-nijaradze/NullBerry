@@ -133,11 +133,69 @@
   "Dashboard": {
     "title": "Dashboard",
     "greeting": "Hi, {name}! 👋",
-    "comingSoon": "Your level, XP and streak will appear here soon.",
-    "startLearning": "Start learning"
+    "startLearning": "Start learning",
+    "continue": "Continue learning",
+    "loadError": "We couldn't load your progress. Please refresh the page.",
+    "level": "Level {level}",
+    "customize": "Customize",
+    "levelTitle": "Level",
+    "xpToNext": "XP to level {level}",
+    "xpProgress": "{current} / {total} XP to level {level}",
+    "totalXp": "{xp} XP earned in total",
+    "streakTitle": "Streak",
+    "streakSafe": "Streak safe for today. See you tomorrow!",
+    "streakAtRisk": "Finish a lesson today to keep your streak!",
+    "streakStart": "Finish a lesson to start a streak.",
+    "longestStreak": "Longest: {days, plural, one {# day} other {# days}}",
+    "goalTitle": "Daily goal",
+    "goalProgress": "{earned} / {goal} XP today",
+    "courseTitle": "Your course",
+    "lessonsDone": "{done} / {total} lessons",
+    "courseComplete": "🎉 You finished every lesson. Amazing work!",
+    "nextUnlockTitle": "Next unlock",
+    "nextUnlockText": "Reach level {level} to unlock:",
+    "allUnlocked": "You've unlocked everything. Legend! 👑"
   },
   "Sound": {
     "turnOn": "Turn sound on",
     "turnOff": "Turn sound off"
+  },
+  "Wardrobe": {
+    "title": "Wardrobe",
+    "subtitle": "Dress up Nully and style your profile. Level up to unlock more.",
+    "back": "Dashboard",
+    "level": "Level {level}",
+    "characterTitle": "Your character",
+    "profileTitle": "Your profile",
+    "equip": "Equip",
+    "equipped": "Equipped",
+    "unlocksAt": "Level {level}",
+    "loadError": "We couldn't load your wardrobe. Please refresh the page.",
+    "slots": {
+      "hat": "Hats",
+      "eyewear": "Glasses",
+      "skin": "Colors",
+      "frame": "Avatar frames",
+      "banner": "Banners",
+      "title": "Titles"
+    },
+    "errors": {
+      "locked": "That item is still locked. Keep leveling up!",
+      "notSaved": "Saving isn't set up on the server yet, so your choice wasn't saved.",
+      "error": "Something went wrong. Please try again."
+    }
+  },
+  "Progress": {
+    "saving": "Saving your progress…",
+    "earned": "+{xp} XP saved · {total} XP total",
+    "streak": "{days, plural, one {# day} other {# days}} streak",
+    "goalMet": "Daily goal reached!",
+    "practice": "Practice round: you already completed this lesson, so there's no extra XP.",
+    "notSaved": "All checks passed (+{xp} XP), but progress can't be saved yet: the server isn't fully set up.",
+    "notSignedIn": "Log in to save your progress.",
+    "error": "All checks passed, but we couldn't save your progress. Please try again.",
+    "levelUp": "Level up! You're now level {level}",
+    "unlocked": "New items unlocked:",
+    "openWardrobe": "Open wardrobe"
   }
 }

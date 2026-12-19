@@ -1,0 +1,106 @@
+{
+  "id": "css-15-pricing-card",
+  "section": "css",
+  "order": 15,
+  "xp": 30,
+  "title": {
+    "en": "Project: a pricing card",
+    "ka": "პროექტი: ფასების ბარათი"
+  },
+  "body": {
+    "en": "## Putting it all together\n\nTime to build a real component — the kind you'd find on any SaaS landing page. You'll combine what you've learned:\n\n- **CSS variables** for the brand color\n- the **box model** for spacing and borders\n- **`border-radius`** for rounded corners\n- **Flexbox** to stack the content with even spacing\n- **typography** to make the price stand out\n\n### Rounded corners\n\n```css\n.card {\n  border-radius: 16px;\n}\n```\n\n`border-radius` rounds the corners. `8px`–`16px` feels modern; `999px` turns a short element into a \"pill\"; `50%` turns a square into a circle.\n\n### Stacking with Flexbox\n\n```css\n.card {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n```\n\nA column flex container with `gap` is the cleanest way to space out a card's contents — no margins to fight with.\n\n### Workflow tip\n\nProfessionals build components from the **outside in**: first the container (size, padding, border, radius), then the layout (flex), then the details (type, colors).",
+    "ka": "## ყველაფრის გაერთიანება\n\nდროა ააწყო რეალური კომპონენტი — ისეთი, როგორსაც ნებისმიერ SaaS ლენდინგ გვერდზე ნახავ. გააერთიანებ ნასწავლს:\n\n- **CSS ცვლადები** ბრენდის ფერისთვის\n- **ბოქს მოდელი** დაშორებებისა და ჩარჩოებისთვის\n- **`border-radius`** მომრგვალებული კუთხეებისთვის\n- **Flexbox** შინაარსის თანაბარი დაშორებით დასალაგებლად\n- **ტიპოგრაფია** ფასის გამოსარჩევად\n\n### მომრგვალებული კუთხეები\n\n```css\n.card {\n  border-radius: 16px;\n}\n```\n\n`border-radius` კუთხეებს ამრგვალებს. `8px`–`16px` თანამედროვედ გამოიყურება; `999px` მოკლე ელემენტს „აბად“ აქცევს; `50%` კვადრატს წრედ აქცევს.\n\n### Flexbox-ით დალაგება\n\n```css\n.card {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n```\n\nსვეტური flex კონტეინერი `gap`-ით ბარათის შინაარსის დაშორების ყველაზე სუფთა გზაა — margin-ებთან ბრძოლის გარეშე.\n\n### სამუშაო რჩევა\n\nპროფესიონალები კომპონენტებს **გარედან შიგნით** აწყობენ: ჯერ კონტეინერი (ზომა, padding, ჩარჩო, მომრგვალება), მერე განლაგება (flex), მერე დეტალები (ტექსტი, ფერები)."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Style `.card`: `max-width: 320px`, `padding: 24px`, a `2px solid` border in `var(--brand)`, `border-radius: 16px`, and `display: flex` with `flex-direction: column` and `gap: 12px`. Make `.price` `font-size: 40px` and `font-weight: 700`.",
+      "ka": "გააფორმე `.card`: `max-width: 320px`, `padding: 24px`, `2px solid` ჩარჩო `var(--brand)` ფერით, `border-radius: 16px`, და `display: flex` `flex-direction: column`-ით და `gap: 12px`-ით. `.price`-ს მიეცი `font-size: 40px` და `font-weight: 700`."
+    },
+    "html": "<div class=\"card\">\n  <h3 class=\"plan\">Pro</h3>\n  <p class=\"price\">$9</p>\n  <ul>\n    <li>Unlimited lessons</li>\n    <li>Streak freeze</li>\n    <li>Certificate of completion</li>\n  </ul>\n  <a class=\"button\" href=\"#\">Start free trial</a>\n</div>\n",
+    "starterCode": ":root {\n  --brand: #6c5ce7;\n}\n\n.card {\n\n}\n\n.price {\n\n}\n\n.button {\n  padding: 12px;\n  text-align: center;\n  color: white;\n  background-color: var(--brand);\n}\n",
+    "solution": ":root {\n  --brand: #6c5ce7;\n}\n\n.card {\n  max-width: 320px;\n  padding: 24px;\n  border: 2px solid var(--brand);\n  border-radius: 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.price {\n  font-size: 40px;\n  font-weight: 700;\n}\n\n.button {\n  padding: 12px;\n  text-align: center;\n  color: white;\n  background-color: var(--brand);\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "max-width",
+        "value": "320px",
+        "message": {
+          "en": "Give `.card` `max-width: 320px`.",
+          "ka": "`.card`-ს მიეცი `max-width: 320px`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "padding-top",
+        "value": "24px",
+        "message": {
+          "en": "Give `.card` `padding: 24px`.",
+          "ka": "`.card`-ს მიეცი `padding: 24px`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "border-top-color",
+        "value": "rgb(108, 92, 231)",
+        "message": {
+          "en": "Give `.card` a `2px solid var(--brand)` border.",
+          "ka": "`.card`-ს მიეცი `2px solid var(--brand)` ჩარჩო."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "border-top-left-radius",
+        "value": "16px",
+        "message": {
+          "en": "Give `.card` `border-radius: 16px`.",
+          "ka": "`.card`-ს მიეცი `border-radius: 16px`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "flex-direction",
+        "value": "column",
+        "message": {
+          "en": "Make `.card` a column: `display: flex; flex-direction: column`.",
+          "ka": "`.card` გახადე სვეტი: `display: flex; flex-direction: column`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "gap",
+        "value": "12px",
+        "message": {
+          "en": "Give `.card` `gap: 12px`.",
+          "ka": "`.card`-ს მიეცი `gap: 12px`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".price",
+        "property": "font-size",
+        "value": "40px",
+        "message": {
+          "en": "Give `.price` `font-size: 40px`.",
+          "ka": "`.price`-ს მიეცი `font-size: 40px`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".price",
+        "property": "font-weight",
+        "value": "700",
+        "message": {
+          "en": "Give `.price` `font-weight: 700`.",
+          "ka": "`.price`-ს მიეცი `font-weight: 700`."
+        }
+      }
+    ]
+  }
+}

@@ -14,6 +14,8 @@ The free plan is enough.
 1. Open **SQL Editor** → **New query**.
 2. Paste the whole contents of [`supabase/migrations/20261219000000_init.sql`](../supabase/migrations/20261219000000_init.sql).
 3. Click **Run**. You should see "Success. No rows returned".
+   Then do the same, in order, for every other file in `supabase/migrations/`
+   (`…_oauth_display_name.sql`, `…_cosmetics.sql`).
 4. Check **Table Editor**: `profiles`, `lesson_completions` and `daily_activity` exist,
    each with a 🔒 "RLS enabled" badge.
 
@@ -28,6 +30,9 @@ The free plan is enough.
 2. In Supabase open **Project Settings → API Keys** and copy:
    - the **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
    - the **Publishable key** → `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   - the **Secret key** → `SUPABASE_SECRET_KEY` (server only). Without it, lessons work but
+     XP, streaks, levels and equipped cosmetics are **not saved**. Add it to Vercel's
+     environment variables too, for production.
 3. Restart `npm run dev` (env files are only read at startup).
 
 Never put the **secret** / `service_role` key in a `NEXT_PUBLIC_` variable: that would

@@ -1,0 +1,56 @@
+{
+  "id": "css-02-selectors",
+  "section": "css",
+  "order": 2,
+  "xp": 10,
+  "title": {
+    "en": "Selectors: type, class and id",
+    "ka": "სელექტორები: ტიპი, კლასი და id"
+  },
+  "body": {
+    "en": "## Choosing what to style\n\nThe **selector** is the part of a CSS rule before the `{`. It decides which elements the rule applies to.\n\n```css\np { }            /* type: every <p> */\n.price { }       /* class: every element with class=\"price\" */\n#hero { }        /* id: the one element with id=\"hero\" */\n.card p { }      /* descendant: every <p> inside a .card */\nh1, h2 { }       /* group: every <h1> and every <h2> */\n```\n\n### Which should I use?\n\nIn real projects, **classes do almost all the work**:\n\n- **Type selectors** are great for base styles (`body`, `a`, `p`) but hit *every* element of that type.\n- **Class selectors** are reusable and precise — the professional default.\n- **Id selectors** are very strong (you'll see why in the specificity lesson) and can only be used once per page, so most teams avoid them for styling.\n\n### Combining\n\n`.card.featured` (no space) means an element with **both** classes. `.card .featured` (with a space) means a `.featured` element **inside** a `.card`. One space changes everything — read selectors carefully.",
+    "ka": "## რის სტილიზაციას ვირჩევთ\n\n**სელექტორი** არის CSS წესის ნაწილი `{`-მდე. ის წყვეტს, რომელ ელემენტებზე გავრცელდება წესი.\n\n```css\np { }            /* ტიპი: ყველა <p> */\n.price { }       /* კლასი: ყველა ელემენტი class=\"price\"-ით */\n#hero { }        /* id: ერთადერთი ელემენტი id=\"hero\"-ით */\n.card p { }      /* შთამომავალი: ყველა <p> .card-ის შიგნით */\nh1, h2 { }       /* ჯგუფი: ყველა <h1> და ყველა <h2> */\n```\n\n### რომელი გამოვიყენო?\n\nრეალურ პროექტებში **თითქმის მთელ საქმეს კლასები აკეთებს**:\n\n- **ტიპის სელექტორები** კარგია საბაზო სტილებისთვის (`body`, `a`, `p`), მაგრამ ეხება ამ ტიპის *ყველა* ელემენტს.\n- **კლასის სელექტორები** მრავალჯერადი და ზუსტია — პროფესიონალური სტანდარტი.\n- **id სელექტორები** ძალიან ძლიერია (რატომ — სპეციფიკურობის გაკვეთილში ნახავ) და გვერდზე მხოლოდ ერთხელ გამოიყენება, ამიტომ გუნდების უმეტესობა სტილისთვის მათ ერიდება.\n\n### კომბინირება\n\n`.card.featured` (გამოტოვების გარეშე) ნიშნავს ელემენტს **ორივე** კლასით. `.card .featured` (გამოტოვებით) ნიშნავს `.featured` ელემენტს `.card`-ის **შიგნით**. ერთი გამოტოვება ყველაფერს ცვლის — სელექტორები ყურადღებით წაიკითხე."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Make every element with class `price` **green**, and make only the `<p>` inside `.card` **gray** (`#666666`). The `<p>` outside the card must stay unchanged.",
+      "ka": "`price` კლასის მქონე ყველა ელემენტი გახადე **მწვანე** (`green`), ხოლო მხოლოდ `.card`-ის შიგნით მყოფი `<p>` — **ნაცრისფერი** (`#666666`). ბარათის გარეთ მყოფი `<p>` არ უნდა შეიცვალოს."
+    },
+    "html": "<p class=\"intro\">Choose the plan that fits you.</p>\n<div class=\"card\">\n  <h3>Pro</h3>\n  <span class=\"price\">$9 / month</span>\n  <p>Unlimited lessons and projects.</p>\n</div>\n",
+    "starterCode": "/* Style .price here */\n\n\n/* Style only the p inside .card here */\n",
+    "solution": ".price {\n  color: green;\n}\n\n.card p {\n  color: #666666;\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": ".price",
+        "property": "color",
+        "value": "rgb(0, 128, 0)",
+        "message": {
+          "en": "`.price` should be green.",
+          "ka": "`.price` უნდა იყოს მწვანე."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".card p",
+        "property": "color",
+        "value": "rgb(102, 102, 102)",
+        "message": {
+          "en": "The `<p>` inside `.card` should be `#666666`.",
+          "ka": "`.card`-ის შიგნით `<p>` უნდა იყოს `#666666`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".intro",
+        "property": "color",
+        "value": "rgb(43, 35, 64)",
+        "message": {
+          "en": "The intro paragraph outside the card should keep its color — use a more precise selector.",
+          "ka": "ბარათის გარეთ აბზაცმა ფერი უნდა შეინარჩუნოს — გამოიყენე უფრო ზუსტი სელექტორი."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "html-02-headings",
+  "section": "html",
+  "order": 2,
+  "xp": 10,
+  "title": {
+    "en": "Headings and page outline",
+    "ka": "სათაურები და გვერდის სტრუქტურა"
+  },
+  "body": {
+    "en": "## Six levels of headings\n\nHTML has six heading tags, from `<h1>` (most important) to `<h6>` (least important). Headings are not just \"big bold text\" — they build the **outline** of your page, like the table of contents in a book.\n\n```html\n<h1>Pancakes</h1>\n<h2>Ingredients</h2>\n<h2>Steps</h2>\n<h3>Step 1: Mix</h3>\n```\n\n### Why the outline matters\n\n- **Screen readers** let blind users jump from heading to heading, so a clear outline is how they navigate your page.\n- **Search engines** use headings to understand what the page is about.\n- **Readers** skim headings before they decide to read.\n\n### Professional rules of thumb\n\n1. Use **one** `<h1>` per page — the page's main topic.\n2. Don't skip levels: an `<h3>` should live under an `<h2>`, not directly under the `<h1>`.\n3. Pick the heading by **meaning**, not by size. If you want smaller text, change it with CSS later.",
+    "ka": "## სათაურების ექვსი დონე\n\nHTML-ში არის ექვსი სათაურის თეგი: `<h1>`-დან (ყველაზე მნიშვნელოვანი) `<h6>`-მდე (ყველაზე ნაკლებად მნიშვნელოვანი). სათაურები უბრალოდ „დიდი მსხვილი ტექსტი“ არ არის — ისინი ქმნიან გვერდის **სტრუქტურას**, როგორც წიგნის სარჩევი.\n\n```html\n<h1>ბლინები</h1>\n<h2>ინგრედიენტები</h2>\n<h2>მომზადება</h2>\n<h3>ნაბიჯი 1: აურიე</h3>\n```\n\n### რატომ არის სტრუქტურა მნიშვნელოვანი\n\n- **ეკრანის წამკითხველები** უსინათლო მომხმარებლებს საშუალებას აძლევს სათაურიდან სათაურზე გადახტნენ — ასე ნავიგირებენ ისინი გვერდზე.\n- **საძიებო სისტემები** სათაურებით იგებენ, რას ეხება გვერდი.\n- **მკითხველები** ჯერ სათაურებს ათვალიერებენ და მერე წყვეტენ, წაიკითხონ თუ არა.\n\n### პროფესიონალური წესები\n\n1. გამოიყენე **ერთი** `<h1>` თითო გვერდზე — გვერდის მთავარი თემა.\n2. ნუ გამოტოვებ დონეებს: `<h3>` უნდა იყოს `<h2>`-ის ქვეშ და არა პირდაპირ `<h1>`-ის ქვეშ.\n3. სათაური აირჩიე **მნიშვნელობით** და არა ზომით. თუ პატარა ტექსტი გინდა, მოგვიანებით CSS-ით შეცვალე."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Build a recipe outline: one `<h1>` with the text **Pancakes**, then two `<h2>` headings: **Ingredients** and **Steps**.",
+      "ka": "ააწყე რეცეპტის სტრუქტურა: ერთი `<h1>` ტექსტით **Pancakes**, შემდეგ ორი `<h2>` სათაური: **Ingredients** და **Steps**."
+    },
+    "starterCode": "<!-- Main heading goes here -->\n\n<!-- Two section headings go here -->\n",
+    "solution": "<h1>Pancakes</h1>\n<h2>Ingredients</h2>\n<h2>Steps</h2>\n",
+    "checks": [
+      {
+        "type": "elementCount",
+        "selector": "h1",
+        "count": 1,
+        "message": {
+          "en": "The page needs exactly one `<h1>`.",
+          "ka": "გვერდზე უნდა იყოს ზუსტად ერთი `<h1>`."
+        }
+      },
+      {
+        "type": "textEquals",
+        "selector": "h1",
+        "text": "Pancakes",
+        "message": {
+          "en": "The `<h1>` should say “Pancakes”.",
+          "ka": "`<h1>`-ში უნდა ეწეროს „Pancakes“."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "h2",
+        "count": 2,
+        "message": {
+          "en": "Add exactly two `<h2>` headings.",
+          "ka": "დაამატე ზუსტად ორი `<h2>` სათაური."
+        }
+      },
+      {
+        "type": "textEquals",
+        "selector": "h2",
+        "text": "Ingredients",
+        "message": {
+          "en": "The first `<h2>` should say “Ingredients”.",
+          "ka": "პირველ `<h2>`-ში უნდა ეწეროს „Ingredients“."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "css-04-box-model",
+  "section": "css",
+  "order": 4,
+  "xp": 20,
+  "title": {
+    "en": "The box model",
+    "ka": "ბოქს მოდელი"
+  },
+  "body": {
+    "en": "## Every element is a box\n\nThis is the single most important idea in CSS layout. Every element is a rectangle made of four layers, from the inside out:\n\n1. **content** — the text or image\n2. **padding** — space *inside* the box, between the content and the border (it takes the background color)\n3. **border** — the line around the box\n4. **margin** — space *outside* the box, pushing other elements away (always transparent)\n\n```css\n.card {\n  padding: 24px;\n  border: 2px solid #6c5ce7;\n  margin-bottom: 16px;\n}\n```\n\n### Shorthand values\n\n`padding` and `margin` accept 1 to 4 values:\n\n```css\npadding: 16px;              /* all four sides */\npadding: 16px 24px;         /* top & bottom, left & right */\npadding: 8px 16px 24px 32px; /* top, right, bottom, left (clockwise) */\nmargin-top: 32px;           /* one side only */\n```\n\n`border` takes **width, style and color**: `border: 1px solid #ddd`. The style is required — without `solid`, `dashed` or `dotted`, no border shows up.\n\n### Padding or margin?\n\n- Want the background to grow, or more space between text and the edge? → **padding**\n- Want more space between two separate boxes? → **margin**\n\n> Tip: open your browser's DevTools (F12), select an element and look at the \"box model\" diagram. Professionals use it every day.",
+    "ka": "## ყველა ელემენტი ყუთია\n\nეს CSS განლაგების ყველაზე მნიშვნელოვანი იდეაა. ყველა ელემენტი არის მართკუთხედი ოთხი ფენით, შიგნიდან გარეთ:\n\n1. **content** — ტექსტი ან სურათი\n2. **padding** — სივრცე ყუთის *შიგნით*, შინაარსსა და ჩარჩოს შორის (ფონის ფერს იღებს)\n3. **border** — ხაზი ყუთის ირგვლივ\n4. **margin** — სივრცე ყუთის *გარეთ*, რომელიც სხვა ელემენტებს აშორებს (ყოველთვის გამჭვირვალე)\n\n```css\n.card {\n  padding: 24px;\n  border: 2px solid #6c5ce7;\n  margin-bottom: 16px;\n}\n```\n\n### შემოკლებული მნიშვნელობები\n\n`padding` და `margin` იღებს 1-დან 4-მდე მნიშვნელობას:\n\n```css\npadding: 16px;              /* ოთხივე მხარე */\npadding: 16px 24px;         /* ზედა და ქვედა, მარცხენა და მარჯვენა */\npadding: 8px 16px 24px 32px; /* ზედა, მარჯვენა, ქვედა, მარცხენა (საათის ისრით) */\nmargin-top: 32px;           /* მხოლოდ ერთი მხარე */\n```\n\n`border` იღებს **სისქეს, სტილს და ფერს**: `border: 1px solid #ddd`. სტილი სავალდებულოა — `solid`, `dashed` ან `dotted`-ის გარეშე ჩარჩო არ გამოჩნდება.\n\n### padding თუ margin?\n\n- გინდა, რომ ფონი გაიზარდოს, ან მეტი სივრცე ტექსტსა და კიდეს შორის? → **padding**\n- გინდა მეტი სივრცე ორ ცალკე ყუთს შორის? → **margin**\n\n> რჩევა: გახსენი ბრაუზერის DevTools (F12), მონიშნე ელემენტი და ნახე „box model“-ის დიაგრამა. პროფესიონალები მას ყოველდღე იყენებენ."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Give `.card` `padding: 24px`, a `2px solid #6c5ce7` border and `margin-bottom: 16px`.",
+      "ka": "`.card`-ს მიეცი `padding: 24px`, ჩარჩო `2px solid #6c5ce7` და `margin-bottom: 16px`."
+    },
+    "html": "<div class=\"card\">\n  <h3>Lesson 1</h3>\n  <p>Your first web page</p>\n</div>\n<div class=\"card\">\n  <h3>Lesson 2</h3>\n  <p>Headings and page outline</p>\n</div>\n",
+    "starterCode": ".card {\n\n}\n",
+    "solution": ".card {\n  padding: 24px;\n  border: 2px solid #6c5ce7;\n  margin-bottom: 16px;\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "padding-top",
+        "value": "24px",
+        "message": {
+          "en": "Give `.card` `padding: 24px`.",
+          "ka": "`.card`-ს მიეცი `padding: 24px`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "padding-left",
+        "value": "24px",
+        "message": {
+          "en": "The padding should be `24px` on all sides.",
+          "ka": "padding ყველა მხარეს `24px` უნდა იყოს."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "border-top-style",
+        "value": "solid",
+        "message": {
+          "en": "The border style should be `solid`.",
+          "ka": "ჩარჩოს სტილი უნდა იყოს `solid`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "border-top-color",
+        "value": "rgb(108, 92, 231)",
+        "message": {
+          "en": "The border color should be `#6c5ce7`.",
+          "ka": "ჩარჩოს ფერი უნდა იყოს `#6c5ce7`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "margin-bottom",
+        "value": "16px",
+        "message": {
+          "en": "Add `margin-bottom: 16px`.",
+          "ka": "დაამატე `margin-bottom: 16px`."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "html-20-responsive-images",
+  "section": "html",
+  "order": 20,
+  "xp": 30,
+  "title": {
+    "en": "Fast, responsive images",
+    "ka": "სწრაფი, რესპონსიული სურათები"
+  },
+  "body": {
+    "en": "## Images are usually the heaviest part of a page\n\nA single 4000-pixel photo can weigh more than the rest of your site combined. Sending it to a 375-pixel phone wastes the user's data and slows the page down. HTML lets the browser choose the right file.\n\n### `srcset` and `sizes`\n\n```html\n<img\n  src=\"hero-800.jpg\"\n  srcset=\"hero-400.jpg 400w, hero-800.jpg 800w, hero-1600.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 600px\"\n  alt=\"Students coding together\"\n  width=\"800\" height=\"500\"\n  loading=\"lazy\"\n>\n```\n\n- `srcset` — the same image in several widths. `400w` means \"this file is 400 pixels wide\".\n- `sizes` — how wide the image will be **displayed**: full screen width on small screens, otherwise 600px.\n- The browser combines both with the screen's pixel density and downloads the **smallest file that still looks sharp**.\n- `src` — the fallback for old browsers.\n\n### Two more performance habits\n\n- `width` and `height` — let the browser reserve space before the image loads, so the text doesn't jump around. This is part of Google's Core Web Vitals.\n- `loading=\"lazy\"` — images below the fold only load when the user scrolls near them. (Don't lazy-load the main image at the top of the page.)",
+    "ka": "## სურათები ჩვეულებრივ გვერდის ყველაზე მძიმე ნაწილია\n\nერთი 4000-პიქსელიანი ფოტო შეიძლება მთელ დანარჩენ საიტზე მეტს იწონიდეს. მისი 375-პიქსელიან ტელეფონზე გაგზავნა მომხმარებლის ინტერნეტს ფლანგავს და გვერდს ანელებს. HTML ბრაუზერს საშუალებას აძლევს, სწორი ფაილი აირჩიოს.\n\n### `srcset` და `sizes`\n\n```html\n<img\n  src=\"hero-800.jpg\"\n  srcset=\"hero-400.jpg 400w, hero-800.jpg 800w, hero-1600.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 600px\"\n  alt=\"სტუდენტები ერთად წერენ კოდს\"\n  width=\"800\" height=\"500\"\n  loading=\"lazy\"\n>\n```\n\n- `srcset` — ერთი და იგივე სურათი რამდენიმე სიგანით. `400w` ნიშნავს „ეს ფაილი 400 პიქსელი სიგანისაა“.\n- `sizes` — რა სიგანით **გამოჩნდება** სურათი: პატარა ეკრანებზე ეკრანის მთელი სიგანით, სხვა შემთხვევაში 600px.\n- ბრაუზერი ორივეს ეკრანის პიქსელების სიმკვრივესთან აერთიანებს და ჩამოტვირთავს **ყველაზე პატარა ფაილს, რომელიც მაინც მკვეთრად გამოიყურება**.\n- `src` — სათადარიგო ვარიანტი ძველი ბრაუზერებისთვის.\n\n### კიდევ ორი სისწრაფის ჩვევა\n\n- `width` და `height` — ბრაუზერს საშუალებას აძლევს, სურათის ჩატვირთვამდე ადგილი დაიტოვოს, რომ ტექსტი არ ახტეს. ეს Google-ის Core Web Vitals-ის ნაწილია.\n- `loading=\"lazy\"` — ეკრანის ქვემოთ მყოფი სურათები მხოლოდ მაშინ იტვირთება, როცა მომხმარებელი მათთან ახლოს ჩამოსქროლავს. (გვერდის ზედა მთავარ სურათს ნუ ჩატვირთავ lazy-ით.)"
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Upgrade the gallery image: add a `srcset` with `photo-400.jpg 400w`, `photo-800.jpg 800w` and `photo-1600.jpg 1600w`, a `sizes` attribute, `width=\"800\"`, `height=\"600\"` and `loading=\"lazy\"`.",
+      "ka": "გააუმჯობესე გალერეის სურათი: დაამატე `srcset` მნიშვნელობებით `photo-400.jpg 400w`, `photo-800.jpg 800w` და `photo-1600.jpg 1600w`, `sizes` ატრიბუტი, `width=\"800\"`, `height=\"600\"` და `loading=\"lazy\"`."
+    },
+    "starterCode": "<h2>Our office</h2>\n<img src=\"photo-800.jpg\" alt=\"Our bright office with plants and standing desks\">\n",
+    "solution": "<h2>Our office</h2>\n<img\n  src=\"photo-800.jpg\"\n  srcset=\"photo-400.jpg 400w, photo-800.jpg 800w, photo-1600.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 600px\"\n  alt=\"Our bright office with plants and standing desks\"\n  width=\"800\"\n  height=\"600\"\n  loading=\"lazy\"\n>\n",
+    "checks": [
+      {
+        "type": "elementExists",
+        "selector": "img[srcset*=\"photo-400.jpg 400w\"][srcset*=\"photo-800.jpg 800w\"][srcset*=\"photo-1600.jpg 1600w\"]",
+        "message": {
+          "en": "Add a `srcset` listing the 400w, 800w and 1600w files.",
+          "ka": "დაამატე `srcset` 400w, 800w და 1600w ფაილებით."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "img[sizes]",
+        "message": {
+          "en": "Add a `sizes` attribute.",
+          "ka": "დაამატე `sizes` ატრიბუტი."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "img[width=\"800\"][height=\"600\"]",
+        "message": {
+          "en": "Add `width=\"800\"` and `height=\"600\"`.",
+          "ka": "დაამატე `width=\"800\"` და `height=\"600\"`."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "img",
+        "attribute": "loading",
+        "value": "lazy",
+        "message": {
+          "en": "Add `loading=\"lazy\"`.",
+          "ka": "დაამატე `loading=\"lazy\"`."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "img[alt]:not([alt=\"\"])",
+        "message": {
+          "en": "Keep the descriptive `alt` text.",
+          "ka": "შეინარჩუნე აღწერითი `alt` ტექსტი."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "js-15-errors",
+  "section": "js",
+  "order": 15,
+  "xp": 30,
+  "title": {
+    "en": "Handling errors with try / catch",
+    "ka": "შეცდომების დამუშავება try / catch-ით"
+  },
+  "body": {
+    "en": "## When things go wrong\n\nReal programs deal with bad input all the time: broken data from a server, a typo in a form, a missing file. When JavaScript hits a problem it **throws an error**, and if nobody handles it, the program stops.\n\n`try / catch` lets you handle it gracefully:\n\n```js\ntry {\n  const data = JSON.parse(text);   // might throw\n  console.log(data);\n} catch (error) {\n  console.log(\"Could not read the data:\", error.message);\n}\n```\n\n- Code in `try` runs normally.\n- If anything inside throws, JavaScript jumps straight to `catch`, with the error object.\n- If nothing throws, `catch` is skipped.\n\n### `JSON.parse` — a perfect example\n\nJSON is the text format almost every API uses. `JSON.parse('{\"xp\": 10}')` turns it into an object — but invalid text like `\"{oops\"` throws a `SyntaxError`.\n\n### Throwing your own errors\n\n```js\nfunction withdraw(balance, amount) {\n  if (amount > balance) {\n    throw new Error(\"Insufficient funds\");\n  }\n  return balance - amount;\n}\n```\n\n### Good habits\n\n- Catch errors **where you can do something useful** (show a message, use a default value).\n- Never leave a `catch` empty — at least log the error, or bugs become invisible.",
+    "ka": "## როცა რაღაც არასწორად მიდის\n\nრეალური პროგრამები მუდმივად აწყდებიან ცუდ მონაცემებს: სერვერიდან მოსული დაზიანებული მონაცემები, შეცდომა ფორმაში, დაკარგული ფაილი. როცა JavaScript პრობლემას აწყდება, ის **შეცდომას ისვრის** (throw), და თუ არავინ დაამუშავებს, პროგრამა ჩერდება.\n\n`try / catch` გაძლევს საშუალებას, ის მშვიდად დაამუშაო:\n\n```js\ntry {\n  const data = JSON.parse(text);   // შეიძლება შეცდომა ისროლოს\n  console.log(data);\n} catch (error) {\n  console.log(\"მონაცემების წაკითხვა ვერ მოხერხდა:\", error.message);\n}\n```\n\n- `try`-ში კოდი ჩვეულებრივ სრულდება.\n- თუ შიგნით რამე შეცდომას ისვრის, JavaScript პირდაპირ `catch`-ზე გადადის, შეცდომის ობიექტით.\n- თუ არაფერი ისვრის, `catch` გამოტოვებულია.\n\n### `JSON.parse` — იდეალური მაგალითი\n\nJSON არის ტექსტური ფორმატი, რომელსაც თითქმის ყველა API იყენებს. `JSON.parse('{\"xp\": 10}')` მას ობიექტად აქცევს — მაგრამ არასწორი ტექსტი, მაგალითად `\"{oops\"`, `SyntaxError`-ს ისვრის.\n\n### საკუთარი შეცდომების სროლა\n\n```js\nfunction withdraw(balance, amount) {\n  if (amount > balance) {\n    throw new Error(\"Insufficient funds\");\n  }\n  return balance - amount;\n}\n```\n\n### კარგი ჩვევები\n\n- შეცდომები დაიჭირე **იქ, სადაც რაიმე სასარგებლოს გაკეთება შეგიძლია** (შეტყობინების ჩვენება, ნაგულისხმევი მნიშვნელობის გამოყენება).\n- `catch` არასდროს დატოვო ცარიელი — მინიმუმ შეცდომა ჩაწერე ლოგში, თორემ შეცდომები უხილავი გახდება."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `safeParse(text)` that returns the result of `JSON.parse(text)`, or `null` if the text isn't valid JSON. Use `try / catch`.",
+      "ka": "დაწერე `safeParse(text)`, რომელიც აბრუნებს `JSON.parse(text)`-ის შედეგს, ან `null`-ს, თუ ტექსტი სწორი JSON არ არის. გამოიყენე `try / catch`."
+    },
+    "starterCode": "function safeParse(text) {\n  // try to parse, return null if it fails\n}\n",
+    "solution": "function safeParse(text) {\n  try {\n    return JSON.parse(text);\n  } catch (error) {\n    return null;\n  }\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "safeParse",
+        "cases": [
+          {
+            "args": ["{\"xp\": 10}"],
+            "expected": {
+              "xp": 10
+            }
+          },
+          {
+            "args": ["[1, 2, 3]"],
+            "expected": [1, 2, 3]
+          },
+          {
+            "args": ["{oops"],
+            "expected": null
+          },
+          {
+            "args": [""],
+            "expected": null
+          }
+        ],
+        "message": {
+          "en": "`safeParse('{\"xp\": 10}')` should return `{ xp: 10 }`, and invalid text like `\"{oops\"` should return `null`.",
+          "ka": "`safeParse('{\"xp\": 10}')` უნდა აბრუნებდეს `{ xp: 10 }`-ს, ხოლო არასწორი ტექსტი, მაგ. `\"{oops\"`, — `null`-ს."
+        }
+      }
+    ]
+  }
+}

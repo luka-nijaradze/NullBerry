@@ -1,0 +1,56 @@
+{
+  "id": "css-17-aspect-ratio-object-fit",
+  "section": "css",
+  "order": 17,
+  "xp": 30,
+  "title": {
+    "en": "Aspect ratio and object-fit",
+    "ka": "aspect-ratio და object-fit"
+  },
+  "body": {
+    "en": "## Images that never look squashed\n\nUser-uploaded photos come in every shape. Put a tall photo into a wide box and it gets stretched — instantly making a site look broken. Two properties fix this.\n\n### `aspect-ratio`: a box with a fixed shape\n\n```css\n.thumb {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n}\n```\n\nThe box is always 16:9, whatever its width. The height follows automatically. Great for video thumbnails, cards and avatars (`aspect-ratio: 1` for a square). It also reserves space before the image loads, so the page doesn't jump.\n\n### `object-fit`: how the image fills the box\n\n```css\n.thumb {\n  object-fit: cover;\n}\n```\n\n- `fill` (default) — stretches to fill the box. Usually ugly.\n- `cover` — fills the whole box and **crops** the excess, keeping proportions. The professional default for thumbnails.\n- `contain` — fits the whole image inside, leaving empty bands. Best for logos and product shots where nothing may be cut off.\n\nAdd `object-position: top` to choose which part stays visible when cropping (useful for portraits, so heads aren't cut off).\n\nTogether, `aspect-ratio` + `object-fit: cover` give you neat, uniform image grids from any photos — the look of every modern gallery and store.",
+    "ka": "## სურათები, რომლებიც არასდროს გამოიყურება გაჭყლეტილი\n\nმომხმარებლების ატვირთული ფოტოები ყველანაირი ფორმისაა. მაღალი ფოტო ფართო ყუთში ჩადე და ის გაიწელება — საიტი მაშინვე გაფუჭებულად გამოიყურება. ამას ორი თვისება ასწორებს.\n\n### `aspect-ratio`: ყუთი ფიქსირებული ფორმით\n\n```css\n.thumb {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n}\n```\n\nყუთი ყოველთვის 16:9-ია, მისი სიგანის მიუხედავად. სიმაღლე ავტომატურად მიჰყვება. შესანიშნავია ვიდეოს მინიატურებისთვის, ბარათებისთვის და ავატარებისთვის (`aspect-ratio: 1` კვადრატისთვის). ის ასევე სურათის ჩატვირთვამდე იტოვებს ადგილს, რომ გვერდი არ ახტეს.\n\n### `object-fit`: როგორ ავსებს სურათი ყუთს\n\n```css\n.thumb {\n  object-fit: cover;\n}\n```\n\n- `fill` (ნაგულისხმევი) — იჭიმება ყუთის შესავსებად. ჩვეულებრივ მახინჯი.\n- `cover` — ავსებს მთელ ყუთს და ზედმეტს **ჭრის**, პროპორციების შენარჩუნებით. მინიატურების პროფესიონალური სტანდარტი.\n- `contain` — მთელ სურათს შიგნით ატევს და ცარიელ ზოლებს ტოვებს. საუკეთესოა ლოგოებისა და პროდუქტის ფოტოებისთვის, სადაც არაფერი უნდა მოიჭრას.\n\nდაამატე `object-position: top`, რომ აირჩიო, რომელი ნაწილი დარჩეს ხილული მოჭრისას (სასარგებლოა პორტრეტებისთვის, რომ თავი არ მოიჭრას).\n\nერთად, `aspect-ratio` + `object-fit: cover` ნებისმიერი ფოტოსგან მოწესრიგებულ, ერთგვაროვან გალერეებს გაძლევს — ყველა თანამედროვე გალერეისა და მაღაზიის იერსახე."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Make every `.thumb` image a neat 16:9 thumbnail: `width: 240px`, `aspect-ratio: 16 / 9` and `object-fit: cover`.",
+      "ka": "ყველა `.thumb` სურათი გახადე მოწესრიგებული 16:9 მინიატურა: `width: 240px`, `aspect-ratio: 16 / 9` და `object-fit: cover`."
+    },
+    "html": "<h2>Latest videos</h2>\n<div class=\"videos\">\n  <img class=\"thumb\" src=\"flexbox.jpg\" alt=\"Flexbox in 5 minutes\">\n  <img class=\"thumb\" src=\"grid.jpg\" alt=\"CSS Grid explained\">\n</div>\n",
+    "starterCode": ".videos {\n  display: flex;\n  gap: 16px;\n}\n\n.thumb {\n  background-color: #efeaff;\n  border-radius: 12px;\n\n}\n",
+    "solution": ".videos {\n  display: flex;\n  gap: 16px;\n}\n\n.thumb {\n  background-color: #efeaff;\n  border-radius: 12px;\n  width: 240px;\n  aspect-ratio: 16 / 9;\n  object-fit: cover;\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": ".thumb",
+        "property": "width",
+        "value": "240px",
+        "message": {
+          "en": "Give `.thumb` `width: 240px`.",
+          "ka": "`.thumb`-ს მიეცი `width: 240px`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".thumb",
+        "property": "aspect-ratio",
+        "value": "16 / 9",
+        "message": {
+          "en": "Give `.thumb` `aspect-ratio: 16 / 9`.",
+          "ka": "`.thumb`-ს მიეცი `aspect-ratio: 16 / 9`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".thumb",
+        "property": "object-fit",
+        "value": "cover",
+        "message": {
+          "en": "Give `.thumb` `object-fit: cover`.",
+          "ka": "`.thumb`-ს მიეცი `object-fit: cover`."
+        }
+      }
+    ]
+  }
+}

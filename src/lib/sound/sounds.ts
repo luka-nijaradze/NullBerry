@@ -38,6 +38,15 @@ export const SOUNDS = {
     { freq: 783.99, type: "triangle", at: 0.18, duration: 0.14, volume: 0.15 },
     { freq: 1046.5, type: "triangle", at: 0.27, duration: 0.32, volume: 0.17 },
   ],
+  /** Level up: a quick fanfare (G–C–E–G–C), a step above the normal "passed" sound. */
+  levelUp: [
+    { freq: 392, type: "triangle", at: 0, duration: 0.1, volume: 0.14 },
+    { freq: 523.25, type: "triangle", at: 0.08, duration: 0.1, volume: 0.15 },
+    { freq: 659.25, type: "triangle", at: 0.16, duration: 0.1, volume: 0.15 },
+    { freq: 783.99, type: "triangle", at: 0.24, duration: 0.12, volume: 0.16 },
+    { freq: 1046.5, type: "square", at: 0.36, duration: 0.3, volume: 0.1 },
+    { freq: 1318.5, type: "triangle", at: 0.36, duration: 0.32, volume: 0.15 },
+  ],
   /** Not quite: a soft, friendly "bonk-bonk" going down (not a harsh buzzer). */
   fail: [
     { freq: 300, to: 200, type: "triangle", at: 0, duration: 0.14, volume: 0.14 },

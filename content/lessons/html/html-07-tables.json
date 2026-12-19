@@ -1,0 +1,52 @@
+{
+  "id": "html-07-tables",
+  "section": "html",
+  "order": 7,
+  "xp": 20,
+  "title": {
+    "en": "Tables",
+    "ka": "ცხრილები"
+  },
+  "body": {
+    "en": "## Data in rows and columns\n\nUse a `<table>` for **tabular data** — things you'd put in a spreadsheet: prices, schedules, results. (Never use tables for page layout; that's CSS's job.)\n\n```html\n<table>\n  <thead>\n    <tr>\n      <th>Plan</th>\n      <th>Price</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Free</td>\n      <td>$0</td>\n    </tr>\n    <tr>\n      <td>Pro</td>\n      <td>$9</td>\n    </tr>\n  </tbody>\n</table>\n```\n\n- `<tr>` — a table **row**\n- `<th>` — a **header** cell (bold and centered by default; screen readers announce it with each data cell)\n- `<td>` — a normal **data** cell\n- `<thead>` / `<tbody>` — group the header rows and the body rows\n\nEvery row should have the same number of cells, so the columns line up.\n\n### Captions\n\nAdd `<caption>` as the first thing inside `<table>` to give it a title. It helps everyone understand the table at a glance.",
+    "ka": "## მონაცემები სტრიქონებად და სვეტებად\n\n`<table>` გამოიყენე **ცხრილური მონაცემებისთვის** — იმისთვის, რასაც ელცხრილში ჩაწერდი: ფასები, განრიგები, შედეგები. (ცხრილები არასდროს გამოიყენო გვერდის განლაგებისთვის — ეს CSS-ის საქმეა.)\n\n```html\n<table>\n  <thead>\n    <tr>\n      <th>გეგმა</th>\n      <th>ფასი</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Free</td>\n      <td>$0</td>\n    </tr>\n    <tr>\n      <td>Pro</td>\n      <td>$9</td>\n    </tr>\n  </tbody>\n</table>\n```\n\n- `<tr>` — ცხრილის **სტრიქონი**\n- `<th>` — **სათაურის** უჯრა (ნაგულისხმევად მსხვილი და ცენტრში; ეკრანის წამკითხველი მას ყველა უჯრასთან ერთად აცხადებს)\n- `<td>` — ჩვეულებრივი **მონაცემის** უჯრა\n- `<thead>` / `<tbody>` — აჯგუფებს სათაურის სტრიქონებს და ძირითად სტრიქონებს\n\nყველა სტრიქონს უნდა ჰქონდეს უჯრების ერთნაირი რაოდენობა, რომ სვეტები გასწორდეს.\n\n### წარწერა\n\n`<table>`-ის შიგნით პირველ ელემენტად დაამატე `<caption>`, რომ ცხრილს სათაური მისცე. ის ყველას ეხმარება ცხრილის ერთი შეხედვით გაგებაში."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Finish the pricing table: add a `<thead>` with one row of **3** `<th>` cells (Plan, Price, Projects) and a `<tbody>` with **2** rows.",
+      "ka": "დაასრულე ფასების ცხრილი: დაამატე `<thead>` ერთი სტრიქონით, რომელშიც **3** `<th>` უჯრაა (Plan, Price, Projects), და `<tbody>` **2** სტრიქონით."
+    },
+    "starterCode": "<table>\n  <caption>Our plans</caption>\n  <!-- thead and tbody go here -->\n</table>\n",
+    "solution": "<table>\n  <caption>Our plans</caption>\n  <thead>\n    <tr>\n      <th>Plan</th>\n      <th>Price</th>\n      <th>Projects</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Free</td>\n      <td>$0</td>\n      <td>3</td>\n    </tr>\n    <tr>\n      <td>Pro</td>\n      <td>$9</td>\n      <td>Unlimited</td>\n    </tr>\n  </tbody>\n</table>\n",
+    "checks": [
+      {
+        "type": "elementCount",
+        "selector": "table thead th",
+        "count": 3,
+        "message": {
+          "en": "The `<thead>` needs exactly 3 `<th>` cells.",
+          "ka": "`<thead>`-ს სჭირდება ზუსტად 3 `<th>` უჯრა."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "table tbody tr",
+        "count": 2,
+        "message": {
+          "en": "The `<tbody>` needs exactly 2 rows (`<tr>`).",
+          "ka": "`<tbody>`-ს სჭირდება ზუსტად 2 სტრიქონი (`<tr>`)."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "table tbody td",
+        "count": 6,
+        "message": {
+          "en": "Each body row needs 3 `<td>` cells (6 in total).",
+          "ka": "თითო სტრიქონს სჭირდება 3 `<td>` უჯრა (სულ 6)."
+        }
+      }
+    ]
+  }
+}

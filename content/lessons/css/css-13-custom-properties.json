@@ -1,0 +1,46 @@
+{
+  "id": "css-13-custom-properties",
+  "section": "css",
+  "order": 13,
+  "xp": 20,
+  "title": {
+    "en": "CSS variables",
+    "ka": "CSS ცვლადები"
+  },
+  "body": {
+    "en": "## Don't repeat your colors\n\nImagine your brand color appears in 40 places and marketing wants a new shade. **Custom properties** (CSS variables) let you change it in one place.\n\nDefine them on `:root` (the whole page) with two dashes:\n\n```css\n:root {\n  --brand: #6c5ce7;\n  --radius: 12px;\n}\n```\n\nUse them with `var()`:\n\n```css\n.button {\n  background-color: var(--brand);\n  border-radius: var(--radius);\n}\n\nh1 {\n  color: var(--brand);\n}\n```\n\n### Why professionals rely on them\n\n- **One source of truth** for colors, spacing and fonts — a mini design system.\n- **Themes**: redefine the variables inside `.dark { --bg: #111; }` and the whole site switches to dark mode.\n- **Fallbacks**: `var(--accent, orange)` uses `orange` if `--accent` isn't defined.\n\nName variables by **purpose** (`--brand`, `--text-muted`, `--space-md`), not by value (`--purple`), so the name still makes sense after a redesign.",
+    "ka": "## ნუ გაიმეორებ ფერებს\n\nწარმოიდგინე, რომ ბრენდის ფერი 40 ადგილასაა და მარკეტინგს ახალი ელფერი უნდა. **მორგებული თვისებები** (CSS ცვლადები) საშუალებას გაძლევს, ის ერთ ადგილას შეცვალო.\n\nგანსაზღვრე ისინი `:root`-ზე (მთელი გვერდი) ორი დეფისით:\n\n```css\n:root {\n  --brand: #6c5ce7;\n  --radius: 12px;\n}\n```\n\nგამოიყენე `var()`-ით:\n\n```css\n.button {\n  background-color: var(--brand);\n  border-radius: var(--radius);\n}\n\nh1 {\n  color: var(--brand);\n}\n```\n\n### რატომ ეყრდნობიან მათ პროფესიონალები\n\n- **ჭეშმარიტების ერთი წყარო** ფერების, დაშორებებისა და შრიფტებისთვის — მინი დიზაინ სისტემა.\n- **თემები**: ცვლადები თავიდან განსაზღვრე `.dark { --bg: #111; }`-ში და მთელი საიტი მუქ რეჟიმზე გადავა.\n- **სათადარიგო მნიშვნელობები**: `var(--accent, orange)` იყენებს `orange`-ს, თუ `--accent` განსაზღვრული არ არის.\n\nცვლადები დაასახელე **დანიშნულებით** (`--brand`, `--text-muted`, `--space-md`) და არა მნიშვნელობით (`--purple`), რომ სახელს რედიზაინის შემდეგაც ჰქონდეს აზრი."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Define `--brand: #ff6b6b` on `:root`. Then use `var(--brand)` for the `h1` **color** and the `.button` **background-color**.",
+      "ka": "`:root`-ზე განსაზღვრე `--brand: #ff6b6b`. შემდეგ გამოიყენე `var(--brand)` `h1`-ის **ფერისთვის** (`color`) და `.button`-ის **ფონისთვის** (`background-color`)."
+    },
+    "html": "<h1>Summer sale</h1>\n<p>All Pro plans 30% off this week.</p>\n<a class=\"button\" href=\"#\">Upgrade now</a>\n",
+    "starterCode": ":root {\n\n}\n\nh1 {\n  color: black;\n}\n\n.button {\n  display: inline-block;\n  padding: 12px 24px;\n  color: white;\n  background-color: gray;\n}\n",
+    "solution": ":root {\n  --brand: #ff6b6b;\n}\n\nh1 {\n  color: var(--brand);\n}\n\n.button {\n  display: inline-block;\n  padding: 12px 24px;\n  color: white;\n  background-color: var(--brand);\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": "h1",
+        "property": "color",
+        "value": "rgb(255, 107, 107)",
+        "message": {
+          "en": "The `h1` color should come from `var(--brand)` (`#ff6b6b`).",
+          "ka": "`h1`-ის ფერი უნდა მოდიოდეს `var(--brand)`-დან (`#ff6b6b`)."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".button",
+        "property": "background-color",
+        "value": "rgb(255, 107, 107)",
+        "message": {
+          "en": "The `.button` background should come from `var(--brand)` (`#ff6b6b`).",
+          "ka": "`.button`-ის ფონი უნდა მოდიოდეს `var(--brand)`-დან (`#ff6b6b`)."
+        }
+      }
+    ]
+  }
+}

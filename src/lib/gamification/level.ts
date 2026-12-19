@@ -1,12 +1,12 @@
 /**
  * Levels are calculated from total XP — never stored — so they can't get out of sync.
  *
- * Total XP needed to *reach* a level: 50 × L × (L − 1)
- *   Level 1 → 0 XP, Level 2 → 100, Level 3 → 300, Level 4 → 600, Level 5 → 1000 …
- * Each level takes 100 XP more than the one before, so early levels come fast
+ * Total XP needed to *reach* a level: 25 × L × (L − 1)
+ *   Level 1 → 0 XP, Level 2 → 50, Level 3 → 150, Level 4 → 300, Level 5 → 500 …
+ * Each level takes 50 XP more than the one before, so early levels come fast
  * (motivating) and later ones take longer.
  */
-export const LEVEL_XP_FACTOR = 50;
+export const LEVEL_XP_FACTOR = 25;
 
 export type LevelProgress = {
   level: number;

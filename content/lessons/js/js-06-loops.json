@@ -1,0 +1,55 @@
+{
+  "id": "js-06-loops",
+  "section": "js",
+  "order": 6,
+  "xp": 20,
+  "title": {
+    "en": "Loops",
+    "ka": "ციკლები"
+  },
+  "body": {
+    "en": "## Doing things again and again\n\nA **loop** repeats code. The classic `for` loop has three parts:\n\n```js\nfor (let i = 1; i <= 5; i++) {\n  console.log(i);   // 1, 2, 3, 4, 5\n}\n```\n\n1. **start** — `let i = 1` runs once, before the loop\n2. **condition** — `i <= 5` is checked before every round; the loop stops when it's false\n3. **step** — `i++` (add 1) runs after every round\n\n### The accumulator pattern\n\nA huge number of problems follow the same shape: start with an empty result, update it in a loop, return it.\n\n```js\nfunction countdown(n) {\n  let text = \"\";\n  for (let i = n; i >= 1; i--) {\n    text = text + i + \" \";\n  }\n  return text + \"Go!\";\n}\n```\n\n### `while` loops\n\nWhen you don't know how many rounds you need, use `while`:\n\n```js\nlet balance = 100;\nlet years = 0;\nwhile (balance < 200) {\n  balance = balance * 1.1;\n  years++;\n}\n```\n\n> ⚠️ If the condition never becomes false, the loop runs forever. In this editor, code is stopped after 2 seconds — in a real browser tab, it would freeze the page.",
+    "ka": "## ერთი და იგივეს გამეორება\n\n**ციკლი** კოდს იმეორებს. კლასიკურ `for` ციკლს სამი ნაწილი აქვს:\n\n```js\nfor (let i = 1; i <= 5; i++) {\n  console.log(i);   // 1, 2, 3, 4, 5\n}\n```\n\n1. **დასაწყისი** — `let i = 1` ერთხელ სრულდება, ციკლამდე\n2. **პირობა** — `i <= 5` მოწმდება ყოველი რაუნდის წინ; ციკლი ჩერდება, როცა ის მცდარია\n3. **ნაბიჯი** — `i++` (1-ის დამატება) სრულდება ყოველი რაუნდის შემდეგ\n\n### დამგროვებლის ნიმუში\n\nამოცანების უზარმაზარი რაოდენობა ერთნაირ ფორმას მიჰყვება: დაიწყე ცარიელი შედეგით, განაახლე ის ციკლში, დააბრუნე.\n\n```js\nfunction countdown(n) {\n  let text = \"\";\n  for (let i = n; i >= 1; i--) {\n    text = text + i + \" \";\n  }\n  return text + \"Go!\";\n}\n```\n\n### `while` ციკლები\n\nროცა არ იცი, რამდენი რაუნდი გჭირდება, გამოიყენე `while`:\n\n```js\nlet balance = 100;\nlet years = 0;\nwhile (balance < 200) {\n  balance = balance * 1.1;\n  years++;\n}\n```\n\n> ⚠️ თუ პირობა არასდროს გახდება მცდარი, ციკლი სამუდამოდ იმუშავებს. ამ რედაქტორში კოდი 2 წამის შემდეგ ჩერდება — ნამდვილ ბრაუზერის ჩანართში კი გვერდი გაიყინებოდა."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `sumTo(n)` that uses a `for` loop to add up every whole number from 1 to `n` (for example `sumTo(4)` is 1 + 2 + 3 + 4 = 10). `sumTo(0)` should return `0`.",
+      "ka": "დაწერე `sumTo(n)`, რომელიც `for` ციკლით აჯამებს ყველა მთელ რიცხვს 1-დან `n`-მდე (მაგალითად `sumTo(4)` არის 1 + 2 + 3 + 4 = 10). `sumTo(0)` უნდა აბრუნებდეს `0`-ს."
+    },
+    "starterCode": "function sumTo(n) {\n  let total = 0;\n  // loop from 1 to n and add each number to total\n\n}\n",
+    "solution": "function sumTo(n) {\n  let total = 0;\n  for (let i = 1; i <= n; i++) {\n    total += i;\n  }\n  return total;\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "sumTo",
+        "cases": [
+          {
+            "args": [4],
+            "expected": 10
+          },
+          {
+            "args": [1],
+            "expected": 1
+          },
+          {
+            "args": [10],
+            "expected": 55
+          },
+          {
+            "args": [100],
+            "expected": 5050
+          },
+          {
+            "args": [0],
+            "expected": 0
+          }
+        ],
+        "message": {
+          "en": "`sumTo(4)` should return `10`, and `sumTo(100)` should return `5050`.",
+          "ka": "`sumTo(4)` უნდა აბრუნებდეს `10`-ს, ხოლო `sumTo(100)` — `5050`-ს."
+        }
+      }
+    ]
+  }
+}

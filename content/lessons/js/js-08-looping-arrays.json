@@ -1,0 +1,69 @@
+{
+  "id": "js-08-looping-arrays",
+  "section": "js",
+  "order": 8,
+  "xp": 20,
+  "title": {
+    "en": "Looping over arrays",
+    "ka": "მასივებზე ციკლი"
+  },
+  "body": {
+    "en": "## Visiting every item\n\nTo do something with every item in an array, use `for...of`:\n\n```js\nconst scores = [72, 95, 88];\n\nfor (const score of scores) {\n  console.log(score);\n}\n```\n\nIt's cleaner than a counting `for` loop when you don't need the index — no `i`, no `.length`, no off-by-one mistakes.\n\n### Classic patterns\n\n**Count** items that match a rule:\n\n```js\nlet passed = 0;\nfor (const score of scores) {\n  if (score >= 80) passed++;\n}\n```\n\n**Find the biggest** (or smallest) value — start with the first item, then compare:\n\n```js\nlet best = scores[0];\nfor (const score of scores) {\n  if (score > best) best = score;\n}\n```\n\nWhy start with `scores[0]` and not `0`? Because if all the numbers were negative, `0` would wrongly \"win\". Starting from a real item is always correct.\n\n> You'll also see `Math.max(...scores)` — a great shortcut. But knowing how to write the loop yourself is exactly what technical interviews test.",
+    "ka": "## ყველა ელემენტის მონახულება\n\nმასივის ყველა ელემენტთან რაიმეს გასაკეთებლად გამოიყენე `for...of`:\n\n```js\nconst scores = [72, 95, 88];\n\nfor (const score of scores) {\n  console.log(score);\n}\n```\n\nის უფრო სუფთაა, ვიდრე მთვლელი `for` ციკლი, როცა ინდექსი არ გჭირდება — არც `i`, არც `.length`, არც ერთით აცდენის შეცდომები.\n\n### კლასიკური ნიმუშები\n\n**დაითვალე** ელემენტები, რომლებიც წესს აკმაყოფილებს:\n\n```js\nlet passed = 0;\nfor (const score of scores) {\n  if (score >= 80) passed++;\n}\n```\n\n**იპოვე უდიდესი** (ან უმცირესი) მნიშვნელობა — დაიწყე პირველი ელემენტით, მერე შეადარე:\n\n```js\nlet best = scores[0];\nfor (const score of scores) {\n  if (score > best) best = score;\n}\n```\n\nრატომ ვიწყებთ `scores[0]`-ით და არა `0`-ით? იმიტომ, რომ ყველა რიცხვი უარყოფითი რომ ყოფილიყო, `0` არასწორად „გაიმარჯვებდა“. ნამდვილი ელემენტიდან დაწყება ყოველთვის სწორია.\n\n> ასევე ნახავ `Math.max(...scores)`-ს — შესანიშნავი შემოკლებაა. მაგრამ ციკლის თავად დაწერის ცოდნა სწორედ ის არის, რასაც ტექნიკური გასაუბრებები ამოწმებს."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `findMax(numbers)` that returns the largest number in the array, using a `for...of` loop. Also write `countAbove(numbers, limit)` that returns how many numbers are **greater than** `limit`.",
+      "ka": "დაწერე `findMax(numbers)`, რომელიც `for...of` ციკლით აბრუნებს მასივის უდიდეს რიცხვს. ასევე დაწერე `countAbove(numbers, limit)`, რომელიც აბრუნებს, რამდენი რიცხვია `limit`-ზე **მეტი**."
+    },
+    "starterCode": "function findMax(numbers) {\n  // start with the first item, then compare\n}\n\nfunction countAbove(numbers, limit) {\n  // count with a for...of loop\n}\n",
+    "solution": "function findMax(numbers) {\n  let max = numbers[0];\n  for (const n of numbers) {\n    if (n > max) max = n;\n  }\n  return max;\n}\n\nfunction countAbove(numbers, limit) {\n  let count = 0;\n  for (const n of numbers) {\n    if (n > limit) count++;\n  }\n  return count;\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "findMax",
+        "cases": [
+          {
+            "args": [[3, 9, 2]],
+            "expected": 9
+          },
+          {
+            "args": [[-5, -2, -9]],
+            "expected": -2
+          },
+          {
+            "args": [[7]],
+            "expected": 7
+          }
+        ],
+        "message": {
+          "en": "`findMax([3, 9, 2])` should return `9` — and it must work with negative numbers too.",
+          "ka": "`findMax([3, 9, 2])` უნდა აბრუნებდეს `9`-ს — და უარყოფით რიცხვებზეც უნდა მუშაობდეს."
+        }
+      },
+      {
+        "type": "jsTest",
+        "functionName": "countAbove",
+        "cases": [
+          {
+            "args": [[72, 95, 88, 60], 80],
+            "expected": 2
+          },
+          {
+            "args": [[1, 2, 3], 3],
+            "expected": 0
+          },
+          {
+            "args": [[], 5],
+            "expected": 0
+          }
+        ],
+        "message": {
+          "en": "`countAbove([72, 95, 88, 60], 80)` should return `2`.",
+          "ka": "`countAbove([72, 95, 88, 60], 80)` უნდა აბრუნებდეს `2`-ს."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "js-09-map-filter",
+  "section": "js",
+  "order": 9,
+  "xp": 20,
+  "title": {
+    "en": "map and filter",
+    "ka": "map და filter"
+  },
+  "body": {
+    "en": "## Transforming lists without loops\n\nProfessional JavaScript uses array **methods** more than hand-written loops. They're shorter and say exactly what you mean.\n\n### Arrow functions — a quick intro\n\nThese methods take a function as an argument. The short **arrow** syntax makes that easy to read:\n\n```js\nconst double = (n) => n * 2;   // same as: function (n) { return n * 2; }\n```\n\n### `map` — change every item\n\n`map` returns a **new array** of the same length, with each item transformed:\n\n```js\nconst prices = [10, 20, 30];\nconst withTax = prices.map((p) => p * 1.2);   // [12, 24, 36]\n```\n\n### `filter` — keep some items\n\n`filter` returns a **new array** with only the items where the function returns `true`:\n\n```js\nconst scores = [45, 82, 67, 91];\nconst passed = scores.filter((s) => s >= 60);   // [82, 67, 91]\n```\n\n### Chaining\n\nBecause each returns an array, you can chain them:\n\n```js\nconst names = users\n  .filter((u) => u.active)\n  .map((u) => u.name);\n```\n\nRead it like a sentence: \"take the users, keep the active ones, get their names.\"\n\nNeither method changes the original array — that makes bugs much rarer.",
+    "ka": "## სიების გარდაქმნა ციკლების გარეშე\n\nპროფესიონალური JavaScript მასივის **მეთოდებს** უფრო ხშირად იყენებს, ვიდრე ხელით დაწერილ ციკლებს. ისინი უფრო მოკლეა და ზუსტად იმას ამბობს, რასაც გულისხმობ.\n\n### ისრის ფუნქციები — მოკლე შესავალი\n\nეს მეთოდები არგუმენტად ფუნქციას იღებს. მოკლე **ისრის** სინტაქსი ამას ადვილად წასაკითხს ხდის:\n\n```js\nconst double = (n) => n * 2;   // იგივეა, რაც: function (n) { return n * 2; }\n```\n\n### `map` — შეცვალე ყველა ელემენტი\n\n`map` აბრუნებს იმავე სიგრძის **ახალ მასივს**, სადაც თითოეული ელემენტი გარდაქმნილია:\n\n```js\nconst prices = [10, 20, 30];\nconst withTax = prices.map((p) => p * 1.2);   // [12, 24, 36]\n```\n\n### `filter` — დატოვე ზოგიერთი ელემენტი\n\n`filter` აბრუნებს **ახალ მასივს** მხოლოდ იმ ელემენტებით, რომლებისთვისაც ფუნქცია `true`-ს აბრუნებს:\n\n```js\nconst scores = [45, 82, 67, 91];\nconst passed = scores.filter((s) => s >= 60);   // [82, 67, 91]\n```\n\n### ჯაჭვად შეერთება\n\nრადგან თითოეული მასივს აბრუნებს, შეგიძლია ჯაჭვად შეაერთო:\n\n```js\nconst names = users\n  .filter((u) => u.active)\n  .map((u) => u.name);\n```\n\nწაიკითხე როგორც წინადადება: „აიღე მომხმარებლები, დატოვე აქტიურები, აიღე მათი სახელები.“\n\nარცერთი მეთოდი ორიგინალ მასივს არ ცვლის — ეს შეცდომებს ბევრად უფრო იშვიათს ხდის."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `getPassing(scores)` that uses `filter` to keep scores of **60 or more**. Then write `addBonus(scores)` that uses `map` to add **5** to every score.",
+      "ka": "დაწერე `getPassing(scores)`, რომელიც `filter`-ით ტოვებს **60 ან მეტ** ქულებს. შემდეგ დაწერე `addBonus(scores)`, რომელიც `map`-ით ყველა ქულას **5**-ს უმატებს."
+    },
+    "starterCode": "function getPassing(scores) {\n  // return scores.filter(...)\n}\n\nfunction addBonus(scores) {\n  // return scores.map(...)\n}\n",
+    "solution": "function getPassing(scores) {\n  return scores.filter((score) => score >= 60);\n}\n\nfunction addBonus(scores) {\n  return scores.map((score) => score + 5);\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "getPassing",
+        "cases": [
+          {
+            "args": [[45, 82, 60, 59, 91]],
+            "expected": [82, 60, 91]
+          },
+          {
+            "args": [[10, 20]],
+            "expected": []
+          }
+        ],
+        "message": {
+          "en": "`getPassing([45, 82, 60, 59, 91])` should return `[82, 60, 91]`.",
+          "ka": "`getPassing([45, 82, 60, 59, 91])` უნდა აბრუნებდეს `[82, 60, 91]`-ს."
+        }
+      },
+      {
+        "type": "jsTest",
+        "functionName": "addBonus",
+        "cases": [
+          {
+            "args": [[10, 20, 30]],
+            "expected": [15, 25, 35]
+          },
+          {
+            "args": [[]],
+            "expected": []
+          }
+        ],
+        "message": {
+          "en": "`addBonus([10, 20, 30])` should return `[15, 25, 35]`.",
+          "ka": "`addBonus([10, 20, 30])` უნდა აბრუნებდეს `[15, 25, 35]`-ს."
+        }
+      }
+    ]
+  }
+}

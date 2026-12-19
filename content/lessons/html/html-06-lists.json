@@ -1,0 +1,43 @@
+{
+  "id": "html-06-lists",
+  "section": "html",
+  "order": 6,
+  "xp": 10,
+  "title": {
+    "en": "Lists",
+    "ka": "სიები"
+  },
+  "body": {
+    "en": "## Two kinds of lists\n\nLists are everywhere on the web: navigation menus, features, steps, search results.\n\n**Unordered list** `<ul>` — when the order doesn't matter (shown with bullets):\n\n```html\n<ul>\n  <li>Milk</li>\n  <li>Eggs</li>\n  <li>Flour</li>\n</ul>\n```\n\n**Ordered list** `<ol>` — when the order matters (shown with numbers):\n\n```html\n<ol>\n  <li>Preheat the oven</li>\n  <li>Mix the batter</li>\n  <li>Bake for 20 minutes</li>\n</ol>\n```\n\nEvery item is an `<li>` (list item), and `<li>` must be a **direct child** of `<ul>` or `<ol>`.\n\n### Nesting\n\nA list item can contain another list:\n\n```html\n<ul>\n  <li>Frontend\n    <ul>\n      <li>HTML</li>\n      <li>CSS</li>\n    </ul>\n  </li>\n</ul>\n```\n\nNotice the inner `<ul>` goes **inside** the `<li>`, not next to it.",
+    "ka": "## სიის ორი სახე\n\nსიები ვებში ყველგანაა: ნავიგაციის მენიუ, ფუნქციები, ნაბიჯები, ძიების შედეგები.\n\n**დაუნომრავი სია** `<ul>` — როცა თანმიმდევრობას მნიშვნელობა არ აქვს (ნაჩვენებია წერტილებით):\n\n```html\n<ul>\n  <li>რძე</li>\n  <li>კვერცხი</li>\n  <li>ფქვილი</li>\n</ul>\n```\n\n**დანომრილი სია** `<ol>` — როცა თანმიმდევრობას მნიშვნელობა აქვს (ნაჩვენებია ციფრებით):\n\n```html\n<ol>\n  <li>გააცხელე ღუმელი</li>\n  <li>მოზილე ცომი</li>\n  <li>აცხვე 20 წუთი</li>\n</ol>\n```\n\nთითოეული ელემენტი არის `<li>` (list item), და `<li>` უნდა იყოს `<ul>`-ის ან `<ol>`-ის **პირდაპირი შვილი**.\n\n### ჩადგმული სიები\n\nსიის ელემენტი შეიძლება შეიცავდეს სხვა სიას:\n\n```html\n<ul>\n  <li>Frontend\n    <ul>\n      <li>HTML</li>\n      <li>CSS</li>\n    </ul>\n  </li>\n</ul>\n```\n\nშენიშნე, რომ შიდა `<ul>` არის `<li>`-ის **შიგნით** და არა მის გვერდით."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Under **Shopping list**, add a `<ul>` with 3 items. Under **How to make tea**, add an `<ol>` with 3 steps.",
+      "ka": "**Shopping list**-ის ქვეშ დაამატე `<ul>` 3 ელემენტით. **How to make tea**-ის ქვეშ დაამატე `<ol>` 3 ნაბიჯით."
+    },
+    "starterCode": "<h2>Shopping list</h2>\n\n<h2>How to make tea</h2>\n",
+    "solution": "<h2>Shopping list</h2>\n<ul>\n  <li>Tea</li>\n  <li>Lemon</li>\n  <li>Honey</li>\n</ul>\n\n<h2>How to make tea</h2>\n<ol>\n  <li>Boil the water</li>\n  <li>Add the tea bag</li>\n  <li>Wait three minutes</li>\n</ol>\n",
+    "checks": [
+      {
+        "type": "elementCount",
+        "selector": "ul > li",
+        "count": 3,
+        "message": {
+          "en": "The `<ul>` should have exactly 3 `<li>` items.",
+          "ka": "`<ul>`-ს უნდა ჰქონდეს ზუსტად 3 `<li>` ელემენტი."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "ol > li",
+        "count": 3,
+        "message": {
+          "en": "The `<ol>` should have exactly 3 `<li>` steps.",
+          "ka": "`<ol>`-ს უნდა ჰქონდეს ზუსტად 3 `<li>` ნაბიჯი."
+        }
+      }
+    ]
+  }
+}

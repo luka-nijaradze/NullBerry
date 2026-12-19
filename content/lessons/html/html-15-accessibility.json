@@ -1,0 +1,54 @@
+{
+  "id": "html-15-accessibility",
+  "section": "html",
+  "order": 15,
+  "xp": 30,
+  "title": {
+    "en": "Accessibility essentials",
+    "ka": "ხელმისაწვდომობის საფუძვლები"
+  },
+  "body": {
+    "en": "## Building for everyone\n\nAbout **1 in 6 people** live with a disability. Accessible HTML lets them use your site with screen readers, keyboards, voice control or zoom — and in many countries it's a legal requirement for business sites. The good news: most of it is just writing HTML correctly.\n\n### 1. Buttons and links need a name\n\nAn icon-only button reads as just \"button\" to a screen reader. Give it a name with `aria-label`:\n\n```html\n<button aria-label=\"Close menu\">✕</button>\n```\n\n### 2. Links must make sense on their own\n\nScreen-reader users often pull up a list of all links. Ten links called \"click here\" are useless:\n\n```html\n<!-- ❌ --> <a href=\"/pricing\">Click here</a> to see our plans.\n<!-- ✅ --> See <a href=\"/pricing\">our pricing plans</a>.\n```\n\n### 3. Decorative images get an empty alt\n\n```html\n<img src=\"swirl.svg\" alt=\"\">\n```\n\n`alt=\"\"` means \"skip me\". A **missing** alt is worse: screen readers read the file name instead.\n\n### 4. Use real elements\n\nA `<div>` with a click handler can't be reached with the Tab key and isn't announced as a button. A `<button>` gets keyboard support, focus and the right role for free.\n\n### 5. Set the page language\n\nOn a full page, `<html lang=\"en\">` (or `lang=\"ka\"`) tells screen readers which voice and pronunciation to use.",
+    "ka": "## ვებსაიტი ყველასთვის\n\nდაახლოებით **ყოველ მე-6 ადამიანს** აქვს შეზღუდული შესაძლებლობა. ხელმისაწვდომი HTML მათ საშუალებას აძლევს გამოიყენონ შენი საიტი ეკრანის წამკითხველით, კლავიატურით, ხმოვანი მართვით ან გადიდებით — და ბევრ ქვეყანაში ეს ბიზნეს საიტებისთვის კანონითაა სავალდებულო. კარგი ამბავი: ამის უმეტესობა უბრალოდ HTML-ის სწორად წერაა.\n\n### 1. ღილაკებს და ბმულებს სახელი სჭირდება\n\nმხოლოდ ხატულიანი ღილაკი ეკრანის წამკითხველისთვის უბრალოდ „ღილაკია“. მიეცი სახელი `aria-label`-ით:\n\n```html\n<button aria-label=\"Close menu\">✕</button>\n```\n\n### 2. ბმულები თავისთავად უნდა იყოს გასაგები\n\nეკრანის წამკითხველის მომხმარებლები ხშირად ხსნიან ყველა ბმულის სიას. ათი ბმული სახელით „დააჭირე აქ“ უსარგებლოა:\n\n```html\n<!-- ❌ --> <a href=\"/pricing\">დააჭირე აქ</a> გეგმების სანახავად.\n<!-- ✅ --> ნახე <a href=\"/pricing\">ჩვენი ფასების გეგმები</a>.\n```\n\n### 3. დეკორატიულ სურათებს ცარიელი alt\n\n```html\n<img src=\"swirl.svg\" alt=\"\">\n```\n\n`alt=\"\"` ნიშნავს „გამომტოვე“. **დაკარგული** alt უარესია: ეკრანის წამკითხველი ფაილის სახელს კითხულობს.\n\n### 4. გამოიყენე ნამდვილი ელემენტები\n\n`<div>` დაჭერის დამმუშავებლით Tab ღილაკით ვერ მიიღწევა და ღილაკად არ ცხადდება. `<button>` უფასოდ იღებს კლავიატურის მხარდაჭერას, ფოკუსს და სწორ როლს.\n\n### 5. მიუთითე გვერდის ენა\n\nსრულ გვერდზე `<html lang=\"en\">` (ან `lang=\"ka\"`) ეკრანის წამკითხველს ეუბნება, რომელი ხმა და გამოთქმა გამოიყენოს."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Fix the three problems: give the ✕ button `aria-label=\"Close menu\"`, give the decorative swirl image an empty `alt=\"\"`, and change the link text to **See our pricing plans**.",
+      "ka": "გაასწორე სამი პრობლემა: ✕ ღილაკს მიეცი `aria-label=\"Close menu\"`, დეკორატიულ სურათს — ცარიელი `alt=\"\"`, და ბმულის ტექსტი შეცვალე **See our pricing plans**-ით."
+    },
+    "starterCode": "<header>\n  <img src=\"swirl.svg\">\n  <button>✕</button>\n</header>\n<p><a href=\"/pricing\">Click here</a></p>\n",
+    "solution": "<header>\n  <img src=\"swirl.svg\" alt=\"\">\n  <button aria-label=\"Close menu\">✕</button>\n</header>\n<p><a href=\"/pricing\">See our pricing plans</a></p>\n",
+    "checks": [
+      {
+        "type": "attributeEquals",
+        "selector": "header button",
+        "attribute": "aria-label",
+        "value": "Close menu",
+        "message": {
+          "en": "Give the button `aria-label=\"Close menu\"`.",
+          "ka": "ღილაკს მიეცი `aria-label=\"Close menu\"`."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "header img",
+        "attribute": "alt",
+        "value": "",
+        "message": {
+          "en": "Give the decorative image an empty `alt=\"\"`.",
+          "ka": "დეკორატიულ სურათს მიეცი ცარიელი `alt=\"\"`."
+        }
+      },
+      {
+        "type": "textEquals",
+        "selector": "a[href=\"/pricing\"]",
+        "text": "See our pricing plans",
+        "message": {
+          "en": "Change the link text to “See our pricing plans”.",
+          "ka": "ბმულის ტექსტი შეცვალე „See our pricing plans“-ით."
+        }
+      }
+    ]
+  }
+}

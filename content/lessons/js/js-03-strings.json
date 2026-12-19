@@ -1,0 +1,43 @@
+{
+  "id": "js-03-strings",
+  "section": "js",
+  "order": 3,
+  "xp": 10,
+  "title": {
+    "en": "Strings and template literals",
+    "ka": "სტრიქონები და შაბლონური სტრიქონები"
+  },
+  "body": {
+    "en": "## Working with text\n\nText in JavaScript is called a **string**. You can write it with single quotes, double quotes or backticks:\n\n```js\nconst name = \"Nino\";\nconst city = 'Tbilisi';\n```\n\n### Joining strings\n\nThe old way uses `+`:\n\n```js\nconst greeting = \"Hello, \" + name + \"!\";\n```\n\nThe modern way is a **template literal** — backticks with `${}` placeholders:\n\n```js\nconst greeting = `Hello, ${name}!`;\nconst info = `${name} has finished ${3 + 4} lessons`;\n```\n\nAnything inside `${}` is evaluated as JavaScript. Template literals are easier to read, harder to get wrong (no missing spaces!), and can span multiple lines.\n\n### Useful basics\n\n```js\nname.length          // 4\nname.toUpperCase()   // \"NINO\"\nname[0]              // \"N\" (counting starts at 0)\n```\n\nStrings are **immutable**: methods like `toUpperCase()` return a *new* string — they never change the original.",
+    "ka": "## ტექსტთან მუშაობა\n\nJavaScript-ში ტექსტს **სტრიქონი** (string) ჰქვია. შეგიძლია დაწერო ერთმაგი ბრჭყალებით, ორმაგი ბრჭყალებით ან ბექტიკებით:\n\n```js\nconst name = \"Nino\";\nconst city = 'Tbilisi';\n```\n\n### სტრიქონების შეერთება\n\nძველი გზა `+`-ს იყენებს:\n\n```js\nconst greeting = \"Hello, \" + name + \"!\";\n```\n\nთანამედროვე გზაა **შაბლონური სტრიქონი** — ბექტიკები `${}` ადგილებით:\n\n```js\nconst greeting = `Hello, ${name}!`;\nconst info = `${name} has finished ${3 + 4} lessons`;\n```\n\n`${}`-ის შიგნით ყველაფერი JavaScript-ად სრულდება. შაბლონური სტრიქონები უფრო ადვილად იკითხება, მათში შეცდომის დაშვება უფრო რთულია (გამოტოვებული ჰარეები აღარ!) და რამდენიმე ხაზზეც შეიძლება გაიწელოს.\n\n### სასარგებლო საფუძვლები\n\n```js\nname.length          // 4\nname.toUpperCase()   // \"NINO\"\nname[0]              // \"N\" (თვლა 0-დან იწყება)\n```\n\nსტრიქონები **უცვლელია**: მეთოდები, როგორიცაა `toUpperCase()`, *ახალ* სტრიქონს აბრუნებს — ორიგინალს არასდროს ცვლის."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `welcomeMessage(name, streak)` that returns exactly: `Welcome back, NAME! You are on a STREAK-day streak.` Use a template literal.",
+      "ka": "დაწერე `welcomeMessage(name, streak)`, რომელიც აბრუნებს ზუსტად ასეთ ტექსტს: `Welcome back, NAME! You are on a STREAK-day streak.` გამოიყენე შაბლონური სტრიქონი."
+    },
+    "starterCode": "function welcomeMessage(name, streak) {\n  // return a template literal\n}\n",
+    "solution": "function welcomeMessage(name, streak) {\n  return `Welcome back, ${name}! You are on a ${streak}-day streak.`;\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "welcomeMessage",
+        "cases": [
+          {
+            "args": ["Nino", 5],
+            "expected": "Welcome back, Nino! You are on a 5-day streak."
+          },
+          {
+            "args": ["Luka", 12],
+            "expected": "Welcome back, Luka! You are on a 12-day streak."
+          }
+        ],
+        "message": {
+          "en": "`welcomeMessage(\"Nino\", 5)` should return “Welcome back, Nino! You are on a 5-day streak.”",
+          "ka": "`welcomeMessage(\"Nino\", 5)` უნდა აბრუნებდეს „Welcome back, Nino! You are on a 5-day streak.“"
+        }
+      }
+    ]
+  }
+}

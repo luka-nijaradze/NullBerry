@@ -1,0 +1,53 @@
+{
+  "id": "html-09-choices",
+  "section": "html",
+  "order": 9,
+  "xp": 20,
+  "title": {
+    "en": "Checkboxes, radio buttons and dropdowns",
+    "ka": "ჩექბოქსები, რადიო ღილაკები და ჩამოსაშლელი სიები"
+  },
+  "body": {
+    "en": "## Letting users choose\n\nWhen the answer comes from a fixed set of options, don't make users type — give them choices.\n\n### Radio buttons: pick exactly one\n\n```html\n<input type=\"radio\" id=\"small\" name=\"size\" value=\"small\">\n<label for=\"small\">Small</label>\n<input type=\"radio\" id=\"large\" name=\"size\" value=\"large\">\n<label for=\"large\">Large</label>\n```\n\nRadio buttons with the **same `name`** form a group — selecting one deselects the others. `value` is what gets sent.\n\n### Checkboxes: pick any number\n\n```html\n<input type=\"checkbox\" id=\"terms\" name=\"terms\">\n<label for=\"terms\">I agree to the terms</label>\n```\n\n### Dropdowns: many options, little space\n\n```html\n<label for=\"country\">Country</label>\n<select id=\"country\" name=\"country\">\n  <option value=\"ge\">Georgia</option>\n  <option value=\"de\">Germany</option>\n</select>\n```\n\n### Which one should I use?\n\n- 2–5 options, one answer → **radio buttons** (all options visible at once)\n- Many options, one answer → **`<select>`**\n- Yes/no or several answers → **checkboxes**\n\nGroup related radios or checkboxes in a `<fieldset>` with a `<legend>` describing the question.",
+    "ka": "## მომხმარებლისთვის არჩევანის მიცემა\n\nროცა პასუხი ვარიანტების ფიქსირებული სიიდანაა, ნუ აიძულებ მომხმარებელს აკრიფოს — მიეცი არჩევანი.\n\n### რადიო ღილაკები: აირჩიე ზუსტად ერთი\n\n```html\n<input type=\"radio\" id=\"small\" name=\"size\" value=\"small\">\n<label for=\"small\">პატარა</label>\n<input type=\"radio\" id=\"large\" name=\"size\" value=\"large\">\n<label for=\"large\">დიდი</label>\n```\n\n**ერთნაირი `name`**-ის მქონე რადიო ღილაკები ქმნიან ჯგუფს — ერთის არჩევა დანარჩენებს მოხსნის. `value` არის ის, რაც იგზავნება.\n\n### ჩექბოქსები: აირჩიე რამდენიც გინდა\n\n```html\n<input type=\"checkbox\" id=\"terms\" name=\"terms\">\n<label for=\"terms\">ვეთანხმები წესებს</label>\n```\n\n### ჩამოსაშლელი სია: ბევრი ვარიანტი, ცოტა ადგილი\n\n```html\n<label for=\"country\">ქვეყანა</label>\n<select id=\"country\" name=\"country\">\n  <option value=\"ge\">საქართველო</option>\n  <option value=\"de\">გერმანია</option>\n</select>\n```\n\n### რომელი გამოვიყენო?\n\n- 2–5 ვარიანტი, ერთი პასუხი → **რადიო ღილაკები** (ყველა ვარიანტი ერთდროულად ჩანს)\n- ბევრი ვარიანტი, ერთი პასუხი → **`<select>`**\n- კი/არა ან რამდენიმე პასუხი → **ჩექბოქსები**\n\nდაკავშირებული რადიოები ან ჩექბოქსები მოაქციე `<fieldset>`-ში, `<legend>`-ით, რომელიც კითხვას აღწერს."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "In the pizza form: add **3** radio buttons that all share `name=\"size\"`, a `<select id=\"crust\">` with **2** `<option>`s, and one checkbox with `id=\"extra-cheese\"`.",
+      "ka": "პიცის ფორმაში დაამატე **3** რადიო ღილაკი, რომლებსაც ყველას აქვს `name=\"size\"`, `<select id=\"crust\">` **2** `<option>`-ით და ერთი ჩექბოქსი `id=\"extra-cheese\"`-ით."
+    },
+    "starterCode": "<form>\n  <fieldset>\n    <legend>Size</legend>\n    <!-- 3 radio buttons -->\n  </fieldset>\n\n  <label for=\"crust\">Crust</label>\n  <!-- select with 2 options -->\n\n  <!-- checkbox -->\n  <label for=\"extra-cheese\">Extra cheese</label>\n</form>\n",
+    "solution": "<form>\n  <fieldset>\n    <legend>Size</legend>\n    <input type=\"radio\" id=\"small\" name=\"size\" value=\"small\">\n    <label for=\"small\">Small</label>\n    <input type=\"radio\" id=\"medium\" name=\"size\" value=\"medium\">\n    <label for=\"medium\">Medium</label>\n    <input type=\"radio\" id=\"large\" name=\"size\" value=\"large\">\n    <label for=\"large\">Large</label>\n  </fieldset>\n\n  <label for=\"crust\">Crust</label>\n  <select id=\"crust\" name=\"crust\">\n    <option value=\"thin\">Thin</option>\n    <option value=\"thick\">Thick</option>\n  </select>\n\n  <input type=\"checkbox\" id=\"extra-cheese\" name=\"extra-cheese\">\n  <label for=\"extra-cheese\">Extra cheese</label>\n</form>\n",
+    "checks": [
+      {
+        "type": "elementCount",
+        "selector": "input[type=\"radio\"][name=\"size\"]",
+        "count": 3,
+        "message": {
+          "en": "Add 3 radio buttons with `name=\"size\"`.",
+          "ka": "დაამატე 3 რადიო ღილაკი `name=\"size\"`-ით."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "select#crust option",
+        "count": 2,
+        "message": {
+          "en": "Add a `<select id=\"crust\">` with 2 `<option>`s.",
+          "ka": "დაამატე `<select id=\"crust\">` 2 `<option>`-ით."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "#extra-cheese",
+        "attribute": "type",
+        "value": "checkbox",
+        "message": {
+          "en": "Add an `<input type=\"checkbox\" id=\"extra-cheese\">`.",
+          "ka": "დაამატე `<input type=\"checkbox\" id=\"extra-cheese\">`."
+        }
+      }
+    ]
+  }
+}

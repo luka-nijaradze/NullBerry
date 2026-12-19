@@ -1,0 +1,66 @@
+{
+  "id": "css-11-positioning",
+  "section": "css",
+  "order": 11,
+  "xp": 30,
+  "title": {
+    "en": "Positioning",
+    "ka": "პოზიციონირება"
+  },
+  "body": {
+    "en": "## Taking elements out of the flow\n\nNormally elements are placed one after another (\"normal flow\"). The `position` property lets you move them precisely.\n\n- `static` — the default; normal flow.\n- `relative` — stays in the flow, but can be nudged with `top`/`left`. More importantly, it becomes the **anchor** for absolutely positioned children.\n- `absolute` — removed from the flow and placed relative to the nearest positioned ancestor, using `top`, `right`, `bottom`, `left`.\n- `fixed` — placed relative to the browser window; stays put when you scroll (cookie banners, chat buttons).\n- `sticky` — scrolls normally until it reaches an edge, then sticks (table headers, sidebars).\n\n### The badge pattern\n\nA \"NEW\" badge in the corner of a card is the classic use:\n\n```css\n.card {\n  position: relative;      /* the anchor */\n}\n\n.badge {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}\n```\n\nWithout `position: relative` on `.card`, the badge would fly to the corner of the whole page — the most common positioning bug.\n\n### Layering with `z-index`\n\nWhen positioned elements overlap, `z-index` decides which is on top: higher numbers sit in front.\n\n> Use positioning for small details (badges, tooltips, overlays). For page layout, Flexbox and Grid are almost always the better tool.",
+    "ka": "## ელემენტების ნაკადიდან ამოღება\n\nჩვეულებრივ, ელემენტები ერთმანეთის მიყოლებით ლაგდება („ნორმალური ნაკადი“). `position` თვისება საშუალებას გაძლევს, ისინი ზუსტად გადაადგილო.\n\n- `static` — ნაგულისხმევი; ნორმალური ნაკადი.\n- `relative` — რჩება ნაკადში, მაგრამ შეიძლება გადაიწიოს `top`/`left`-ით. რაც უფრო მნიშვნელოვანია, ის ხდება **საყრდენი** აბსოლუტურად პოზიციონირებული შვილებისთვის.\n- `absolute` — ამოღებულია ნაკადიდან და განლაგებულია უახლოეს პოზიციონირებულ წინაპართან მიმართებით, `top`, `right`, `bottom`, `left`-ით.\n- `fixed` — განლაგებულია ბრაუზერის ფანჯარასთან მიმართებით; სქროლვისას ადგილზე რჩება (cookie ბანერები, ჩატის ღილაკები).\n- `sticky` — ჩვეულებრივ სქროლავს, სანამ კიდეს არ მიაღწევს, მერე ეკვრის (ცხრილის სათაურები, გვერდითი პანელები).\n\n### ბეჯის ნიმუში\n\n„NEW“ ბეჯი ბარათის კუთხეში კლასიკური მაგალითია:\n\n```css\n.card {\n  position: relative;      /* საყრდენი */\n}\n\n.badge {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}\n```\n\n`.card`-ზე `position: relative`-ის გარეშე ბეჯი მთელი გვერდის კუთხეში გაფრინდებოდა — პოზიციონირების ყველაზე გავრცელებული შეცდომა.\n\n### ფენები `z-index`-ით\n\nროცა პოზიციონირებული ელემენტები ერთმანეთს ფარავს, `z-index` წყვეტს, რომელი იქნება ზემოთ: მეტი რიცხვი წინ დგას.\n\n> პოზიციონირება გამოიყენე პატარა დეტალებისთვის (ბეჯები, მინიშნებები, ოვერლეები). გვერდის განლაგებისთვის Flexbox და Grid თითქმის ყოველთვის უკეთესი ხელსაწყოა."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Make `.card` the anchor with `position: relative`. Then pin `.badge` to the top-right corner: `position: absolute`, `top: 8px`, `right: 8px`.",
+      "ka": "`.card` გახადე საყრდენი `position: relative`-ით. შემდეგ `.badge` მიამაგრე ზედა მარჯვენა კუთხეში: `position: absolute`, `top: 8px`, `right: 8px`."
+    },
+    "html": "<div class=\"card\">\n  <span class=\"badge\">NEW</span>\n  <h3>CSS Grid</h3>\n  <p>Build two-dimensional layouts in minutes.</p>\n</div>\n",
+    "starterCode": ".card {\n  padding: 24px;\n  border: 1px solid #ddd;\n\n}\n\n.badge {\n  background-color: #ff6b6b;\n  color: white;\n  padding: 2px 8px;\n\n}\n",
+    "solution": ".card {\n  padding: 24px;\n  border: 1px solid #ddd;\n  position: relative;\n}\n\n.badge {\n  background-color: #ff6b6b;\n  color: white;\n  padding: 2px 8px;\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": ".card",
+        "property": "position",
+        "value": "relative",
+        "message": {
+          "en": "Give `.card` `position: relative`.",
+          "ka": "`.card`-ს მიეცი `position: relative`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".badge",
+        "property": "position",
+        "value": "absolute",
+        "message": {
+          "en": "Give `.badge` `position: absolute`.",
+          "ka": "`.badge`-ს მიეცი `position: absolute`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".badge",
+        "property": "top",
+        "value": "8px",
+        "message": {
+          "en": "Give `.badge` `top: 8px`.",
+          "ka": "`.badge`-ს მიეცი `top: 8px`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".badge",
+        "property": "right",
+        "value": "8px",
+        "message": {
+          "en": "Give `.badge` `right: 8px`.",
+          "ka": "`.badge`-ს მიეცი `right: 8px`."
+        }
+      }
+    ]
+  }
+}

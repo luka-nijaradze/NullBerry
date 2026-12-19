@@ -1,0 +1,76 @@
+{
+  "id": "css-07-flexbox",
+  "section": "css",
+  "order": 7,
+  "xp": 20,
+  "title": {
+    "en": "Flexbox basics",
+    "ka": "Flexbox-ის საფუძვლები"
+  },
+  "body": {
+    "en": "## Laying things out in a row\n\nNavigation bars, button groups, card rows, headers — Flexbox builds them all. Put `display: flex` on a **container**, and its direct children (**flex items**) line up:\n\n```css\n.toolbar {\n  display: flex;\n  gap: 12px;\n}\n```\n\nThat's it — the children now sit side by side, with `12px` between them.\n\n### Direction\n\n`flex-direction` sets the **main axis** — the direction items flow:\n\n- `row` (default) — left to right\n- `column` — top to bottom\n- `row-reverse` / `column-reverse` — the opposite way\n\n```css\n.sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n```\n\n### Why `gap` and not margins?\n\n`gap` adds space **only between** items — never before the first or after the last. With margins you'd have to remove the extra space on the last item. `gap` is cleaner, and it's what modern codebases use.\n\n> Remember: `display: flex` goes on the **parent**. The children are what get arranged.",
+    "ka": "## ელემენტების მწკრივად განლაგება\n\nნავიგაციის ზოლები, ღილაკების ჯგუფები, ბარათების მწკრივები, ჰედერები — ყველაფერს Flexbox აწყობს. დაუწერე `display: flex` **კონტეინერს**, და მისი პირდაპირი შვილები (**flex ელემენტები**) გაეწყობა:\n\n```css\n.toolbar {\n  display: flex;\n  gap: 12px;\n}\n```\n\nსულ ესაა — შვილები ახლა გვერდიგვერდ დგანან, მათ შორის `12px`-ით.\n\n### მიმართულება\n\n`flex-direction` აყენებს **მთავარ ღერძს** — მიმართულებას, რომლითაც ელემენტები ლაგდება:\n\n- `row` (ნაგულისხმევი) — მარცხნიდან მარჯვნივ\n- `column` — ზემოდან ქვემოთ\n- `row-reverse` / `column-reverse` — საპირისპირო მიმართულებით\n\n```css\n.sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n```\n\n### რატომ `gap` და არა margin?\n\n`gap` სივრცეს ამატებს **მხოლოდ ელემენტებს შორის** — არასდროს პირველის წინ ან ბოლოს შემდეგ. margin-ით ბოლო ელემენტზე ზედმეტი სივრცის მოშორება მოგიწევდა. `gap` უფრო სუფთაა და თანამედროვე პროექტები მას იყენებენ.\n\n> დაიმახსოვრე: `display: flex` იწერება **მშობელზე**. ლაგდება მისი შვილები."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Make `.toolbar` a flex container with `gap: 12px`. Make `.sidebar` a flex container with `flex-direction: column` and `gap: 8px`.",
+      "ka": "`.toolbar` გახადე flex კონტეინერი `gap: 12px`-ით. `.sidebar` გახადე flex კონტეინერი `flex-direction: column`-ით და `gap: 8px`-ით."
+    },
+    "html": "<div class=\"toolbar\">\n  <button>Bold</button>\n  <button>Italic</button>\n  <button>Link</button>\n</div>\n<nav class=\"sidebar\">\n  <a href=\"#\">Dashboard</a>\n  <a href=\"#\">Lessons</a>\n  <a href=\"#\">Settings</a>\n</nav>\n",
+    "starterCode": ".toolbar {\n\n}\n\n.sidebar {\n\n}\n",
+    "solution": ".toolbar {\n  display: flex;\n  gap: 12px;\n}\n\n.sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": ".toolbar",
+        "property": "display",
+        "value": "flex",
+        "message": {
+          "en": "Give `.toolbar` `display: flex`.",
+          "ka": "`.toolbar`-ს მიეცი `display: flex`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".toolbar",
+        "property": "gap",
+        "value": "12px",
+        "message": {
+          "en": "Give `.toolbar` `gap: 12px`.",
+          "ka": "`.toolbar`-ს მიეცი `gap: 12px`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".sidebar",
+        "property": "display",
+        "value": "flex",
+        "message": {
+          "en": "Give `.sidebar` `display: flex`.",
+          "ka": "`.sidebar`-ს მიეცი `display: flex`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".sidebar",
+        "property": "flex-direction",
+        "value": "column",
+        "message": {
+          "en": "Give `.sidebar` `flex-direction: column`.",
+          "ka": "`.sidebar`-ს მიეცი `flex-direction: column`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".sidebar",
+        "property": "gap",
+        "value": "8px",
+        "message": {
+          "en": "Give `.sidebar` `gap: 8px`.",
+          "ka": "`.sidebar`-ს მიეცი `gap: 8px`."
+        }
+      }
+    ]
+  }
+}

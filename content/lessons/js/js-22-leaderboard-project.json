@@ -1,0 +1,139 @@
+{
+  "id": "js-22-leaderboard-project",
+  "section": "js",
+  "order": 22,
+  "xp": 30,
+  "title": {
+    "en": "Project: the leaderboard",
+    "ka": "პროექტი: ლიდერბორდი"
+  },
+  "body": {
+    "en": "## Turning raw data into a feature\n\nLeaderboards keep learners motivated. In a real app, the server sends you raw data, and **your code** turns it into what the screen shows. That's exactly this task — and it combines almost everything from this course: objects, arrays, sorting, `map`, and functions.\n\n### The input\n\n```js\n[\n  { name: \"Ana\", xp: 340 },\n  { name: \"Luka\", xp: 980 },\n  { name: \"Nino\", xp: 340 },\n]\n```\n\n### The output\n\n```js\n[\n  { rank: 1, name: \"Luka\", xp: 980, level: 6 },\n  { rank: 2, name: \"Ana\", xp: 340, level: 4 },\n  { rank: 3, name: \"Nino\", xp: 340, level: 4 },\n]\n```\n\n### The rules\n\n1. Highest XP first.\n2. **Ties** are broken alphabetically by name (`a.name.localeCompare(b.name)`), so the order is always stable and fair.\n3. `rank` starts at 1.\n4. `level` uses this app's real formula: you reach level `L` at `25 × L × (L − 1)` XP. Start at level 1 and keep going up while the **next** level's threshold is still ≤ the XP.\n5. Don't change the input array.\n\n### Plan before you code\n\nBreak it into small steps — copy, sort, then `map` each player (with its index) into the new shape. Write a small helper, `levelFromXp(xp)`, to keep the main function readable. Professionals split problems like this all the time.",
+    "ka": "## ნედლი მონაცემების ფუნქციად გადაქცევა\n\nლიდერბორდები მოსწავლეების მოტივაციას ინარჩუნებს. რეალურ აპლიკაციაში სერვერი ნედლ მონაცემებს გიგზავნის, და **შენი კოდი** მათ იმად აქცევს, რასაც ეკრანი აჩვენებს. ზუსტად ეს არის ეს ამოცანა — და ის აერთიანებს ამ კურსის თითქმის ყველაფერს: ობიექტებს, მასივებს, დალაგებას, `map`-ს და ფუნქციებს.\n\n### შემავალი მონაცემები\n\n```js\n[\n  { name: \"Ana\", xp: 340 },\n  { name: \"Luka\", xp: 980 },\n  { name: \"Nino\", xp: 340 },\n]\n```\n\n### შედეგი\n\n```js\n[\n  { rank: 1, name: \"Luka\", xp: 980, level: 6 },\n  { rank: 2, name: \"Ana\", xp: 340, level: 4 },\n  { rank: 3, name: \"Nino\", xp: 340, level: 4 },\n]\n```\n\n### წესები\n\n1. ყველაზე მეტი XP პირველი.\n2. **თანაბარი** ქულებისას წყდება ანბანურად, სახელით (`a.name.localeCompare(b.name)`), რომ თანმიმდევრობა ყოველთვის სტაბილური და სამართლიანი იყოს.\n3. `rank` იწყება 1-დან.\n4. `level` იყენებს ამ აპლიკაციის ნამდვილ ფორმულას: `L` დონეს აღწევ `25 × L × (L − 1)` XP-ზე. დაიწყე 1-ლი დონიდან და აიწიე ზემოთ, სანამ **შემდეგი** დონის ზღვარი ჯერ კიდევ ≤ XP-ზე.\n5. შემავალი მასივი არ შეცვალო.\n\n### დაგეგმე კოდის დაწერამდე\n\nდაყავი პატარა ნაბიჯებად — დააკოპირე, დაალაგე, შემდეგ `map`-ით თითოეული მოთამაშე (მისი ინდექსით) ახალ ფორმაში გადაიყვანე. დაწერე პატარა დამხმარე ფუნქცია `levelFromXp(xp)`, რომ მთავარი ფუნქცია წაკითხვადი დარჩეს. პროფესიონალები ასეთ ამოცანებს მუდმივად ყოფენ."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `buildLeaderboard(players)` that returns a new array of `{ rank, name, xp, level }`, sorted by XP (highest first, ties alphabetical by name), with levels from the formula `25 × L × (L − 1)`.",
+      "ka": "დაწერე `buildLeaderboard(players)`, რომელიც აბრუნებს `{ rank, name, xp, level }` ობიექტების ახალ მასივს, დალაგებულს XP-ით (უდიდესი პირველი, თანაბრისას ანბანურად სახელით), დონეებით ფორმულიდან `25 × L × (L − 1)`."
+    },
+    "starterCode": "function levelFromXp(xp) {\n  let level = 1;\n  // go up while the next level's threshold is <= xp\n\n}\n\nfunction buildLeaderboard(players) {\n  // copy → sort → map to { rank, name, xp, level }\n}\n",
+    "solution": "function levelFromXp(xp) {\n  let level = 1;\n  while (25 * (level + 1) * level <= xp) {\n    level++;\n  }\n  return level;\n}\n\nfunction buildLeaderboard(players) {\n  return [...players]\n    .sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name))\n    .map((player, index) => ({\n      rank: index + 1,\n      name: player.name,\n      xp: player.xp,\n      level: levelFromXp(player.xp),\n    }));\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "levelFromXp",
+        "cases": [
+          {
+            "args": [0],
+            "expected": 1
+          },
+          {
+            "args": [49],
+            "expected": 1
+          },
+          {
+            "args": [50],
+            "expected": 2
+          },
+          {
+            "args": [150],
+            "expected": 3
+          },
+          {
+            "args": [340],
+            "expected": 4
+          },
+          {
+            "args": [980],
+            "expected": 6
+          }
+        ],
+        "message": {
+          "en": "`levelFromXp` should give level 2 at 50 XP, 3 at 150 XP and 6 at 980 XP.",
+          "ka": "`levelFromXp` უნდა აძლევდეს მე-2 დონეს 50 XP-ზე, მე-3-ს 150 XP-ზე და მე-6-ს 980 XP-ზე."
+        }
+      },
+      {
+        "type": "jsTest",
+        "functionName": "buildLeaderboard",
+        "cases": [
+          {
+            "args": [
+              [
+                {
+                  "name": "Ana",
+                  "xp": 340
+                },
+                {
+                  "name": "Luka",
+                  "xp": 980
+                },
+                {
+                  "name": "Nino",
+                  "xp": 340
+                }
+              ]
+            ],
+            "expected": [
+              {
+                "rank": 1,
+                "name": "Luka",
+                "xp": 980,
+                "level": 6
+              },
+              {
+                "rank": 2,
+                "name": "Ana",
+                "xp": 340,
+                "level": 4
+              },
+              {
+                "rank": 3,
+                "name": "Nino",
+                "xp": 340,
+                "level": 4
+              }
+            ]
+          },
+          {
+            "args": [
+              [
+                {
+                  "name": "Zura",
+                  "xp": 10
+                },
+                {
+                  "name": "Mari",
+                  "xp": 10
+                }
+              ]
+            ],
+            "expected": [
+              {
+                "rank": 1,
+                "name": "Mari",
+                "xp": 10,
+                "level": 1
+              },
+              {
+                "rank": 2,
+                "name": "Zura",
+                "xp": 10,
+                "level": 1
+              }
+            ]
+          },
+          {
+            "args": [[]],
+            "expected": []
+          }
+        ],
+        "message": {
+          "en": "Sort by XP (ties alphabetical), number the ranks from 1, and add each player's level.",
+          "ka": "დაალაგე XP-ით (თანაბრისას ანბანურად), დანომრე ადგილები 1-დან და დაამატე თითოეული მოთამაშის დონე."
+        }
+      }
+    ]
+  }
+}

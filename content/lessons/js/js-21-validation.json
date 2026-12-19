@@ -1,0 +1,55 @@
+{
+  "id": "js-21-validation",
+  "section": "js",
+  "order": 21,
+  "xp": 30,
+  "title": {
+    "en": "Validating user input",
+    "ka": "მომხმარებლის მონაცემების ვალიდაცია"
+  },
+  "body": {
+    "en": "## Never trust input\n\nEvery sign-up form, checkout and settings page needs validation: checking that what the user typed makes sense **before** saving it — and telling them clearly what to fix.\n\n### Return every problem at once\n\nBad UX: \"Password too short.\" → fix → \"Password needs a number.\" → fix → \"Password needs a capital letter.\" 😤\n\nGood UX: list **all** the problems together. Collect them in an array:\n\n```js\nfunction validateUsername(name) {\n  const errors = [];\n  if (name.length < 3) errors.push(\"tooShort\");\n  if (name.includes(\" \")) errors.push(\"hasSpaces\");\n  return errors;   // [] means valid\n}\n```\n\nReturning short **error codes** instead of full sentences is a professional habit: the interface can translate each code into any language and show it next to the right field.\n\n### Testing characters with regular expressions\n\nA **regular expression** describes a pattern of text. `.test(text)` returns `true` if the text contains a match:\n\n```js\n/[0-9]/.test(\"abc1\");   // true  — contains a digit\n/[A-Z]/.test(\"abc\");    // false — no capital letter\n/[a-z]/.test(\"ABC\");    // false — no lowercase letter\n```\n\nThe square brackets mean \"any **one** character from this range\".\n\n> Validate in the browser for a fast, friendly experience — and again on the server, because browser checks can always be bypassed.",
+    "ka": "## არასდროს ენდო შემავალ მონაცემებს\n\nყველა რეგისტრაციის ფორმას, გადახდის გვერდს და პარამეტრებს სჭირდება ვალიდაცია: შემოწმება, აქვს თუ არა აზრი იმას, რაც მომხმარებელმა აკრიფა, **შენახვამდე** — და მკაფიოდ თქმა, რა გაასწოროს.\n\n### დააბრუნე ყველა პრობლემა ერთად\n\nცუდი UX: „პაროლი მოკლეა.“ → ასწორებ → „პაროლს რიცხვი სჭირდება.“ → ასწორებ → „პაროლს დიდი ასო სჭირდება.“ 😤\n\nკარგი UX: ჩამოთვალე **ყველა** პრობლემა ერთად. შეაგროვე ისინი მასივში:\n\n```js\nfunction validateUsername(name) {\n  const errors = [];\n  if (name.length < 3) errors.push(\"tooShort\");\n  if (name.includes(\" \")) errors.push(\"hasSpaces\");\n  return errors;   // [] ნიშნავს, რომ სწორია\n}\n```\n\nსრული წინადადებების ნაცვლად მოკლე **შეცდომის კოდების** დაბრუნება პროფესიონალური ჩვევაა: ინტერფეისს შეუძლია თითოეული კოდი ნებისმიერ ენაზე თარგმნოს და სწორ ველთან აჩვენოს.\n\n### სიმბოლოების შემოწმება რეგულარული გამოსახულებებით\n\n**რეგულარული გამოსახულება** აღწერს ტექსტის ნიმუშს. `.test(text)` აბრუნებს `true`-ს, თუ ტექსტში დამთხვევაა:\n\n```js\n/[0-9]/.test(\"abc1\");   // true  — შეიცავს ციფრს\n/[A-Z]/.test(\"abc\");    // false — დიდი ასო არ არის\n/[a-z]/.test(\"ABC\");    // false — პატარა ასო არ არის\n```\n\nკვადრატული ფრჩხილები ნიშნავს „ამ დიაპაზონიდან ნებისმიერი **ერთი** სიმბოლო“.\n\n> ბრაუზერში ვალიდაცია სწრაფი, მეგობრული გამოცდილებისთვისაა — და სერვერზეც თავიდან, რადგან ბრაუზერის შემოწმებებს ყოველთვის შეიძლება აუარო გვერდი."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `validatePassword(password)` that returns an array of error codes, in this order: `\"tooShort\"` (fewer than 8 characters), `\"noNumber\"` (no digit), `\"noUppercase\"` (no capital letter A–Z). A valid password returns `[]`.",
+      "ka": "დაწერე `validatePassword(password)`, რომელიც აბრუნებს შეცდომის კოდების მასივს, ამ თანმიმდევრობით: `\"tooShort\"` (8 სიმბოლოზე ნაკლები), `\"noNumber\"` (ციფრი არ არის), `\"noUppercase\"` (დიდი ასო A–Z არ არის). სწორი პაროლი აბრუნებს `[]`-ს."
+    },
+    "starterCode": "function validatePassword(password) {\n  const errors = [];\n  // add an error code for each rule that fails\n\n}\n",
+    "solution": "function validatePassword(password) {\n  const errors = [];\n  if (password.length < 8) errors.push(\"tooShort\");\n  if (!/[0-9]/.test(password)) errors.push(\"noNumber\");\n  if (!/[A-Z]/.test(password)) errors.push(\"noUppercase\");\n  return errors;\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "validatePassword",
+        "cases": [
+          {
+            "args": ["Berry2026"],
+            "expected": []
+          },
+          {
+            "args": ["abc"],
+            "expected": ["tooShort", "noNumber", "noUppercase"]
+          },
+          {
+            "args": ["longpassword1"],
+            "expected": ["noUppercase"]
+          },
+          {
+            "args": ["LongPassword"],
+            "expected": ["noNumber"]
+          },
+          {
+            "args": ["Ab1"],
+            "expected": ["tooShort"]
+          }
+        ],
+        "message": {
+          "en": "`validatePassword(\"abc\")` should return `[\"tooShort\", \"noNumber\", \"noUppercase\"]`, and a strong password `[]`.",
+          "ka": "`validatePassword(\"abc\")` უნდა აბრუნებდეს `[\"tooShort\", \"noNumber\", \"noUppercase\"]`-ს, ხოლო ძლიერი პაროლი — `[]`-ს."
+        }
+      }
+    ]
+  }
+}

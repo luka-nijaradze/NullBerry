@@ -1,0 +1,77 @@
+{
+  "id": "js-05-logic",
+  "section": "js",
+  "order": 5,
+  "xp": 20,
+  "title": {
+    "en": "Booleans and logical operators",
+    "ka": "ბულის მნიშვნელობები და ლოგიკური ოპერატორები"
+  },
+  "body": {
+    "en": "## True or false\n\nA **boolean** is either `true` or `false`. Every comparison produces one:\n\n```js\nconst isAdult = age >= 18;     // true or false\n```\n\n### Combining conditions\n\n- `&&` (**and**) — true only if **both** sides are true\n- `||` (**or**) — true if **at least one** side is true\n- `!` (**not**) — flips true ↔ false\n\n```js\nconst canCheckout = cartHasItems && isLoggedIn;\nconst getsDiscount = isStudent || isTeacher;\nconst showBanner = !hasDismissed;\n```\n\nYou can return a boolean expression directly — no `if` needed:\n\n```js\nfunction canVote(age, isCitizen) {\n  return age >= 18 && isCitizen;\n}\n```\n\nWriting `if (x) { return true; } else { return false; }` is a classic beginner pattern — returning `x` directly is cleaner.\n\n### Always use `===`\n\n`==` tries to convert types before comparing, which gives surprises: `0 == \"\"` is `true`! `===` compares value **and** type, so `0 === \"\"` is `false`. Professional code uses `===` and `!==` everywhere.",
+    "ka": "## ჭეშმარიტი თუ მცდარი\n\n**ბულის** მნიშვნელობა არის ან `true`, ან `false`. ყოველი შედარება ერთ-ერთს აბრუნებს:\n\n```js\nconst isAdult = age >= 18;     // true ან false\n```\n\n### პირობების გაერთიანება\n\n- `&&` (**და**) — ჭეშმარიტია მხოლოდ მაშინ, თუ **ორივე** მხარე ჭეშმარიტია\n- `||` (**ან**) — ჭეშმარიტია, თუ **ერთი მაინც** მხარე ჭეშმარიტია\n- `!` (**არა**) — აბრუნებს true ↔ false\n\n```js\nconst canCheckout = cartHasItems && isLoggedIn;\nconst getsDiscount = isStudent || isTeacher;\nconst showBanner = !hasDismissed;\n```\n\nბულის გამოსახულება შეგიძლია პირდაპირ დააბრუნო — `if` არ გჭირდება:\n\n```js\nfunction canVote(age, isCitizen) {\n  return age >= 18 && isCitizen;\n}\n```\n\n`if (x) { return true; } else { return false; }`-ის წერა დამწყებთა კლასიკური ნიმუშია — `x`-ის პირდაპირ დაბრუნება უფრო სუფთაა.\n\n### ყოველთვის გამოიყენე `===`\n\n`==` შედარებამდე ტიპების გარდაქმნას ცდილობს, რაც მოულოდნელობებს იწვევს: `0 == \"\"` არის `true`! `===` ადარებს მნიშვნელობას **და** ტიპს, ამიტომ `0 === \"\"` არის `false`. პროფესიონალური კოდი ყველგან `===`-ს და `!==`-ს იყენებს."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `canRentCar(age, hasLicense)` that returns `true` only if the person is **21 or older** AND has a license. Then write `isWeekend(day)` that returns `true` if `day` is `\"Saturday\"` OR `\"Sunday\"`.",
+      "ka": "დაწერე `canRentCar(age, hasLicense)`, რომელიც აბრუნებს `true`-ს მხოლოდ მაშინ, თუ ადამიანი **21 წლის ან მეტისაა** და აქვს მართვის მოწმობა. შემდეგ დაწერე `isWeekend(day)`, რომელიც აბრუნებს `true`-ს, თუ `day` არის `\"Saturday\"` ან `\"Sunday\"`."
+    },
+    "starterCode": "function canRentCar(age, hasLicense) {\n  // use &&\n}\n\nfunction isWeekend(day) {\n  // use ||\n}\n",
+    "solution": "function canRentCar(age, hasLicense) {\n  return age >= 21 && hasLicense;\n}\n\nfunction isWeekend(day) {\n  return day === \"Saturday\" || day === \"Sunday\";\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "canRentCar",
+        "cases": [
+          {
+            "args": [25, true],
+            "expected": true
+          },
+          {
+            "args": [21, true],
+            "expected": true
+          },
+          {
+            "args": [20, true],
+            "expected": false
+          },
+          {
+            "args": [30, false],
+            "expected": false
+          }
+        ],
+        "message": {
+          "en": "`canRentCar` should be `true` only when age ≥ 21 **and** hasLicense is `true`.",
+          "ka": "`canRentCar` უნდა იყოს `true` მხოლოდ მაშინ, როცა ასაკი ≥ 21 **და** hasLicense არის `true`."
+        }
+      },
+      {
+        "type": "jsTest",
+        "functionName": "isWeekend",
+        "cases": [
+          {
+            "args": ["Saturday"],
+            "expected": true
+          },
+          {
+            "args": ["Sunday"],
+            "expected": true
+          },
+          {
+            "args": ["Monday"],
+            "expected": false
+          },
+          {
+            "args": ["Friday"],
+            "expected": false
+          }
+        ],
+        "message": {
+          "en": "`isWeekend` should be `true` for \"Saturday\" or \"Sunday\", and `false` otherwise.",
+          "ka": "`isWeekend` უნდა იყოს `true` \"Saturday\"-სთვის ან \"Sunday\"-სთვის, სხვა შემთხვევაში — `false`."
+        }
+      }
+    ]
+  }
+}

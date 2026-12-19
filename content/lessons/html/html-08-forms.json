@@ -1,0 +1,63 @@
+{
+  "id": "html-08-forms",
+  "section": "html",
+  "order": 8,
+  "xp": 20,
+  "title": {
+    "en": "Forms, inputs and labels",
+    "ka": "ფორმები, ველები და ლეიბლები"
+  },
+  "body": {
+    "en": "## Collecting information\n\nSign-ups, logins, search boxes, checkouts — they're all **forms**. A form groups fields and a button that sends them:\n\n```html\n<form>\n  <label for=\"email\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\" placeholder=\"you@example.com\">\n\n  <button type=\"submit\">Subscribe</button>\n</form>\n```\n\n### The pieces\n\n- `<input>` — a field. Its `type` changes how it behaves: `text`, `email`, `password`, `number`, `date`… On phones, `type=\"email\"` even shows a keyboard with an `@` key.\n- `name` — the key the value is sent under (`email=you@example.com`). Without a `name`, the value isn't sent at all.\n- `<label>` — the visible name of the field.\n- `placeholder` — a hint inside the empty field. It's **not** a replacement for a label: it disappears as soon as you type.\n\n### Connect every label to its input\n\nThe label's `for` must match the input's `id`. Then:\n\n- clicking the label focuses the field (a bigger target on mobile),\n- screen readers announce \"Email, edit text\" instead of just \"edit text\".\n\nThis one habit is the biggest accessibility win in forms.",
+    "ka": "## ინფორმაციის შეგროვება\n\nრეგისტრაცია, შესვლა, საძიებო ველი, გადახდა — ყველა **ფორმაა**. ფორმა აერთიანებს ველებს და ღილაკს, რომელიც მათ აგზავნის:\n\n```html\n<form>\n  <label for=\"email\">ელფოსტა</label>\n  <input type=\"email\" id=\"email\" name=\"email\" placeholder=\"you@example.com\">\n\n  <button type=\"submit\">გამოწერა</button>\n</form>\n```\n\n### შემადგენელი ნაწილები\n\n- `<input>` — ველი. მისი `type` ცვლის ქცევას: `text`, `email`, `password`, `number`, `date`… ტელეფონზე `type=\"email\"` კლავიატურაზე `@` ღილაკსაც კი აჩვენებს.\n- `name` — სახელი, რომლითაც მნიშვნელობა იგზავნება (`email=you@example.com`). `name`-ის გარეშე მნიშვნელობა საერთოდ არ იგზავნება.\n- `<label>` — ველის ხილული სახელი.\n- `placeholder` — მინიშნება ცარიელ ველში. ის ლეიბლს **არ** ცვლის: ტექსტის აკრეფისთანავე ქრება.\n\n### დააკავშირე ყველა ლეიბლი თავის ველთან\n\nლეიბლის `for` უნდა ემთხვეოდეს ველის `id`-ს. მაშინ:\n\n- ლეიბლზე დაჭერა ველს ააქტიურებს (ტელეფონზე უფრო დიდი სამიზნე),\n- ეკრანის წამკითხველი იტყვის „ელფოსტა, ტექსტის ველი“ და არა უბრალოდ „ტექსტის ველი“.\n\nეს ერთი ჩვევა ფორმების ხელმისაწვდომობის ყველაზე დიდი გაუმჯობესებაა."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Inside the form, add a `<label for=\"email\">`, an `<input>` with `type=\"email\"`, `id=\"email\"` and `name=\"email\"`, and a `<button type=\"submit\">`.",
+      "ka": "ფორმის შიგნით დაამატე `<label for=\"email\">`, `<input>` ატრიბუტებით `type=\"email\"`, `id=\"email\"` და `name=\"email\"`, და `<button type=\"submit\">`."
+    },
+    "starterCode": "<h2>Join our newsletter</h2>\n<form>\n  <!-- label, input and button go here -->\n</form>\n",
+    "solution": "<h2>Join our newsletter</h2>\n<form>\n  <label for=\"email\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\" placeholder=\"you@example.com\">\n  <button type=\"submit\">Subscribe</button>\n</form>\n",
+    "checks": [
+      {
+        "type": "elementExists",
+        "selector": "form label[for=\"email\"]",
+        "message": {
+          "en": "Add a `<label>` with `for=\"email\"` inside the form.",
+          "ka": "ფორმაში დაამატე `<label>` ატრიბუტით `for=\"email\"`."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "form input#email",
+        "attribute": "type",
+        "value": "email",
+        "message": {
+          "en": "Add an `<input>` with `id=\"email\"` and `type=\"email\"`.",
+          "ka": "დაამატე `<input>` ატრიბუტებით `id=\"email\"` და `type=\"email\"`."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "form input#email",
+        "attribute": "name",
+        "value": "email",
+        "message": {
+          "en": "Give the input `name=\"email\"` so its value gets sent.",
+          "ka": "ველს მიეცი `name=\"email\"`, რომ მნიშვნელობა გაიგზავნოს."
+        }
+      },
+      {
+        "type": "attributeEquals",
+        "selector": "form button",
+        "attribute": "type",
+        "value": "submit",
+        "message": {
+          "en": "Add a `<button type=\"submit\">`.",
+          "ka": "დაამატე `<button type=\"submit\">`."
+        }
+      }
+    ]
+  }
+}

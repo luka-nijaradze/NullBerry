@@ -1,0 +1,76 @@
+{
+  "id": "css-20-button-states",
+  "section": "css",
+  "order": 20,
+  "xp": 30,
+  "title": {
+    "en": "Buttons and their states",
+    "ka": "ღილაკები და მათი მდგომარეობები"
+  },
+  "body": {
+    "en": "## A button is more than a box\n\nProfessional buttons communicate their **state**: can I click it? Am I hovering? Is it focused? Is it waiting? Each state gets its own style:\n\n```css\n.btn {\n  padding: 12px 24px;\n  border: none;\n  border-radius: 999px;\n  background-color: #6c5ce7;\n  color: white;\n  cursor: pointer;\n  transition: background-color 0.2s;\n}\n\n.btn:hover {\n  background-color: #5a4bd1;\n}\n\n.btn:focus-visible {\n  outline: 3px solid #ffc93c;\n  outline-offset: 2px;\n}\n\n.btn:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n```\n\n- `cursor: pointer` — the hand cursor signals \"clickable\".\n- `border-radius: 999px` — a huge radius makes a \"pill\" shape at any size.\n- `transition` — animates the color change smoothly instead of jumping.\n- `:focus-visible` — a clear ring for keyboard users (but not on mouse click).\n- `:disabled` — looks inactive and shows a \"not allowed\" cursor.\n\n### Why it matters\n\nUnclear states are a top cause of user frustration: double-submitted payments, \"the button does nothing\", invisible keyboard focus. Every state should look different — that's what separates an amateur UI from a professional one.",
+    "ka": "## ღილაკი ყუთზე მეტია\n\nპროფესიონალური ღილაკები თავის **მდგომარეობას** გადმოსცემენ: შემიძლია დავაჭირო? მაუსი ზედ მაქვს? ფოკუსირებულია? ელოდება? თითოეულ მდგომარეობას საკუთარი სტილი აქვს:\n\n```css\n.btn {\n  padding: 12px 24px;\n  border: none;\n  border-radius: 999px;\n  background-color: #6c5ce7;\n  color: white;\n  cursor: pointer;\n  transition: background-color 0.2s;\n}\n\n.btn:hover {\n  background-color: #5a4bd1;\n}\n\n.btn:focus-visible {\n  outline: 3px solid #ffc93c;\n  outline-offset: 2px;\n}\n\n.btn:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n```\n\n- `cursor: pointer` — ხელის კურსორი ნიშნავს „დასაჭერია“.\n- `border-radius: 999px` — უზარმაზარი რადიუსი ნებისმიერ ზომაზე „აბის“ ფორმას ქმნის.\n- `transition` — ფერის ცვლილებას ნახტომის ნაცვლად გლუვად ანიმირებს.\n- `:focus-visible` — მკაფიო რგოლი კლავიატურის მომხმარებლებისთვის (მაგრამ არა მაუსით დაჭერისას).\n- `:disabled` — არააქტიურად გამოიყურება და „აკრძალულია“ კურსორს აჩვენებს.\n\n### რატომ არის მნიშვნელოვანი\n\nგაურკვეველი მდგომარეობები მომხმარებლის გაღიზიანების მთავარი მიზეზია: ორჯერ გაგზავნილი გადახდები, „ღილაკი არაფერს აკეთებს“, უხილავი კლავიატურის ფოკუსი. ყველა მდგომარეობა განსხვავებულად უნდა გამოიყურებოდეს — ეს განასხვავებს სამოყვარულო ინტერფეისს პროფესიონალურისგან."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Finish `.btn`: `border: none`, `border-radius: 999px` and `cursor: pointer`. Then style `.btn:disabled` with `opacity: 0.5` and `cursor: not-allowed`.",
+      "ka": "დაასრულე `.btn`: `border: none`, `border-radius: 999px` და `cursor: pointer`. შემდეგ გააფორმე `.btn:disabled` `opacity: 0.5`-ით და `cursor: not-allowed`-ით."
+    },
+    "html": "<button class=\"btn\" id=\"save\">Save changes</button>\n<button class=\"btn\" id=\"pay\" disabled>Processing payment…</button>\n",
+    "starterCode": ".btn {\n  padding: 12px 24px;\n  background-color: #6c5ce7;\n  color: white;\n\n}\n\n.btn:hover {\n  background-color: #5a4bd1;\n}\n\n/* disabled state */\n",
+    "solution": ".btn {\n  padding: 12px 24px;\n  background-color: #6c5ce7;\n  color: white;\n  border: none;\n  border-radius: 999px;\n  cursor: pointer;\n}\n\n.btn:hover {\n  background-color: #5a4bd1;\n}\n\n.btn:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": "#save",
+        "property": "border-top-style",
+        "value": "none",
+        "message": {
+          "en": "Remove the default border with `border: none`.",
+          "ka": "ნაგულისხმევი ჩარჩო მოაშორე `border: none`-ით."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": "#save",
+        "property": "border-top-left-radius",
+        "value": "999px",
+        "message": {
+          "en": "Give `.btn` `border-radius: 999px`.",
+          "ka": "`.btn`-ს მიეცი `border-radius: 999px`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": "#save",
+        "property": "cursor",
+        "value": "pointer",
+        "message": {
+          "en": "Give `.btn` `cursor: pointer`.",
+          "ka": "`.btn`-ს მიეცი `cursor: pointer`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": "#pay",
+        "property": "opacity",
+        "value": "0.5",
+        "message": {
+          "en": "Disabled buttons should have `opacity: 0.5`.",
+          "ka": "გათიშულ ღილაკებს უნდა ჰქონდეს `opacity: 0.5`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": "#pay",
+        "property": "cursor",
+        "value": "not-allowed",
+        "message": {
+          "en": "Disabled buttons should have `cursor: not-allowed`.",
+          "ka": "გათიშულ ღილაკებს უნდა ჰქონდეს `cursor: not-allowed`."
+        }
+      }
+    ]
+  }
+}

@@ -7,6 +7,7 @@ import { LessonWorkspace } from "@/components/lesson/LessonWorkspace";
 import { Badge, buttonStyles } from "@/components/ui";
 import { isLocale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { requireUser } from "@/lib/auth/session";
 import {
   getAdjacentLessons,
   getAllLessons,
@@ -47,6 +48,8 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
   const lesson = getLesson(lessonId);
   if (!isLocale(locale) || !lesson) notFound();
   setRequestLocale(locale);
+  // Lessons are for signed-in learners only: visitors go to /login and come back here after.
+  await requireUser(locale, `/${locale}/learn/${lesson.id}`);
 
   const t = await getTranslations("Lesson");
   const tSections = await getTranslations("Sections");
@@ -90,6 +93,7 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
         {/* `key` resets the editor state when moving to another lesson. */}
         <LessonWorkspace
           key={lesson.id}
+          lessonId={lesson.id}
           exercise={{
             language: exercise.language,
             starterCode: exercise.starterCode,

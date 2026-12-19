@@ -1,0 +1,60 @@
+{
+  "id": "html-13-div-span-classes",
+  "section": "html",
+  "order": 13,
+  "xp": 20,
+  "title": {
+    "en": "div, span, classes and ids",
+    "ka": "div, span, კლასები და id-ები"
+  },
+  "body": {
+    "en": "## Generic containers\n\nWhen no semantic tag fits, use a generic one:\n\n- `<div>` — a **block** container. It starts on a new line and takes the full width. Used to group things for layout.\n- `<span>` — an **inline** container. It sits inside a line of text. Used to style a few words.\n\n```html\n<div class=\"card\">\n  <h3>Pro plan</h3>\n  <p>Only <span class=\"price\">$9</span> per month</p>\n</div>\n```\n\nOn their own, `<div>` and `<span>` do nothing visible — they become useful together with CSS and JavaScript.\n\n## Naming elements: `class` and `id`\n\n- `class` — a **reusable** label. Many elements can share it, and one element can have several: `class=\"card featured\"`.\n- `id` — a **unique** name. Only one element on the page may have a given id.\n\n```html\n<div class=\"card\" id=\"pro-plan\">...</div>\n```\n\nCSS targets them with `.card` and `#pro-plan`; JavaScript finds them the same way. Links can jump to an id: `<a href=\"#pro-plan\">`.\n\n### Naming tips\n\nName things by **what they are**, not how they look: `class=\"error-message\"` survives a redesign; `class=\"red-text\"` doesn't. Use lowercase words joined with hyphens.",
+    "ka": "## უნივერსალური კონტეინერები\n\nროცა არცერთი სემანტიკური თეგი არ ერგება, გამოიყენე უნივერსალური:\n\n- `<div>` — **ბლოკური** კონტეინერი. იწყება ახალი ხაზიდან და მთელ სიგანეს იკავებს. გამოიყენება ელემენტების დასაჯგუფებლად განლაგებისთვის.\n- `<span>` — **ხაზოვანი** კონტეინერი. ტექსტის ხაზის შიგნით დგას. გამოიყენება რამდენიმე სიტყვის სტილისთვის.\n\n```html\n<div class=\"card\">\n  <h3>Pro გეგმა</h3>\n  <p>მხოლოდ <span class=\"price\">$9</span> თვეში</p>\n</div>\n```\n\nთავისთავად `<div>` და `<span>` არაფერს ცვლის ვიზუალურად — ისინი სასარგებლო ხდება CSS-თან და JavaScript-თან ერთად.\n\n## ელემენტების დასახელება: `class` და `id`\n\n- `class` — **მრავალჯერადი** იარლიყი. ბევრ ელემენტს შეიძლება ჰქონდეს, და ერთ ელემენტს შეიძლება რამდენიმე ჰქონდეს: `class=\"card featured\"`.\n- `id` — **უნიკალური** სახელი. გვერდზე მოცემული id მხოლოდ ერთ ელემენტს შეიძლება ჰქონდეს.\n\n```html\n<div class=\"card\" id=\"pro-plan\">...</div>\n```\n\nCSS მათ მიმართავს `.card`-ით და `#pro-plan`-ით; JavaScript-იც ასევე პოულობს. ბმულს შეუძლია id-ზე გადასვლა: `<a href=\"#pro-plan\">`.\n\n### დასახელების რჩევები\n\nდაასახელე ელემენტები იმით, **რა არიან** და არა როგორ გამოიყურებიან: `class=\"error-message\"` დიზაინის შეცვლას გადაურჩება; `class=\"red-text\"` — ვერა. გამოიყენე პატარა ასოები და სიტყვები დეფისით შეაერთე."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Build two plan cards: two `<div class=\"card\">`s. Each has an `<h3>` and a `<p>` with the price inside a `<span class=\"price\">`. Give the **second** card the id `featured`.",
+      "ka": "ააწყე ორი გეგმის ბარათი: ორი `<div class=\"card\">`. თითოეულს აქვს `<h3>` და `<p>`, სადაც ფასი არის `<span class=\"price\">`-ში. **მეორე** ბარათს მიეცი id `featured`."
+    },
+    "starterCode": "<h2>Pricing</h2>\n<!-- two cards -->\n",
+    "solution": "<h2>Pricing</h2>\n<div class=\"card\">\n  <h3>Free</h3>\n  <p>Only <span class=\"price\">$0</span> per month</p>\n</div>\n<div class=\"card\" id=\"featured\">\n  <h3>Pro</h3>\n  <p>Only <span class=\"price\">$9</span> per month</p>\n</div>\n",
+    "checks": [
+      {
+        "type": "elementCount",
+        "selector": "div.card",
+        "count": 2,
+        "message": {
+          "en": "Add exactly two `<div class=\"card\">`s.",
+          "ka": "დაამატე ზუსტად ორი `<div class=\"card\">`."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "div.card h3",
+        "count": 2,
+        "message": {
+          "en": "Each card needs an `<h3>`.",
+          "ka": "თითოეულ ბარათს სჭირდება `<h3>`."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "div.card p span.price",
+        "count": 2,
+        "message": {
+          "en": "Each card needs a `<span class=\"price\">` inside its `<p>`.",
+          "ka": "თითოეულ ბარათს `<p>`-ში სჭირდება `<span class=\"price\">`."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "div.card + div.card#featured",
+        "message": {
+          "en": "Give the second card `id=\"featured\"`.",
+          "ka": "მეორე ბარათს მიეცი `id=\"featured\"`."
+        }
+      }
+    ]
+  }
+}

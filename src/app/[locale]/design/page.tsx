@@ -1,5 +1,8 @@
 import { notFound } from "next/navigation";
 import { BerryMascot, type MascotMood } from "@/components/mascot/BerryMascot";
+import { ProfileAvatar } from "@/components/profile/ProfileAvatar";
+import { ProfileCard } from "@/components/profile/ProfileCard";
+import { DEFAULT_LOADOUT, getCosmeticsBySlot } from "@/lib/cosmetics/catalog";
 import { Badge, Button, Card, ProgressBar } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
@@ -92,6 +95,48 @@ export default function DesignPage() {
             </div>
           ))}
         </div>
+      </Section>
+
+      <Section title="Cosmetics: hats, glasses, skins">
+        <div className="flex flex-wrap items-end gap-6">
+          {getCosmeticsBySlot("hat").map((item) => (
+            <BerryMascot key={item.id} size={70} animated={false} outfit={{ hat: item.id }} />
+          ))}
+          {getCosmeticsBySlot("eyewear").map((item) => (
+            <BerryMascot key={item.id} size={70} animated={false} outfit={{ eyewear: item.id }} />
+          ))}
+          {getCosmeticsBySlot("skin").map((item) => (
+            <BerryMascot key={item.id} size={70} animated={false} outfit={{ skin: item.id }} />
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Cosmetics: avatar frames">
+        <div className="flex flex-wrap items-center gap-6">
+          {getCosmeticsBySlot("frame").map((item) => (
+            <ProfileAvatar
+              key={item.id}
+              loadout={{ ...DEFAULT_LOADOUT, frame: item.id }}
+              size={72}
+            />
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Cosmetics: profile card (level 8 loadout)">
+        <ProfileCard
+          displayName="Nino Beridze"
+          locale="en"
+          levelLabel="Level 8"
+          loadout={{
+            hat: "hat-crown",
+            eyewear: "eyewear-shades",
+            skin: "skin-galaxy",
+            frame: "frame-legend",
+            banner: "banner-galaxy",
+            title: "title-berry-legend",
+          }}
+        />
       </Section>
 
       <Section title="Cards">

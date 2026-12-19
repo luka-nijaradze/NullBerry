@@ -1,0 +1,77 @@
+{
+  "id": "js-19-recursion",
+  "section": "js",
+  "order": 19,
+  "xp": 30,
+  "title": {
+    "en": "Recursion",
+    "ka": "რეკურსია"
+  },
+  "body": {
+    "en": "## A function that calls itself\n\n**Recursion** solves a problem by solving a smaller version of the same problem. Every recursive function has two parts:\n\n1. **Base case** — the simplest input, answered directly. This is what stops the recursion.\n2. **Recursive case** — break the problem down and call the function again on the smaller piece.\n\n```js\nfunction countdown(n) {\n  if (n === 0) return \"Liftoff!\";        // base case\n  return n + \" \" + countdown(n - 1);      // recursive case\n}\n\ncountdown(3);   // \"3 2 1 Liftoff!\"\n```\n\n### Where it shines: nested data\n\nFolders inside folders, comments with replies, menus with submenus — data that contains **more of itself**. Loops get awkward here; recursion is natural:\n\n```js\nfunction countFiles(folder) {\n  let total = folder.files.length;\n  for (const sub of folder.folders) {\n    total += countFiles(sub);   // the same question, one level deeper\n  }\n  return total;\n}\n```\n\n### The golden rule\n\nEvery recursive call must move **closer to the base case**. If it doesn't, the function calls itself forever until the browser stops it with *\"Maximum call stack size exceeded\"*.\n\n`Array.isArray(value)` is handy for this lesson: it tells you whether a value is an array.",
+    "ka": "## ფუნქცია, რომელიც თავის თავს იძახებს\n\n**რეკურსია** ამოცანას ხსნის იმავე ამოცანის უფრო პატარა ვერსიის ამოხსნით. ყოველ რეკურსიულ ფუნქციას ორი ნაწილი აქვს:\n\n1. **საბაზო შემთხვევა** — უმარტივესი შემავალი მონაცემი, რომელსაც პირდაპირ პასუხობ. ეს აჩერებს რეკურსიას.\n2. **რეკურსიული შემთხვევა** — დაშალე ამოცანა და ფუნქცია ისევ გამოიძახე უფრო პატარა ნაწილზე.\n\n```js\nfunction countdown(n) {\n  if (n === 0) return \"Liftoff!\";        // საბაზო შემთხვევა\n  return n + \" \" + countdown(n - 1);      // რეკურსიული შემთხვევა\n}\n\ncountdown(3);   // \"3 2 1 Liftoff!\"\n```\n\n### სად ბრწყინავს: ჩადგმული მონაცემები\n\nსაქაღალდეები საქაღალდეებში, კომენტარები პასუხებით, მენიუები ქვემენიუებით — მონაცემები, რომლებიც **საკუთარ თავს შეიცავს**. აქ ციკლები უხერხულია; რეკურსია ბუნებრივია:\n\n```js\nfunction countFiles(folder) {\n  let total = folder.files.length;\n  for (const sub of folder.folders) {\n    total += countFiles(sub);   // იგივე კითხვა, ერთი დონით ღრმად\n  }\n  return total;\n}\n```\n\n### ოქროს წესი\n\nყოველი რეკურსიული გამოძახება **საბაზო შემთხვევას უნდა უახლოვდებოდეს**. თუ არა, ფუნქცია სამუდამოდ იძახებს თავს, სანამ ბრაუზერი არ შეაჩერებს შეცდომით *„Maximum call stack size exceeded“*.\n\nამ გაკვეთილისთვის სასარგებლოა `Array.isArray(value)`: გეუბნება, არის თუ არა მნიშვნელობა მასივი."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `factorial(n)` recursively (`factorial(5)` = 5 × 4 × 3 × 2 × 1 = 120, and `factorial(0)` = 1). Then write `flatten(items)` that turns any nested array into a flat one: `flatten([1, [2, [3, 4]], 5])` → `[1, 2, 3, 4, 5]`.",
+      "ka": "რეკურსიულად დაწერე `factorial(n)` (`factorial(5)` = 5 × 4 × 3 × 2 × 1 = 120, ხოლო `factorial(0)` = 1). შემდეგ დაწერე `flatten(items)`, რომელიც ნებისმიერ ჩადგმულ მასივს ბრტყლად აქცევს: `flatten([1, [2, [3, 4]], 5])` → `[1, 2, 3, 4, 5]`."
+    },
+    "starterCode": "function factorial(n) {\n  // base case, then recursive case\n}\n\nfunction flatten(items) {\n  // for each item: if it's an array, flatten it too\n}\n",
+    "solution": "function factorial(n) {\n  if (n <= 1) return 1;\n  return n * factorial(n - 1);\n}\n\nfunction flatten(items) {\n  const result = [];\n  for (const item of items) {\n    if (Array.isArray(item)) {\n      result.push(...flatten(item));\n    } else {\n      result.push(item);\n    }\n  }\n  return result;\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "factorial",
+        "cases": [
+          {
+            "args": [5],
+            "expected": 120
+          },
+          {
+            "args": [1],
+            "expected": 1
+          },
+          {
+            "args": [0],
+            "expected": 1
+          },
+          {
+            "args": [10],
+            "expected": 3628800
+          }
+        ],
+        "message": {
+          "en": "`factorial(5)` should return `120`, and `factorial(0)` should return `1`.",
+          "ka": "`factorial(5)` უნდა აბრუნებდეს `120`-ს, ხოლო `factorial(0)` — `1`-ს."
+        }
+      },
+      {
+        "type": "jsTest",
+        "functionName": "flatten",
+        "cases": [
+          {
+            "args": [[1, [2, [3, 4]], 5]],
+            "expected": [1, 2, 3, 4, 5]
+          },
+          {
+            "args": [[[["deep"]], "shallow"]],
+            "expected": ["deep", "shallow"]
+          },
+          {
+            "args": [[1, 2]],
+            "expected": [1, 2]
+          },
+          {
+            "args": [[]],
+            "expected": []
+          }
+        ],
+        "message": {
+          "en": "`flatten([1, [2, [3, 4]], 5])` should return `[1, 2, 3, 4, 5]` — at any depth.",
+          "ka": "`flatten([1, [2, [3, 4]], 5])` უნდა აბრუნებდეს `[1, 2, 3, 4, 5]`-ს — ნებისმიერ სიღრმეზე."
+        }
+      }
+    ]
+  }
+}

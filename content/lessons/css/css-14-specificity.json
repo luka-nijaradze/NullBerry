@@ -1,0 +1,46 @@
+{
+  "id": "css-14-specificity",
+  "section": "css",
+  "order": 14,
+  "xp": 30,
+  "title": {
+    "en": "The cascade and specificity",
+    "ka": "კასკადი და სპეციფიკურობა"
+  },
+  "body": {
+    "en": "## When two rules disagree\n\nWhat happens when two rules set the same property on the same element? CSS decides in this order:\n\n1. **Specificity** — the more specific selector wins.\n2. **Source order** — if specificity is equal, the rule that comes **later** wins.\n\nThat's the \"Cascading\" in Cascading Style Sheets.\n\n### Calculating specificity\n\nCount the selector's parts in three columns — **(ids, classes, types)** — and compare from left to right:\n\n```css\np               /* (0, 0, 1) */\n.note           /* (0, 1, 0) */\n.card .note     /* (0, 2, 0) */\n#intro p        /* (1, 0, 1) */\n#intro .note    /* (1, 1, 0) */\n```\n\nClasses, attribute selectors (`[type=\"email\"]`) and pseudo-classes (`:hover`) all count in the middle column. One id beats **any** number of classes — which is why ids make styles hard to override.\n\n### Inline styles and `!important`\n\n`style=\"...\"` in the HTML beats any selector, and `!important` beats even that. Both are escape hatches: they make CSS hard to maintain, so professionals use them rarely and on purpose.\n\n### Debugging tip\n\nIn DevTools, overridden declarations are shown crossed out. When \"my CSS isn't working\", check there first — it's usually specificity.",
+    "ka": "## როცა ორი წესი ეწინააღმდეგება ერთმანეთს\n\nრა ხდება, როცა ორი წესი ერთსა და იმავე ელემენტზე ერთსა და იმავე თვისებას აყენებს? CSS ასე წყვეტს:\n\n1. **სპეციფიკურობა** — უფრო სპეციფიკური სელექტორი იმარჯვებს.\n2. **წყაროს თანმიმდევრობა** — თუ სპეციფიკურობა თანაბარია, იმარჯვებს წესი, რომელიც **მოგვიანებით** მოდის.\n\nეს არის „კასკადი“ სახელში Cascading Style Sheets.\n\n### სპეციფიკურობის გამოთვლა\n\nდაითვალე სელექტორის ნაწილები სამ სვეტად — **(id-ები, კლასები, ტიპები)** — და შეადარე მარცხნიდან მარჯვნივ:\n\n```css\np               /* (0, 0, 1) */\n.note           /* (0, 1, 0) */\n.card .note     /* (0, 2, 0) */\n#intro p        /* (1, 0, 1) */\n#intro .note    /* (1, 1, 0) */\n```\n\nკლასები, ატრიბუტის სელექტორები (`[type=\"email\"]`) და ფსევდოკლასები (`:hover`) შუა სვეტში ითვლება. ერთი id **ნებისმიერი** რაოდენობის კლასს ჯობნის — ამიტომ ართულებს id-ები სტილების გადაფარვას.\n\n### inline სტილები და `!important`\n\nHTML-ში `style=\"...\"` ნებისმიერ სელექტორს ჯობნის, `!important` კი — მასაც. ორივე საგანგებო გამოსავალია: ისინი CSS-ს ართულებს, ამიტომ პროფესიონალები მათ იშვიათად და განზრახ იყენებენ.\n\n### გამართვის რჩევა\n\nDevTools-ში გადაფარული დეკლარაციები გადახაზულია. როცა „ჩემი CSS არ მუშაობს“, ჯერ იქ შეამოწმე — ჩვეულებრივ, მიზეზი სპეციფიკურობაა."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "The `.highlight` paragraph should be **orange**, but `#intro p` is more specific and keeps it gray. Without editing the first rule or using `!important`, write a selector that wins (hint: `#intro .highlight`).",
+      "ka": "`.highlight` აბზაცი უნდა იყოს **ნარინჯისფერი** (`orange`), მაგრამ `#intro p` უფრო სპეციფიკურია და მას ნაცრისფრად ტოვებს. პირველი წესის შეცვლისა და `!important`-ის გარეშე დაწერე სელექტორი, რომელიც გაიმარჯვებს (მინიშნება: `#intro .highlight`)."
+    },
+    "html": "<section id=\"intro\">\n  <p>Welcome to the course.</p>\n  <p class=\"highlight\">Your first lesson is free!</p>\n</section>\n",
+    "starterCode": "#intro p {\n  color: gray;\n}\n\n.highlight {\n  color: orange;\n}\n",
+    "solution": "#intro p {\n  color: gray;\n}\n\n#intro .highlight {\n  color: orange;\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": ".highlight",
+        "property": "color",
+        "value": "rgb(255, 165, 0)",
+        "message": {
+          "en": "`.highlight` should be orange — its selector must be more specific than `#intro p`.",
+          "ka": "`.highlight` უნდა იყოს ნარინჯისფერი — მისი სელექტორი უფრო სპეციფიკური უნდა იყოს, ვიდრე `#intro p`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": "#intro p:first-child",
+        "property": "color",
+        "value": "rgb(128, 128, 128)",
+        "message": {
+          "en": "The first paragraph should stay gray — keep the `#intro p` rule.",
+          "ka": "პირველი აბზაცი ნაცრისფერი უნდა დარჩეს — შეინარჩუნე `#intro p` წესი."
+        }
+      }
+    ]
+  }
+}

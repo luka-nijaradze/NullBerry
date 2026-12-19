@@ -1,5 +1,8 @@
 /*
  * TypeScript types for our database tables, matching supabase/migrations.
+ * Insert/Update describe what the TABLE accepts. Who may actually write is decided by the
+ * database grants + RLS: signed-in users can only change their own settings, while XP,
+ * streaks, completions and cosmetics are written by the server (service role).
  * In a bigger project you'd generate this with `npx supabase gen types typescript`;
  * it's written by hand here so the project builds without the Supabase CLI.
  */
@@ -18,14 +21,11 @@ export type Database = {
           longest_streak: number;
           last_active_date: string | null;
           created_at: string;
+          /** Equipped cosmetics by slot; validated by resolveLoadout() before use. */
+          cosmetics: Record<string, unknown>;
         };
         Insert: never; // created by the sign-up trigger only
-        Update: Partial<
-          Pick<
-            Database["public"]["Tables"]["profiles"]["Row"],
-            "display_name" | "locale" | "timezone" | "daily_goal_xp"
-          >
-        >;
+        Update: Partial<Omit<Database["public"]["Tables"]["profiles"]["Row"], "id" | "created_at">>;
         Relationships: [];
       };
       lesson_completions: {
@@ -37,14 +37,14 @@ export type Database = {
           code: string;
           completed_at: string;
         };
-        Insert: never;
+        Insert: { user_id: string; lesson_id: string; xp_earned: number; code?: string };
         Update: never;
         Relationships: [];
       };
       daily_activity: {
         Row: { user_id: string; activity_date: string; xp_earned: number };
-        Insert: never;
-        Update: never;
+        Insert: { user_id: string; activity_date: string; xp_earned: number };
+        Update: { xp_earned?: number };
         Relationships: [];
       };
     };

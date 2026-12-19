@@ -1,0 +1,51 @@
+{
+  "id": "js-13-string-methods",
+  "section": "js",
+  "order": 13,
+  "xp": 20,
+  "title": {
+    "en": "String methods",
+    "ka": "სტრიქონის მეთოდები"
+  },
+  "body": {
+    "en": "## The everyday text toolbox\n\nCleaning up and reshaping text is one of the most common jobs in real apps: usernames, search queries, URLs. These methods do most of the work:\n\n```js\n\"  Hello  \".trim()                 // \"Hello\" — removes spaces at both ends\n\"Hello\".toLowerCase()              // \"hello\"\n\"Hello\".toUpperCase()              // \"HELLO\"\n\"Hello world\".includes(\"world\")    // true\n\"Hello\".startsWith(\"He\")           // true\n\"a-b-c\".split(\"-\")                 // [\"a\", \"b\", \"c\"]\n[\"a\", \"b\", \"c\"].join(\"-\")          // \"a-b-c\"\n\"Hi you\".replaceAll(\" \", \"_\")      // \"Hi_you\"\n\"JavaScript\".slice(0, 4)           // \"Java\"\n```\n\n### Chaining methods\n\nEach method returns a new string, so you can chain them:\n\n```js\nconst clean = input.trim().toLowerCase();\n```\n\n### Real-world task: making a URL slug\n\nBlogs and shops turn titles into URL-friendly **slugs**:\n\n`\"  My First Blog Post \"` → `\"my-first-blog-post\"`\n\nThe recipe: trim the ends → make it lowercase → split it into words → join with hyphens.\n\nWatch out for **double spaces**: `\"a  b\".split(\" \")` gives `[\"a\", \"\", \"b\"]` — an empty word! `.filter((word) => word !== \"\")` removes those.",
+    "ka": "## ყოველდღიური ხელსაწყოები ტექსტისთვის\n\nტექსტის გასუფთავება და გარდაქმნა რეალურ აპლიკაციებში ერთ-ერთი ყველაზე გავრცელებული საქმეა: მომხმარებლის სახელები, საძიებო მოთხოვნები, URL-ები. საქმის უმეტესობას ეს მეთოდები აკეთებს:\n\n```js\n\"  Hello  \".trim()                 // \"Hello\" — შლის ჰარეებს ორივე ბოლოში\n\"Hello\".toLowerCase()              // \"hello\"\n\"Hello\".toUpperCase()              // \"HELLO\"\n\"Hello world\".includes(\"world\")    // true\n\"Hello\".startsWith(\"He\")           // true\n\"a-b-c\".split(\"-\")                 // [\"a\", \"b\", \"c\"]\n[\"a\", \"b\", \"c\"].join(\"-\")          // \"a-b-c\"\n\"Hi you\".replaceAll(\" \", \"_\")      // \"Hi_you\"\n\"JavaScript\".slice(0, 4)           // \"Java\"\n```\n\n### მეთოდების ჯაჭვი\n\nყოველი მეთოდი ახალ სტრიქონს აბრუნებს, ამიტომ შეგიძლია ჯაჭვად შეაერთო:\n\n```js\nconst clean = input.trim().toLowerCase();\n```\n\n### რეალური ამოცანა: URL slug-ის შექმნა\n\nბლოგები და მაღაზიები სათაურებს URL-ისთვის მოსახერხებელ **slug**-ებად აქცევენ:\n\n`\"  My First Blog Post \"` → `\"my-first-blog-post\"`\n\nრეცეპტი: მოაშორე ჰარეები ბოლოებში → გადაიყვანე პატარა ასოებზე → დაყავი სიტყვებად → შეაერთე დეფისებით.\n\nყურადღება მიაქციე **ორმაგ ჰარეებს**: `\"a  b\".split(\" \")` იძლევა `[\"a\", \"\", \"b\"]` — ცარიელ სიტყვას! `.filter((word) => word !== \"\")` მათ შლის."
+  },
+  "exercise": {
+    "language": "js",
+    "instructions": {
+      "en": "Write `slugify(title)` that turns a title into a URL slug: trim it, make it lowercase, and join the words with single hyphens. `slugify(\"  My First Blog Post \")` → `\"my-first-blog-post\"`. Extra spaces between words must not create empty parts.",
+      "ka": "დაწერე `slugify(title)`, რომელიც სათაურს URL slug-ად აქცევს: მოაშორე ჰარეები ბოლოებში, გადაიყვანე პატარა ასოებზე და სიტყვები შეაერთე ერთი დეფისით. `slugify(\"  My First Blog Post \")` → `\"my-first-blog-post\"`. სიტყვებს შორის ზედმეტმა ჰარეებმა ცარიელი ნაწილები არ უნდა შექმნას."
+    },
+    "starterCode": "function slugify(title) {\n  // trim → lowercase → split → remove empty words → join\n}\n",
+    "solution": "function slugify(title) {\n  return title\n    .trim()\n    .toLowerCase()\n    .split(\" \")\n    .filter((word) => word !== \"\")\n    .join(\"-\");\n}\n",
+    "checks": [
+      {
+        "type": "jsTest",
+        "functionName": "slugify",
+        "cases": [
+          {
+            "args": ["  My First Blog Post "],
+            "expected": "my-first-blog-post"
+          },
+          {
+            "args": ["Hello World"],
+            "expected": "hello-world"
+          },
+          {
+            "args": ["CSS   Grid    Guide"],
+            "expected": "css-grid-guide"
+          },
+          {
+            "args": ["single"],
+            "expected": "single"
+          }
+        ],
+        "message": {
+          "en": "`slugify(\"  My First Blog Post \")` should return `\"my-first-blog-post\"` — watch out for extra spaces.",
+          "ka": "`slugify(\"  My First Blog Post \")` უნდა აბრუნებდეს `\"my-first-blog-post\"`-ს — ყურადღება მიაქციე ზედმეტ ჰარეებს."
+        }
+      }
+    ]
+  }
+}

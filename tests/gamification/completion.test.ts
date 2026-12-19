@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { applyLessonCompletion, type CompletionInput } from "@/lib/gamification/completion";
 
-// A typical user: level 1 with 80 XP, 2-day streak, did a lesson yesterday, nothing yet today.
+// A typical user: level 1 with 30 XP, 2-day streak, did a lesson yesterday, nothing yet today.
 const base: CompletionInput = {
-  totalXp: 80,
+  totalXp: 30,
   streak: { currentStreak: 2, longestStreak: 4, lastActiveDate: "2026-12-18" },
   xpToday: 0,
   dailyGoalXp: 20,
@@ -16,11 +16,11 @@ describe("applyLessonCompletion", () => {
   it("awards XP, extends the streak and levels up", () => {
     expect(applyLessonCompletion(base)).toEqual({
       xpAwarded: 20,
-      totalXp: 100,
+      totalXp: 50,
       xpToday: 20,
       streak: { currentStreak: 3, longestStreak: 4, lastActiveDate: "2026-12-19" },
       level: 2,
-      leveledUp: true, // 100 XP is the level 2 threshold
+      leveledUp: true, // 50 XP is the level 2 threshold
       dailyGoalJustMet: true,
     });
   });
@@ -34,7 +34,7 @@ describe("applyLessonCompletion", () => {
     const result = applyLessonCompletion({ ...base, alreadyCompleted: true });
     expect(result).toEqual({
       xpAwarded: 0,
-      totalXp: 80,
+      totalXp: 30,
       xpToday: 0,
       streak: base.streak, // streak untouched
       level: 1,

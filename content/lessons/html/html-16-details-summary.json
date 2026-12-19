@@ -1,0 +1,69 @@
+{
+  "id": "html-16-details-summary",
+  "section": "html",
+  "order": 16,
+  "xp": 20,
+  "title": {
+    "en": "Accordions with details and summary",
+    "ka": "აკორდეონები details და summary-ით"
+  },
+  "body": {
+    "en": "## Show and hide without JavaScript\n\nFAQ pages, settings panels and \"read more\" sections all use the same pattern: a heading you click to reveal more content. HTML has it built in:\n\n```html\n<details>\n  <summary>Is the first lesson free?</summary>\n  <p>Yes! You can try the whole HTML section for free.</p>\n</details>\n```\n\n- `<details>` — the box that opens and closes\n- `<summary>` — the always-visible, clickable label. It must be the **first child** of `<details>`.\n- Everything else inside `<details>` is hidden until it's opened.\n\n### Open by default\n\nAdd the boolean `open` attribute to start expanded:\n\n```html\n<details open>\n  <summary>Shipping</summary>\n  <p>Free worldwide.</p>\n</details>\n```\n\n### Why this is the professional choice\n\n- It works with the **keyboard** (Tab to it, Enter or Space to toggle) for free.\n- Screen readers announce it as \"collapsed\" / \"expanded\" automatically.\n- No JavaScript to write, load or debug.\n\nCustom-built accordions often get all three of these wrong. Reach for `<details>` first.",
+    "ka": "## ჩვენება და დამალვა JavaScript-ის გარეშე\n\nFAQ გვერდები, პარამეტრების პანელები და „მეტის წაკითხვა“ სექციები ერთსა და იმავე ნიმუშს იყენებენ: სათაური, რომელზე დაჭერითაც მეტი შინაარსი ჩნდება. HTML-ში ეს ჩაშენებულია:\n\n```html\n<details>\n  <summary>პირველი გაკვეთილი უფასოა?</summary>\n  <p>კი! მთელი HTML სექციის უფასოდ ცდა შეგიძლია.</p>\n</details>\n```\n\n- `<details>` — ყუთი, რომელიც იხსნება და იხურება\n- `<summary>` — ყოველთვის ხილული, დასაჭერი წარწერა. ის უნდა იყოს `<details>`-ის **პირველი შვილი**.\n- `<details>`-ის შიგნით ყველაფერი დანარჩენი დამალულია, სანამ არ გაიხსნება.\n\n### ნაგულისხმევად გახსნილი\n\nდაამატე ბულის ატრიბუტი `open`, რომ გახსნილი დაიწყოს:\n\n```html\n<details open>\n  <summary>მიწოდება</summary>\n  <p>უფასოდ მთელ მსოფლიოში.</p>\n</details>\n```\n\n### რატომ არის ეს პროფესიონალური არჩევანი\n\n- ის უფასოდ მუშაობს **კლავიატურით** (Tab-ით მიდიხარ, Enter-ით ან Space-ით ხსნი).\n- ეკრანის წამკითხველები ავტომატურად აცხადებენ „დახურულია“ / „გახსნილია“.\n- არ არის JavaScript დასაწერი, ჩასატვირთი ან გასამართი.\n\nხელით აწყობილი აკორდეონები ხშირად სამივეს არასწორად აკეთებენ. ჯერ `<details>` სცადე."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Build an FAQ with **3** `<details>` elements, each with a `<summary>` question and a `<p>` answer. Make only the **first** one open by default.",
+      "ka": "ააწყე FAQ **3** `<details>` ელემენტით, თითოეულში `<summary>` კითხვით და `<p>` პასუხით. ნაგულისხმევად გახსნილი იყოს მხოლოდ **პირველი**."
+    },
+    "starterCode": "<h2>Frequently asked questions</h2>\n<!-- 3 details elements -->\n",
+    "solution": "<h2>Frequently asked questions</h2>\n<details open>\n  <summary>Is the first lesson free?</summary>\n  <p>Yes, the whole HTML section is free.</p>\n</details>\n<details>\n  <summary>How long is a lesson?</summary>\n  <p>Most lessons take about ten minutes.</p>\n</details>\n<details>\n  <summary>Can I cancel any time?</summary>\n  <p>Yes, with one click in your settings.</p>\n</details>\n",
+    "checks": [
+      {
+        "type": "elementCount",
+        "selector": "details",
+        "count": 3,
+        "message": {
+          "en": "Add exactly 3 `<details>` elements.",
+          "ka": "დაამატე ზუსტად 3 `<details>` ელემენტი."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "details > summary:first-child",
+        "count": 3,
+        "message": {
+          "en": "Each `<details>` needs a `<summary>` as its first child.",
+          "ka": "თითოეულ `<details>`-ს პირველ შვილად სჭირდება `<summary>`."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "details > p",
+        "count": 3,
+        "message": {
+          "en": "Each `<details>` needs a `<p>` answer.",
+          "ka": "თითოეულ `<details>`-ს სჭირდება `<p>` პასუხი."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "details[open]",
+        "count": 1,
+        "message": {
+          "en": "Exactly one `<details>` should have `open`.",
+          "ka": "`open` უნდა ჰქონდეს ზუსტად ერთ `<details>`-ს."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "h2 + details[open]",
+        "message": {
+          "en": "The **first** `<details>` should be the open one.",
+          "ka": "გახსნილი უნდა იყოს **პირველი** `<details>`."
+        }
+      }
+    ]
+  }
+}

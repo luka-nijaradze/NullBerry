@@ -1,0 +1,91 @@
+{
+  "id": "html-21-landing-page",
+  "section": "html",
+  "order": 21,
+  "xp": 30,
+  "title": {
+    "en": "Project: a landing page",
+    "ka": "პროექტი: ლენდინგ გვერდი"
+  },
+  "body": {
+    "en": "## Your first complete page\n\nEvery startup, course and product has a landing page, and almost all of them share the same skeleton. Time to build one with everything you've learned.\n\n```\nheader   → logo + navigation\nmain\n  hero     → the big promise: one <h1>, a short pitch, a call-to-action button\n  features → why it's worth it: a list of benefits\nfooter   → copyright and small links\n```\n\n### The hero section\n\nThe hero is the first thing visitors see. It needs:\n\n- **one `<h1>`** — the main promise in a few words (\"Learn to code in 10 minutes a day\")\n- **a short paragraph** — who it's for and what they get\n- **a call to action (CTA)** — a single, clear link like \"Start for free\"\n\n### Professional checklist\n\n- Semantic tags: `header`, `nav`, `main`, `section`, `footer`\n- One `<h1>`, then `<h2>` for each section\n- Descriptive link text\n- Give sections an `id` so the navigation can link to them (`href=\"#features\"`)\n\nStructure first, style later: a well-structured page is easy to make beautiful with CSS. A messy one never is.",
+    "ka": "## შენი პირველი სრული გვერდი\n\nყველა სტარტაპს, კურსს და პროდუქტს აქვს ლენდინგ გვერდი, და თითქმის ყველა ერთნაირ ჩონჩხს იზიარებს. დროა ააწყო ერთი ყველაფრით, რაც ისწავლე.\n\n```\nheader   → ლოგო + ნავიგაცია\nmain\n  hero     → დიდი დაპირება: ერთი <h1>, მოკლე აღწერა, მოქმედებისკენ მოწოდების ღილაკი\n  features → რატომ ღირს: სარგებლის სია\nfooter   → საავტორო უფლებები და პატარა ბმულები\n```\n\n### Hero სექცია\n\nHero არის პირველი, რასაც ვიზიტორები ხედავენ. მას სჭირდება:\n\n- **ერთი `<h1>`** — მთავარი დაპირება რამდენიმე სიტყვით („ისწავლე პროგრამირება დღეში 10 წუთით“)\n- **მოკლე აბზაცი** — ვისთვისაა და რას მიიღებენ\n- **მოქმედებისკენ მოწოდება (CTA)** — ერთი, მკაფიო ბმული, მაგალითად „დაიწყე უფასოდ“\n\n### პროფესიონალური ჩამონათვალი\n\n- სემანტიკური თეგები: `header`, `nav`, `main`, `section`, `footer`\n- ერთი `<h1>`, შემდეგ `<h2>` თითოეული სექციისთვის\n- აღწერითი ბმულის ტექსტი\n- სექციებს მიეცი `id`, რომ ნავიგაციამ მათზე მიუთითოს (`href=\"#features\"`)\n\nჯერ სტრუქტურა, მერე სტილი: კარგად სტრუქტურირებული გვერდის CSS-ით გალამაზება ადვილია. არეულისა — არასდროს."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Build the landing page: a `<header>` with a `<nav>` containing a link to `#features`; a `<main>` with a `<section class=\"hero\">` (an `<h1>`, a `<p>` and an `<a class=\"cta\">`) and a `<section id=\"features\">` with an `<h2>` and a `<ul>` of **3** items; and a `<footer>`.",
+      "ka": "ააწყე ლენდინგ გვერდი: `<header>` `<nav>`-ით, რომელშიც არის ბმული `#features`-ზე; `<main>` `<section class=\"hero\">`-ით (`<h1>`, `<p>` და `<a class=\"cta\">`) და `<section id=\"features\">`-ით, რომელშიც არის `<h2>` და **3** ელემენტიანი `<ul>`; და `<footer>`."
+    },
+    "starterCode": "<!-- header with nav -->\n\n<!-- main: hero + features -->\n\n<!-- footer -->\n",
+    "solution": "<header>\n  <strong>Nullberry</strong>\n  <nav>\n    <a href=\"#features\">Features</a>\n    <a href=\"/pricing\">Pricing</a>\n  </nav>\n</header>\n\n<main>\n  <section class=\"hero\">\n    <h1>Learn to code in 10 minutes a day</h1>\n    <p>Short, practical lessons in HTML, CSS and JavaScript, checked instantly.</p>\n    <a class=\"cta\" href=\"/signup\">Start for free</a>\n  </section>\n\n  <section id=\"features\">\n    <h2>Why Nullberry?</h2>\n    <ul>\n      <li>Real code in your browser</li>\n      <li>Instant feedback on every answer</li>\n      <li>Streaks that keep you motivated</li>\n    </ul>\n  </section>\n</main>\n\n<footer>\n  <p>© 2026 Nullberry</p>\n</footer>\n",
+    "checks": [
+      {
+        "type": "elementExists",
+        "selector": "header nav a[href=\"#features\"]",
+        "message": {
+          "en": "Add a `<nav>` inside the `<header>` with a link to `#features`.",
+          "ka": "`<header>`-ში დაამატე `<nav>` ბმულით `#features`-ზე."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "h1",
+        "count": 1,
+        "message": {
+          "en": "Use exactly one `<h1>`.",
+          "ka": "გამოიყენე ზუსტად ერთი `<h1>`."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "main section.hero h1",
+        "message": {
+          "en": "Put the `<h1>` in `<section class=\"hero\">` inside `<main>`.",
+          "ka": "`<h1>` ჩასვი `<section class=\"hero\">`-ში, `<main>`-ის შიგნით."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "section.hero p",
+        "message": {
+          "en": "Add a short `<p>` pitch in the hero.",
+          "ka": "hero-ში დაამატე მოკლე `<p>` აღწერა."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "section.hero a.cta[href]",
+        "message": {
+          "en": "Add a call-to-action link `<a class=\"cta\" href=\"…\">` in the hero.",
+          "ka": "hero-ში დაამატე CTA ბმული `<a class=\"cta\" href=\"…\">`."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "main section#features h2",
+        "message": {
+          "en": "Add `<section id=\"features\">` with an `<h2>` inside `<main>`.",
+          "ka": "`<main>`-ში დაამატე `<section id=\"features\">` `<h2>`-ით."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "#features ul > li",
+        "count": 3,
+        "message": {
+          "en": "The features list needs exactly 3 items.",
+          "ka": "ფუნქციების სიას სჭირდება ზუსტად 3 ელემენტი."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "footer",
+        "message": {
+          "en": "Add a `<footer>`.",
+          "ka": "დაამატე `<footer>`."
+        }
+      }
+    ]
+  }
+}

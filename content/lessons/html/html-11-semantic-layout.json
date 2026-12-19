@@ -1,0 +1,59 @@
+{
+  "id": "html-11-semantic-layout",
+  "section": "html",
+  "order": 11,
+  "xp": 20,
+  "title": {
+    "en": "Semantic page layout",
+    "ka": "სემანტიკური განლაგება"
+  },
+  "body": {
+    "en": "## Tags that describe the page\n\nAlmost every website has the same big regions. HTML has a tag for each:\n\n```html\n<header>\n  <h1>Nullberry</h1>\n  <nav>\n    <a href=\"/\">Home</a>\n    <a href=\"/courses\">Courses</a>\n    <a href=\"/pricing\">Pricing</a>\n  </nav>\n</header>\n\n<main>\n  <h2>Learn to code, one day at a time</h2>\n</main>\n\n<footer>\n  <p>© 2026 Nullberry</p>\n</footer>\n```\n\n- `<header>` — the top of the page: logo, site name, often the navigation\n- `<nav>` — a block of **main navigation** links\n- `<main>` — the unique content of *this* page (only **one** per page)\n- `<footer>` — the bottom: copyright, contact, secondary links\n\n### Why not just `<div>`s?\n\nA page made only of `<div>`s looks identical — but it's meaningless to machines. With semantic tags:\n\n- screen-reader users can jump straight to `<main>` or `<nav>`,\n- search engines know which part is the real content,\n- your teammates can read the code faster.\n\nThis is called **semantic HTML**, and interviewers love to ask about it.",
+    "ka": "## თეგები, რომლებიც გვერდს აღწერს\n\nთითქმის ყველა ვებსაიტს ერთნაირი დიდი რეგიონები აქვს. HTML-ს თითოეულისთვის აქვს თეგი:\n\n```html\n<header>\n  <h1>Nullberry</h1>\n  <nav>\n    <a href=\"/\">მთავარი</a>\n    <a href=\"/courses\">კურსები</a>\n    <a href=\"/pricing\">ფასები</a>\n  </nav>\n</header>\n\n<main>\n  <h2>ისწავლე პროგრამირება, დღეში ერთი გაკვეთილით</h2>\n</main>\n\n<footer>\n  <p>© 2026 Nullberry</p>\n</footer>\n```\n\n- `<header>` — გვერდის ზედა ნაწილი: ლოგო, საიტის სახელი, ხშირად ნავიგაცია\n- `<nav>` — **მთავარი ნავიგაციის** ბმულების ბლოკი\n- `<main>` — *ამ* გვერდის უნიკალური შინაარსი (თითო გვერდზე მხოლოდ **ერთი**)\n- `<footer>` — ქვედა ნაწილი: საავტორო უფლებები, კონტაქტი, დამატებითი ბმულები\n\n### რატომ არა უბრალოდ `<div>`-ები?\n\nმხოლოდ `<div>`-ებისგან აწყობილი გვერდი ზუსტად ისე გამოიყურება — მაგრამ მანქანებისთვის უაზროა. სემანტიკური თეგებით:\n\n- ეკრანის წამკითხველის მომხმარებლებს შეუძლიათ პირდაპირ `<main>`-ზე ან `<nav>`-ზე გადავიდნენ,\n- საძიებო სისტემებმა იციან, რომელი ნაწილია ნამდვილი შინაარსი,\n- შენი თანაგუნდელები კოდს უფრო სწრაფად კითხულობენ.\n\nამას ჰქვია **სემანტიკური HTML**, და გასაუბრებებზე ამაზე ხშირად კითხულობენ."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Build the page skeleton: a `<header>` containing a `<nav>` with **3** links, then a `<main>` with an `<h2>`, then a `<footer>`.",
+      "ka": "ააწყე გვერდის ჩონჩხი: `<header>`, რომელშიც არის `<nav>` **3** ბმულით, შემდეგ `<main>` `<h2>`-ით, შემდეგ `<footer>`."
+    },
+    "starterCode": "<!-- header with nav -->\n\n<!-- main -->\n\n<!-- footer -->\n",
+    "solution": "<header>\n  <nav>\n    <a href=\"/\">Home</a>\n    <a href=\"/courses\">Courses</a>\n    <a href=\"/pricing\">Pricing</a>\n  </nav>\n</header>\n\n<main>\n  <h2>Learn to code, one day at a time</h2>\n</main>\n\n<footer>\n  <p>© 2026 Nullberry</p>\n</footer>\n",
+    "checks": [
+      {
+        "type": "elementCount",
+        "selector": "header nav a",
+        "count": 3,
+        "message": {
+          "en": "Put a `<nav>` with 3 links inside the `<header>`.",
+          "ka": "`<header>`-ში ჩასვი `<nav>` 3 ბმულით."
+        }
+      },
+      {
+        "type": "elementCount",
+        "selector": "main",
+        "count": 1,
+        "message": {
+          "en": "Add exactly one `<main>`.",
+          "ka": "დაამატე ზუსტად ერთი `<main>`."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "main h2",
+        "message": {
+          "en": "Add an `<h2>` inside `<main>`.",
+          "ka": "`<main>`-ში დაამატე `<h2>`."
+        }
+      },
+      {
+        "type": "elementExists",
+        "selector": "footer",
+        "message": {
+          "en": "Add a `<footer>`.",
+          "ka": "დაამატე `<footer>`."
+        }
+      }
+    ]
+  }
+}

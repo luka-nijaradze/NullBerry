@@ -1,0 +1,42 @@
+{
+  "id": "html-14-figures-quotes",
+  "section": "html",
+  "order": 14,
+  "xp": 20,
+  "title": {
+    "en": "Figures, captions and quotes",
+    "ka": "ფიგურები, წარწერები და ციტატები"
+  },
+  "body": {
+    "en": "## Images with captions: `<figure>`\n\nWhen an image (or chart, or code sample) has a caption, wrap both in a `<figure>`. `<figcaption>` links the caption to the image for assistive technology:\n\n```html\n<figure>\n  <img src=\"chart.png\" alt=\"Bar chart: sign-ups doubled from May to June\">\n  <figcaption>Sign-ups after launching daily streaks.</figcaption>\n</figure>\n```\n\nThe `alt` describes the image; the `<figcaption>` adds context. They're not the same text.\n\n## Quotes\n\n- `<blockquote>` — a longer quote, shown as its own block\n- `<q>` — a short quote inside a sentence (the browser adds quote marks)\n- `<cite>` — the title of a work, or the source of a quote\n\n```html\n<blockquote>\n  <p>The secret of getting ahead is getting started.</p>\n</blockquote>\n<p>— <cite>Mark Twain</cite></p>\n```\n\nTestimonials on landing pages are usually built exactly like this — a `<figure>` holding a `<blockquote>` and a `<figcaption>` with the person's name.",
+    "ka": "## სურათები წარწერით: `<figure>`\n\nროცა სურათს (ან დიაგრამას, ან კოდის მაგალითს) წარწერა აქვს, ორივე მოაქციე `<figure>`-ში. `<figcaption>` წარწერას სურათთან აკავშირებს დამხმარე ტექნოლოგიებისთვის:\n\n```html\n<figure>\n  <img src=\"chart.png\" alt=\"სვეტოვანი დიაგრამა: რეგისტრაციები მაისიდან ივნისამდე გაორმაგდა\">\n  <figcaption>რეგისტრაციები ყოველდღიური სერიების გაშვების შემდეგ.</figcaption>\n</figure>\n```\n\n`alt` აღწერს სურათს; `<figcaption>` ამატებს კონტექსტს. ეს ერთი და იგივე ტექსტი არ არის.\n\n## ციტატები\n\n- `<blockquote>` — გრძელი ციტატა, ცალკე ბლოკად\n- `<q>` — მოკლე ციტატა წინადადების შიგნით (ბრაუზერი ბრჭყალებს ამატებს)\n- `<cite>` — ნაწარმოების სათაური ან ციტატის წყარო\n\n```html\n<blockquote>\n  <p>წინსვლის საიდუმლო დაწყებაშია.</p>\n</blockquote>\n<p>— <cite>მარკ ტვენი</cite></p>\n```\n\nლენდინგ გვერდებზე მომხმარებლების შეფასებები ჩვეულებრივ ზუსტად ასე აიწყობა — `<figure>`, რომელშიც არის `<blockquote>` და `<figcaption>` ადამიანის სახელით."
+  },
+  "exercise": {
+    "language": "html",
+    "instructions": {
+      "en": "Build a testimonial: a `<figure>` containing a `<blockquote>` (with a `<p>` quote inside) and a `<figcaption>` with the text **Nino, frontend developer**.",
+      "ka": "ააწყე შეფასება: `<figure>`, რომელშიც არის `<blockquote>` (შიგნით `<p>` ციტატით) და `<figcaption>` ტექსტით **Nino, frontend developer**."
+    },
+    "starterCode": "<h2>What learners say</h2>\n<!-- testimonial goes here -->\n",
+    "solution": "<h2>What learners say</h2>\n<figure>\n  <blockquote>\n    <p>Ten minutes a day got me my first developer job.</p>\n  </blockquote>\n  <figcaption>Nino, frontend developer</figcaption>\n</figure>\n",
+    "checks": [
+      {
+        "type": "elementExists",
+        "selector": "figure > blockquote p",
+        "message": {
+          "en": "Put a `<blockquote>` with a `<p>` inside the `<figure>`.",
+          "ka": "`<figure>`-ში ჩასვი `<blockquote>` `<p>`-ით."
+        }
+      },
+      {
+        "type": "textEquals",
+        "selector": "figure > figcaption",
+        "text": "Nino, frontend developer",
+        "message": {
+          "en": "Add a `<figcaption>` saying “Nino, frontend developer”.",
+          "ka": "დაამატე `<figcaption>` ტექსტით „Nino, frontend developer“."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "css-06-display",
+  "section": "css",
+  "order": 6,
+  "xp": 20,
+  "title": {
+    "en": "Display: block, inline and none",
+    "ka": "display: block, inline და none"
+  },
+  "body": {
+    "en": "## How elements flow\n\nEvery element has a `display` value that decides how it sits on the page.\n\n- **`block`** — starts on a new line and stretches to the full width. Width, height, margin and padding all work. *Default for* `<div>`, `<p>`, `<h1>`, `<section>`…\n- **`inline`** — flows inside a line of text, only as wide as its content. `width`/`height` are **ignored**, and top/bottom margins don't push other lines away. *Default for* `<a>`, `<span>`, `<strong>`…\n- **`inline-block`** — sits in a line like inline, but respects width, height and padding like a block. Perfect for buttons and badges.\n- **`none`** — the element disappears completely and takes up no space.\n\n```css\n.badge {\n  display: inline-block;\n  padding: 4px 12px;\n}\n\n.hidden {\n  display: none;\n}\n```\n\n### A classic bug\n\n\"I set `width` and `padding` on my link and it looks broken!\" — that's because `<a>` is `inline`. Change it to `inline-block` (or `block`) and it behaves.\n\nLater you'll learn two more powerful values: `flex` and `grid`.",
+    "ka": "## როგორ ლაგდება ელემენტები\n\nყველა ელემენტს აქვს `display` მნიშვნელობა, რომელიც წყვეტს, როგორ დგას ის გვერდზე.\n\n- **`block`** — იწყება ახალი ხაზიდან და მთელ სიგანეზე იჭიმება. width, height, margin და padding ყველა მუშაობს. *ნაგულისხმევია* `<div>`, `<p>`, `<h1>`, `<section>`…-სთვის.\n- **`inline`** — ტექსტის ხაზის შიგნით მიედინება, მხოლოდ შინაარსის სიგანისაა. `width`/`height` **იგნორირდება**, და ზედა/ქვედა margin სხვა ხაზებს არ აშორებს. *ნაგულისხმევია* `<a>`, `<span>`, `<strong>`…-სთვის.\n- **`inline-block`** — ხაზში დგას როგორც inline, მაგრამ width, height და padding-ს ითვალისწინებს როგორც block. იდეალურია ღილაკებისა და ბეჯებისთვის.\n- **`none`** — ელემენტი სრულად ქრება და ადგილს არ იკავებს.\n\n```css\n.badge {\n  display: inline-block;\n  padding: 4px 12px;\n}\n\n.hidden {\n  display: none;\n}\n```\n\n### კლასიკური შეცდომა\n\n„ბმულს width და padding მივეცი და ცუდად გამოიყურება!“ — ეს იმიტომ, რომ `<a>` არის `inline`. შეცვალე `inline-block`-ით (ან `block`-ით) და სწორად მოიქცევა.\n\nმოგვიანებით კიდევ ორ ძლიერ მნიშვნელობას ისწავლი: `flex` და `grid`."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Make the `.button` link `display: inline-block` with `padding: 12px 24px`, and hide the `.promo` banner with `display: none`.",
+      "ka": "`.button` ბმულს მიეცი `display: inline-block` და `padding: 12px 24px`, ხოლო `.promo` ბანერი დამალე `display: none`-ით."
+    },
+    "html": "<div class=\"promo\">🎉 Old promotion that ended last week</div>\n<h2>Ready to start?</h2>\n<a class=\"button\" href=\"#\">Start learning</a>\n",
+    "starterCode": ".button {\n  background-color: #6c5ce7;\n  color: white;\n\n}\n\n.promo {\n\n}\n",
+    "solution": ".button {\n  background-color: #6c5ce7;\n  color: white;\n  display: inline-block;\n  padding: 12px 24px;\n}\n\n.promo {\n  display: none;\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": ".button",
+        "property": "display",
+        "value": "inline-block",
+        "message": {
+          "en": "Give `.button` `display: inline-block`.",
+          "ka": "`.button`-ს მიეცი `display: inline-block`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".button",
+        "property": "padding-top",
+        "value": "12px",
+        "message": {
+          "en": "Give `.button` `padding: 12px 24px` (12px top and bottom).",
+          "ka": "`.button`-ს მიეცი `padding: 12px 24px` (ზედა და ქვედა 12px)."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".button",
+        "property": "padding-left",
+        "value": "24px",
+        "message": {
+          "en": "Give `.button` `padding: 12px 24px` (24px left and right).",
+          "ka": "`.button`-ს მიეცი `padding: 12px 24px` (მარცხნივ და მარჯვნივ 24px)."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".promo",
+        "property": "display",
+        "value": "none",
+        "message": {
+          "en": "Hide `.promo` with `display: none`.",
+          "ka": "დამალე `.promo` `display: none`-ით."
+        }
+      }
+    ]
+  }
+}

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui";
 import { toOutcome, type CheckerPayload } from "@/lib/checker/protocol";
 import type { CheckOutcome } from "@/lib/checker/types";
 import type { Check, Exercise } from "@/lib/content/schema";
+import { completeLesson, type CompleteLessonResult } from "@/lib/progress/actions";
 import { playSound } from "@/lib/sound/player";
 import { CheckResults } from "./CheckResults";
 import { CodeEditor } from "./CodeEditor";
@@ -15,6 +16,7 @@ import { Preview } from "./Preview";
 const CHECK_TIMEOUT_MS = 5000;
 
 type LessonWorkspaceProps = {
+  lessonId: string;
   /** Only the parts the browser needs — the solution is never sent to the client. */
   exercise: Pick<Exercise, "language" | "starterCode" | "html" | "checks">;
   xp: number;
@@ -24,12 +26,14 @@ type LessonWorkspaceProps = {
 type CheckRun = { runId: string; checks: Check[] };
 
 /** Editor, live preview, the "Check answer" button and the feedback. */
-export function LessonWorkspace({ exercise, xp, nextLessonId }: LessonWorkspaceProps) {
+export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: LessonWorkspaceProps) {
   const t = useTranslations("Lesson");
   const tChecker = useTranslations("Checker");
   const [code, setCode] = useState(exercise.starterCode);
   const [checkRun, setCheckRun] = useState<CheckRun | null>(null);
   const [outcome, setOutcome] = useState<CheckOutcome | null>(null);
+  /** What the server saved for a passed answer ("saving" while the request runs). */
+  const [saved, setSaved] = useState<CompleteLessonResult | "saving" | null>(null);
   const isChecking = checkRun !== null && outcome === null;
   const isJs = exercise.language === "js";
 
@@ -45,14 +49,32 @@ export function LessonWorkspace({ exercise, xp, nextLessonId }: LessonWorkspaceP
 
   function handleCheck() {
     setOutcome(null);
+    setSaved(null);
     setCheckRun({ runId: crypto.randomUUID(), checks: exercise.checks });
   }
 
   /** Shows the result and plays a matching sound (a happy chime or a friendly "bonk"). */
-  const showOutcome = useCallback((result: CheckOutcome) => {
-    setOutcome(result);
-    playSound(result.status === "passed" ? "success" : "fail");
-  }, []);
+  const showOutcome = useCallback(
+    (result: CheckOutcome) => {
+      setOutcome(result);
+      if (result.status !== "passed") {
+        playSound("fail");
+        return;
+      }
+      playSound("success");
+      // Ask the server to record the completion. It decides the XP, streak and unlocks.
+      setSaved("saving");
+      completeLesson(lessonId, code)
+        .then((progress) => {
+          setSaved(progress);
+          if (progress.status === "saved" && progress.leveledUp) {
+            setTimeout(() => playSound("levelUp"), 450);
+          }
+        })
+        .catch(() => setSaved({ status: "error" }));
+    },
+    [lessonId, code],
+  );
 
   const handleCheckerMessage = useCallback(
     (_runId: string, payload: CheckerPayload) => showOutcome(toOutcome(exercise.checks, payload)),
@@ -95,7 +117,9 @@ export function LessonWorkspace({ exercise, xp, nextLessonId }: LessonWorkspaceP
 
       {/* aria-live: screen readers announce the result when it appears */}
       <div aria-live="polite">
-        {outcome && <CheckResults outcome={outcome} xp={xp} nextLessonId={nextLessonId} />}
+        {outcome && (
+          <CheckResults outcome={outcome} xp={xp} saved={saved} nextLessonId={nextLessonId} />
+        )}
       </div>
 
       <Panel

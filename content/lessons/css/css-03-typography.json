@@ -1,0 +1,76 @@
+{
+  "id": "css-03-typography",
+  "section": "css",
+  "order": 3,
+  "xp": 10,
+  "title": {
+    "en": "Typography",
+    "ka": "ტიპოგრაფია"
+  },
+  "body": {
+    "en": "## Making text readable\n\nGood typography is the cheapest way to make a site look professional. The main properties:\n\n```css\nh1 {\n  font-size: 40px;\n  font-weight: 700;\n  text-align: center;\n}\n\n.label {\n  text-transform: uppercase;\n  letter-spacing: 2px;\n}\n\np {\n  line-height: 1.6;\n}\n```\n\n- `font-size` — how big the text is. `16px` is the standard body size.\n- `font-weight` — thickness, from `100` (thin) to `900` (black). `400` is normal, `700` is bold.\n- `text-align` — `left`, `center`, `right` or `justify`.\n- `text-transform` — `uppercase`, `lowercase`, `capitalize`. It changes the *look* only; the HTML text stays the same.\n- `letter-spacing` — space between letters. Small uppercase labels look much better with a little extra.\n- `line-height` — space between lines. Around `1.5`–`1.7` is comfortable for paragraphs.\n- `font-family` — the typeface, with fallbacks: `font-family: Inter, system-ui, sans-serif;`\n\n### Professional habits\n\n- Create a clear **size scale** (e.g. 14, 16, 20, 28, 40px) instead of random sizes.\n- Keep lines around **60–75 characters** wide for comfortable reading.\n- Use weight and size to show hierarchy — not five different colors.",
+    "ka": "## ტექსტის წაკითხვადობა\n\nკარგი ტიპოგრაფია საიტის პროფესიონალურად გამოჩენის ყველაზე იაფი გზაა. მთავარი თვისებები:\n\n```css\nh1 {\n  font-size: 40px;\n  font-weight: 700;\n  text-align: center;\n}\n\n.label {\n  text-transform: uppercase;\n  letter-spacing: 2px;\n}\n\np {\n  line-height: 1.6;\n}\n```\n\n- `font-size` — ტექსტის ზომა. `16px` ძირითადი ტექსტის სტანდარტული ზომაა.\n- `font-weight` — სისქე, `100`-დან (თხელი) `900`-მდე (ძალიან მსხვილი). `400` ჩვეულებრივია, `700` — მსხვილი.\n- `text-align` — `left`, `center`, `right` ან `justify`.\n- `text-transform` — `uppercase`, `lowercase`, `capitalize`. ცვლის მხოლოდ *იერსახეს*; HTML-ის ტექსტი იგივე რჩება.\n- `letter-spacing` — მანძილი ასოებს შორის. პატარა მთავრული ასოებით დაწერილი წარწერები ცოტა დამატებითი მანძილით ბევრად უკეთ გამოიყურება.\n- `line-height` — მანძილი ხაზებს შორის. აბზაცებისთვის კომფორტულია დაახლოებით `1.5`–`1.7`.\n- `font-family` — შრიფტი, სათადარიგოებით: `font-family: Inter, system-ui, sans-serif;`\n\n### პროფესიონალური ჩვევები\n\n- შექმენი ზომების მკაფიო **სკალა** (მაგ. 14, 16, 20, 28, 40px) შემთხვევითი ზომების ნაცვლად.\n- ხაზის სიგრძე შეინარჩუნე დაახლოებით **60–75 სიმბოლო**, კომფორტული კითხვისთვის.\n- იერარქია აჩვენე სისქით და ზომით — და არა ხუთი სხვადასხვა ფერით."
+  },
+  "exercise": {
+    "language": "css",
+    "instructions": {
+      "en": "Style the hero: the `h1` gets `font-size: 40px`, `font-weight: 700` and `text-align: center`. The `.label` gets `text-transform: uppercase` and `letter-spacing: 2px`.",
+      "ka": "გააფორმე hero ბლოკი: `h1`-ს მიეცი `font-size: 40px`, `font-weight: 700` და `text-align: center`. `.label`-ს — `text-transform: uppercase` და `letter-spacing: 2px`."
+    },
+    "html": "<span class=\"label\">New course</span>\n<h1>JavaScript from zero</h1>\n<p>Thirty short lessons. One a day. No fluff.</p>\n",
+    "starterCode": "h1 {\n\n}\n\n.label {\n\n}\n",
+    "solution": "h1 {\n  font-size: 40px;\n  font-weight: 700;\n  text-align: center;\n}\n\n.label {\n  text-transform: uppercase;\n  letter-spacing: 2px;\n}\n",
+    "checks": [
+      {
+        "type": "computedStyle",
+        "selector": "h1",
+        "property": "font-size",
+        "value": "40px",
+        "message": {
+          "en": "Set the `h1` `font-size` to `40px`.",
+          "ka": "`h1`-ის `font-size` გახადე `40px`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": "h1",
+        "property": "font-weight",
+        "value": "700",
+        "message": {
+          "en": "Set the `h1` `font-weight` to `700`.",
+          "ka": "`h1`-ის `font-weight` გახადე `700`."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": "h1",
+        "property": "text-align",
+        "value": "center",
+        "message": {
+          "en": "Center the `h1` with `text-align: center`.",
+          "ka": "`h1` გაასწორე ცენტრში `text-align: center`-ით."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".label",
+        "property": "text-transform",
+        "value": "uppercase",
+        "message": {
+          "en": "Make `.label` uppercase.",
+          "ka": "`.label` გახადე მთავრული (`uppercase`)."
+        }
+      },
+      {
+        "type": "computedStyle",
+        "selector": ".label",
+        "property": "letter-spacing",
+        "value": "2px",
+        "message": {
+          "en": "Give `.label` `letter-spacing: 2px`.",
+          "ka": "`.label`-ს მიეცი `letter-spacing: 2px`."
+        }
+      }
+    ]
+  }
+}
