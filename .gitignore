@@ -45,7 +45,6 @@ next-env.d.ts
 supabase/.temp/
 
 # secrets and private config: never commit these
-*.pem
 *.key
 *.p12
 *.pfx
@@ -55,6 +54,5 @@ service-account*.json
 *secret*
 !src/**/*secret*
 render.yaml
-supabase/.temp/
 supabase/.branches/
 .claude/settings.local.json
