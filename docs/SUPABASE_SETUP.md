@@ -47,6 +47,42 @@ In **Authentication → URL Configuration**:
 - **Redirect URLs**: add `http://localhost:3000/**` (and later `https://<your-app>.vercel.app/**`).
   The confirmation email links back to `/<lang>/auth/callback`, which must be allowed here.
 
+## 5. Sign in with Google (optional)
+
+The **Continue with Google** button on the login and sign-up pages needs a Google OAuth
+client. Without it, clicking the button shows Supabase's "provider is not enabled" error.
+
+1. In [Google Cloud Console](https://console.cloud.google.com) create (or pick) a project.
+2. **APIs & Services → OAuth consent screen**: choose **External**, fill in the app name
+   and your email. Add the scopes `openid`, `.../auth/userinfo.email` and
+   `.../auth/userinfo.profile`.
+3. **APIs & Services → Credentials → Create credentials → OAuth client ID**:
+   - Application type: **Web application**
+   - **Authorized JavaScript origins**: `http://localhost:3000` (later also your Vercel URL)
+   - **Authorized redirect URIs**: the **Callback URL** shown in Supabase under
+     **Authentication → Sign In / Providers → Google**
+     (it looks like `https://<project-ref>.supabase.co/auth/v1/callback`).
+4. Copy the **Client ID** and **Client secret** into that Supabase Google provider page and
+   turn it **on**. The secret stays in Supabase; it never goes in `.env.local`.
+5. Make sure the **Redirect URLs** from step 4 include `http://localhost:3000/**`: Google
+   sends people back to `/<lang>/auth/callback` on this site.
+6. **Show this site's name, not `<project-ref>.supabase.co`:** put the same Client ID in
+   `.env.local` (and in Vercel's environment variables) as
+   `NEXT_PUBLIC_GOOGLE_CLIENT_ID=...apps.googleusercontent.com`, then restart `npm run dev`.
+   The app then shows Google's own button, which opens Google's popup on this site and
+   hands Supabase a signed ID token. The **Authorized JavaScript origins** from step 3 must
+   list every address the site runs on (`http://localhost:3000` **and**
+   `http://localhost`, plus your production URL), or the button shows an origin error.
+   Without the variable, the button falls back to the redirect flow above.
+7. Optional, for the consent screen: under **OAuth consent screen → Branding** set the app
+   name and logo, and add your own domain under **Authorized domains**. Google shows a
+   logo only after it verifies the app.
+
+Google accounts get their name from Google, and the callback sets the language and
+timezone from the page they signed up on. One email = one account: someone who signed up
+with a password and later uses Google with the same (verified) Gmail lands in the same
+account.
+
 ## How the security works
 
 - Every table has **Row Level Security**: a signed-in user can only read their own rows.

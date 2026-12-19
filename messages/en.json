@@ -108,6 +108,8 @@
     "login": "Log in",
     "signup": "Sign up",
     "createAccount": "Create account",
+    "continueWithGoogle": "Continue with Google",
+    "or": "or",
     "logout": "Log out",
     "dashboard": "Dashboard",
     "noAccount": "New here?",

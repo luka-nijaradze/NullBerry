@@ -108,6 +108,8 @@
     "login": "შესვლა",
     "signup": "რეგისტრაცია",
     "createAccount": "ანგარიშის შექმნა",
+    "continueWithGoogle": "Google-ით გაგრძელება",
+    "or": "ან",
     "logout": "გასვლა",
     "dashboard": "პანელი",
     "noAccount": "ახალი ხარ?",

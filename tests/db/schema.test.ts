@@ -34,6 +34,12 @@ describe("sign-up trigger", () => {
     const { rows } = await db.query("select * from profiles where id = $1", [bob]);
     expect(rows[0]).toMatchObject({ display_name: "bob", locale: "en", timezone: "UTC" });
   });
+
+  it("uses the name Google sends for Google sign-ups", async () => {
+    const id = await signUp(db, "carol.g@gmail.com", { full_name: "Carol Gray", name: "Carol" });
+    const { rows } = await db.query("select display_name from profiles where id = $1", [id]);
+    expect(rows[0]).toEqual({ display_name: "Carol Gray" });
+  });
 });
 
 describe("row level security", () => {

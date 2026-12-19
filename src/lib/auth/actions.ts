@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/locales";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
+import { applyNewUserSettings } from "./new-user";
 import {
   authErrorKey,
   safeNextPath,
@@ -87,6 +88,74 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
   if (!data.session) return { checkEmail: email };
 
   redirect(`/${locale}/dashboard`);
+}
+
+/**
+ * "Continue with Google": works for both sign up and log in (Google decides which).
+ * Supabase gives us a Google URL to send the user to; Google then sends them back to
+ * our /auth/callback with a one-time code. The PKCE "code verifier" Supabase needs to
+ * finish that swap is saved in a cookie right here, which is why this runs on the server.
+ */
+export async function signInWithGoogle(
+  _prev: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
+  const locale = localeFrom(formData);
+  if (!isSupabaseConfigured()) return { error: "notConfigured" };
+
+  // Google can't carry our sign-up fields, so the callback gets them in its URL instead.
+  const callback = new URL(`${await siteOrigin()}/${locale}/auth/callback`);
+  const next = safeNextPath(formData.get("next"), "");
+  if (next) callback.searchParams.set("next", next);
+  const timezone = formData.get("timezone");
+  if (typeof timezone === "string" && timezone.length <= 64) {
+    callback.searchParams.set("tz", timezone);
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: callback.toString(),
+      // Always show Google's account picker, so people with several accounts can choose.
+      queryParams: { prompt: "select_account" },
+    },
+  });
+  if (error || !data.url) return { error: authErrorKey(error?.code) };
+
+  redirect(data.url);
+}
+
+/**
+ * Google's own "Sign in with Google" button (Google Identity Services) runs on OUR page
+ * and hands us a signed ID token, so Google's screen names this site, not Supabase.
+ * We pass the token to Supabase, which checks it with Google and starts a session.
+ * `nonce` is the random value whose hash we gave Google: it proves the token was made
+ * for this sign-in and can't be replayed.
+ */
+export async function signInWithGoogleIdToken(input: {
+  credential: string;
+  nonce: string;
+  locale: string;
+  timezone: string;
+  next?: string;
+}): Promise<AuthFormState> {
+  const locale: Locale = isLocale(input.locale) ? input.locale : "en";
+  if (!isSupabaseConfigured()) return { error: "notConfigured" };
+  if (typeof input.credential !== "string" || typeof input.nonce !== "string") {
+    return { error: "generic" };
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithIdToken({
+    provider: "google",
+    token: input.credential,
+    nonce: input.nonce,
+  });
+  if (error || !data.user) return { error: authErrorKey(error?.code) };
+
+  await applyNewUserSettings(supabase, data.user, locale, input.timezone);
+  redirect(safeNextPath(input.next, `/${locale}/dashboard`));
 }
 
 export async function signOut(formData: FormData): Promise<void> {
