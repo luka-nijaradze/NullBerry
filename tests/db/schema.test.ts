@@ -1,0 +1,132 @@
+import type { PGlite } from "@electric-sql/pglite";
+import { beforeAll, describe, expect, it } from "vitest";
+import { as, createTestDatabase, signUp } from "./supabase-stub";
+
+// Runs the real migration in an in-memory Postgres and checks the security rules.
+let db: PGlite;
+let alice: string;
+let bob: string;
+
+beforeAll(async () => {
+  db = await createTestDatabase();
+  alice = await signUp(db, "alice@example.com", {
+    display_name: "Alice",
+    locale: "ka",
+    timezone: "Asia/Tbilisi",
+  });
+  bob = await signUp(db, "bob@example.com", { timezone: "Not/AZone" });
+}, 30_000);
+
+describe("sign-up trigger", () => {
+  it("creates a profile from the sign-up form", async () => {
+    const { rows } = await db.query("select * from profiles where id = $1", [alice]);
+    expect(rows[0]).toMatchObject({
+      display_name: "Alice",
+      locale: "ka",
+      timezone: "Asia/Tbilisi",
+      total_xp: 0,
+      current_streak: 0,
+      daily_goal_xp: 20,
+    });
+  });
+
+  it("falls back to safe defaults for missing or invalid values", async () => {
+    const { rows } = await db.query("select * from profiles where id = $1", [bob]);
+    expect(rows[0]).toMatchObject({ display_name: "bob", locale: "en", timezone: "UTC" });
+  });
+});
+
+describe("row level security", () => {
+  it("lets a user read only their own profile", async () => {
+    const rows = await as(db, "authenticated", alice, async (tx) => {
+      return (await tx.query<{ id: string }>("select id from profiles")).rows;
+    });
+    expect(rows.map((r) => r.id)).toEqual([alice]);
+  });
+
+  it("shows nothing to visitors who aren't signed in", async () => {
+    const rows = await as(db, "anon", null, async (tx) => {
+      return (await tx.query("select * from profiles")).rows;
+    });
+    expect(rows).toEqual([]);
+  });
+
+  it("lets a user change their settings", async () => {
+    await as(db, "authenticated", alice, (tx) =>
+      tx.query("update profiles set display_name = 'Ali', daily_goal_xp = 50 where id = $1", [
+        alice,
+      ]),
+    );
+    const { rows } = await db.query(
+      "select display_name, daily_goal_xp from profiles where id = $1",
+      [alice],
+    );
+    expect(rows[0]).toEqual({ display_name: "Ali", daily_goal_xp: 50 });
+  });
+
+  it("does NOT let a user give themselves XP", async () => {
+    await expect(
+      as(db, "authenticated", alice, (tx) =>
+        tx.query("update profiles set total_xp = 99999 where id = $1", [alice]),
+      ),
+    ).rejects.toThrow(/permission denied/);
+  });
+
+  it("does NOT let a user change someone else's profile", async () => {
+    await as(db, "authenticated", alice, (tx) =>
+      tx.query("update profiles set display_name = 'hacked' where id = $1", [bob]),
+    );
+    const { rows } = await db.query("select display_name from profiles where id = $1", [bob]);
+    expect(rows[0]).toEqual({ display_name: "bob" }); // RLS silently matched 0 rows
+  });
+
+  it("does NOT let a user mark lessons as completed", async () => {
+    await expect(
+      as(db, "authenticated", alice, (tx) =>
+        tx.query(
+          "insert into lesson_completions (user_id, lesson_id, xp_earned) values ($1, 'html-01-first-page', 10)",
+          [alice],
+        ),
+      ),
+    ).rejects.toThrow(/permission denied/);
+  });
+
+  it("lets the server (service role) record completions — but only once per lesson", async () => {
+    const insert = (tx: Parameters<Parameters<typeof as>[3]>[0]) =>
+      tx.query(
+        "insert into lesson_completions (user_id, lesson_id, xp_earned) values ($1, 'html-01-first-page', 10)",
+        [alice],
+      );
+    await as(db, "service_role", null, insert);
+    await expect(as(db, "service_role", null, insert)).rejects.toThrow(/duplicate key/);
+  });
+
+  it("lets a user read their own completions but not other people's", async () => {
+    const mine = await as(db, "authenticated", alice, async (tx) => {
+      return (await tx.query("select lesson_id from lesson_completions")).rows;
+    });
+    const bobs = await as(db, "authenticated", bob, async (tx) => {
+      return (await tx.query("select lesson_id from lesson_completions")).rows;
+    });
+    expect(mine).toEqual([{ lesson_id: "html-01-first-page" }]);
+    expect(bobs).toEqual([]);
+  });
+});
+
+describe("constraints", () => {
+  it("rejects invalid settings", async () => {
+    await expect(
+      db.query("update profiles set daily_goal_xp = 7 where id = $1", [alice]),
+    ).rejects.toThrow(/check constraint/);
+    await expect(
+      db.query("update profiles set locale = 'fr' where id = $1", [alice]),
+    ).rejects.toThrow(/check constraint/);
+  });
+
+  it("deletes a user's data when the account is deleted", async () => {
+    const temp = await signUp(db, "temp@example.com");
+    await db.query("delete from auth.users where id = $1", [temp]);
+    const { rows } = await db.query("select 1 from profiles where id = $1", [temp]);
+    expect(rows).toEqual([]);
+  });
+});

@@ -94,5 +94,43 @@
     "wrongValue": "{call} returned {actual}, but should return {expected}.",
     "passedCheck": "Passed",
     "failedCheck": "Not passed"
+  },
+  "Auth": {
+    "loginTitle": "Welcome back!",
+    "loginSubtitle": "Log in to keep your streak going.",
+    "signupTitle": "Start your streak",
+    "signupSubtitle": "It's free and takes 30 seconds.",
+    "displayName": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "login": "Log in",
+    "signup": "Sign up",
+    "createAccount": "Create account",
+    "logout": "Log out",
+    "dashboard": "Dashboard",
+    "noAccount": "New here?",
+    "haveAccount": "Already have an account?",
+    "submitting": "Please wait…",
+    "checkEmailTitle": "Check your email 📬",
+    "checkEmailText": "We sent a link to {email}. Click it to finish signing up.",
+    "errors": {
+      "emailInvalid": "Enter a valid email address.",
+      "passwordTooShort": "Your password needs at least 8 characters.",
+      "passwordTooLong": "Your password can be at most 72 characters.",
+      "nameRequired": "Enter your name (up to 40 characters).",
+      "invalidCredentials": "That email and password don't match.",
+      "emailTaken": "There's already an account with this email.",
+      "rateLimit": "Too many attempts. Please wait a minute and try again.",
+      "notConfigured": "Login isn't set up yet: the Supabase keys are missing (see the README).",
+      "generic": "Something went wrong. Please try again.",
+      "callback": "That link is invalid or has expired. Please log in."
+    }
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "greeting": "Hi, {name}! 👋",
+    "comingSoon": "Your level, XP and streak will appear here soon.",
+    "startLearning": "Start learning"
   }
 }

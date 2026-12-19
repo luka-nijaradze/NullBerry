@@ -11,6 +11,9 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
+Lessons work without any setup. For sign-up, log-in and saved progress, follow
+[docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md) and add your keys to `.env.local`.
+
 ## Scripts
 
 | Command             | What it does               |
