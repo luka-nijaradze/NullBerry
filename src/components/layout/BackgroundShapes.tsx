@@ -21,7 +21,7 @@ export function BackgroundShapes() {
       </Shape>
 
       {/* Blue { } sticker, top right */}
-      <Shape className="top-24 -right-6 hidden w-36 -rotate-12 md:block lg:w-44">
+      <Shape className="top-24 -right-6 hidden w-44 -rotate-12 xl:block">
         <svg viewBox="0 0 160 120">
           <rect x="8" y="14" width="144" height="98" rx="26" fill="#1a7ed4" />
           <rect x="8" y="6" width="144" height="98" rx="26" fill="#3ba7ff" />
