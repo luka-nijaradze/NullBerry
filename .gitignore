@@ -43,3 +43,18 @@ next-env.d.ts
 # but keep the example env file, it documents which variables are needed
 !.env.example
 supabase/.temp/
+
+# secrets and private config: never commit these
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials*.json
+service-account*.json
+*secret*
+!src/**/*secret*
+render.yaml
+supabase/.temp/
+supabase/.branches/
+.claude/settings.local.json

@@ -36,7 +36,7 @@ describe("sign-up trigger", () => {
   });
 
   it("uses the name Google sends for Google sign-ups", async () => {
-    const id = await signUp(db, "carol.g@gmail.com", { full_name: "Carol Gray", name: "Carol" });
+    const id = await signUp(db, "carol@example.com", { full_name: "Carol Gray", name: "Carol" });
     const { rows } = await db.query("select display_name from profiles where id = $1", [id]);
     expect(rows[0]).toEqual({ display_name: "Carol Gray" });
   });
