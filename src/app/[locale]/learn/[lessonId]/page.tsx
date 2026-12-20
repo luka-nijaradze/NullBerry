@@ -71,8 +71,17 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
   const sectionTotal = getLessonsBySection(lesson.section).length;
   const { exercise } = lesson;
 
+  const taskCard = (
+    <div className="border-sun-400 bg-sun-100 rounded-2xl border-2 p-4">
+      <h2 className="text-sun-600 mb-1 text-sm font-black tracking-wide uppercase">
+        🎯 {t("task")}
+      </h2>
+      <LessonMarkdown>{localize(exercise.instructions, locale)}</LessonMarkdown>
+    </div>
+  );
+
   const content = (
-    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-5 py-8">
+    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 py-6 sm:gap-6 sm:px-5 sm:py-8">
       {progress && <LessonStatsBar loadout={progress.loadout} />}
 
       {/* Title row */}
@@ -87,7 +96,7 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
           </span>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-3xl font-black sm:text-4xl">{localize(lesson.title, locale)}</h1>
+          <h1 className="text-2xl font-black sm:text-4xl">{localize(lesson.title, locale)}</h1>
           <Badge tone="sun" className="text-base">
             ⭐ {t("xp", { xp: lesson.xp })}
           </Badge>
@@ -97,32 +106,32 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
       {/* Explanation (left) and workspace (right). Stacked on phones. */}
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* The explanation can't be copied: learners type the code themselves. */}
-        <article className="border-line rounded-3xl border-2 bg-white p-6 shadow-[0_6px_0_var(--color-line)]">
+        <article className="border-line rounded-3xl border-2 bg-white p-5 shadow-[0_6px_0_var(--color-line)] sm:p-6">
           <NoCopy className="flex flex-col gap-4">
             <LessonMarkdown>{localize(lesson.body, locale)}</LessonMarkdown>
             {progress && <LessonBuddy outfit={progress.loadout} />}
-            <div className="border-sun-400 bg-sun-100 rounded-2xl border-2 p-4">
-              <h2 className="text-sun-600 mb-1 text-sm font-black tracking-wide uppercase">
-                🎯 {t("task")}
-              </h2>
-              <LessonMarkdown>{localize(exercise.instructions, locale)}</LessonMarkdown>
-            </div>
+            {/* On phones the task sits right above the editor instead (below). */}
+            <div className="hidden lg:block">{taskCard}</div>
           </NoCopy>
         </article>
 
-        {/* `key` resets the editor state when moving to another lesson. */}
-        <LessonWorkspace
-          key={lesson.id}
-          lessonId={lesson.id}
-          exercise={{
-            language: exercise.language,
-            starterCode: exercise.starterCode,
-            html: exercise.html,
-            checks: exercise.checks,
-          }}
-          xp={lesson.xp}
-          nextLessonId={next?.id}
-        />
+        <div className="flex flex-col gap-4">
+          <NoCopy className="lg:hidden">{taskCard}</NoCopy>
+
+          {/* `key` resets the editor state when moving to another lesson. */}
+          <LessonWorkspace
+            key={lesson.id}
+            lessonId={lesson.id}
+            exercise={{
+              language: exercise.language,
+              starterCode: exercise.starterCode,
+              html: exercise.html,
+              checks: exercise.checks,
+            }}
+            xp={lesson.xp}
+            nextLessonId={next?.id}
+          />
+        </div>
       </div>
 
       {/* Previous / next */}

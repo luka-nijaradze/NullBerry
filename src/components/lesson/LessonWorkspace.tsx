@@ -119,7 +119,9 @@ export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: Lesson
             onClick={() => handleCodeChange(exercise.starterCode)}
             disabled={code === exercise.starterCode}
           >
-            ↺ {t("reset")}
+            {/* Just the icon on phones, so the header stays on one line */}
+            <span aria-hidden>↺</span>
+            <span className="sr-only sm:not-sr-only">{t("reset")}</span>
           </Button>
         }
       >
@@ -180,8 +182,10 @@ function Panel({
 }) {
   return (
     <section className="border-line overflow-hidden rounded-3xl border-2 bg-white shadow-[0_6px_0_var(--color-line)]">
-      <header className="border-line bg-cream flex h-12 items-center justify-between border-b-2 px-4">
-        <h2 className="text-ink-soft text-sm font-black tracking-wide uppercase">{title}</h2>
+      <header className="border-line bg-cream flex min-h-12 items-center justify-between gap-3 border-b-2 px-4 py-1.5">
+        <h2 className="text-ink-soft min-w-0 truncate text-sm font-black tracking-wide uppercase">
+          {title}
+        </h2>
         {action}
       </header>
       {children}
