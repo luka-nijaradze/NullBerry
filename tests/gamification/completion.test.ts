@@ -13,7 +13,7 @@ const base: CompletionInput = {
 };
 
 describe("applyLessonCompletion", () => {
-  it("awards XP, extends the streak and levels up", () => {
+  it("awards XP and coins, extends the streak and levels up", () => {
     expect(applyLessonCompletion(base)).toEqual({
       xpAwarded: 20,
       totalXp: 50,
@@ -22,6 +22,8 @@ describe("applyLessonCompletion", () => {
       level: 2,
       leveledUp: true, // 50 XP is the level 2 threshold
       dailyGoalJustMet: true,
+      // lesson 5 + daily goal 10 + 3-day streak milestone 10 + one level 10
+      coins: { lesson: 5, dailyGoal: 10, streak: 10, levelUp: 10, total: 35 },
     });
   });
 
@@ -40,6 +42,7 @@ describe("applyLessonCompletion", () => {
       level: 1,
       leveledUp: false,
       dailyGoalJustMet: false,
+      coins: { lesson: 0, dailyGoal: 0, streak: 0, levelUp: 0, total: 0 },
     });
   });
 

@@ -142,3 +142,84 @@ describe("constraints", () => {
     expect(rows).toEqual([]);
   });
 });
+
+describe("coins", () => {
+  it("starts new learners at 0 coins", async () => {
+    const { rows } = await db.query("select coins from profiles where id = $1", [bob]);
+    expect(rows[0]).toEqual({ coins: 0 });
+  });
+
+  it("does NOT let a user give themselves coins", async () => {
+    await expect(
+      as(db, "authenticated", alice, (tx) =>
+        tx.query("update profiles set coins = 99999 where id = $1", [alice]),
+      ),
+    ).rejects.toThrow(/permission denied/);
+    await expect(
+      as(db, "authenticated", alice, (tx) =>
+        tx.query("select public.award_coins($1, 1000)", [alice]),
+      ),
+    ).rejects.toThrow(/permission denied/);
+  });
+
+  it("does NOT let a user record a purchase or call the shop function", async () => {
+    await expect(
+      as(db, "authenticated", alice, (tx) =>
+        tx.query(
+          "insert into cosmetic_purchases (user_id, item_id, price) values ($1, 'hat-crown', 0)",
+          [alice],
+        ),
+      ),
+    ).rejects.toThrow(/permission denied/);
+    await expect(
+      as(db, "authenticated", alice, (tx) =>
+        tx.query("select public.purchase_cosmetic($1, 'hat-crown', 0)", [alice]),
+      ),
+    ).rejects.toThrow(/permission denied/);
+  });
+
+  it("lets the server award coins atomically", async () => {
+    const { rows } = await as(db, "service_role", null, (tx) =>
+      tx.query<{ balance: number }>("select public.award_coins($1, 30) as balance", [alice]),
+    );
+    expect(rows[0].balance).toBe(30);
+  });
+
+  it("charges for a purchase and records it", async () => {
+    const { rows } = await as(db, "service_role", null, (tx) =>
+      tx.query<{ balance: number }>(
+        "select public.purchase_cosmetic($1, 'hat-party', 15) as balance",
+        [alice],
+      ),
+    );
+    expect(rows[0].balance).toBe(15);
+    const mine = await as(db, "authenticated", alice, async (tx) => {
+      return (await tx.query("select item_id, price from cosmetic_purchases")).rows;
+    });
+    expect(mine).toEqual([{ item_id: "hat-party", price: 15 }]);
+    const bobs = await as(db, "authenticated", bob, async (tx) => {
+      return (await tx.query("select item_id from cosmetic_purchases")).rows;
+    });
+    expect(bobs).toEqual([]);
+  });
+
+  it("refuses a purchase without enough coins, and changes nothing", async () => {
+    await expect(
+      as(db, "service_role", null, (tx) =>
+        tx.query("select public.purchase_cosmetic($1, 'hat-crown', 45)", [alice]),
+      ),
+    ).rejects.toThrow(/not_enough_coins/);
+    const { rows } = await db.query("select coins from profiles where id = $1", [alice]);
+    expect(rows[0]).toEqual({ coins: 15 });
+  });
+
+  it("refuses buying the same item twice, and refunds the attempt", async () => {
+    await expect(
+      as(db, "service_role", null, (tx) =>
+        tx.query("select public.purchase_cosmetic($1, 'hat-party', 15)", [alice]),
+      ),
+    ).rejects.toThrow(/already_owned/);
+    const { rows } = await db.query("select coins from profiles where id = $1", [alice]);
+    expect(rows[0]).toEqual({ coins: 15 });
+  });
+});

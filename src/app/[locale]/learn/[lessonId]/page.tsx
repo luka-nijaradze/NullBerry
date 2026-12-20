@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { LessonBuddy } from "@/components/lesson/LessonBuddy";
 import { LessonMarkdown } from "@/components/lesson/LessonMarkdown";
+import { LessonSessionProvider, type LessonStats } from "@/components/lesson/LessonSession";
+import { LessonStatsBar } from "@/components/lesson/LessonStatsBar";
 import { LessonWorkspace } from "@/components/lesson/LessonWorkspace";
 import { Badge, buttonStyles } from "@/components/ui";
 import { isLocale } from "@/i18n/locales";
@@ -67,8 +70,10 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
   const sectionTotal = getLessonsBySection(lesson.section).length;
   const { exercise } = lesson;
 
-  return (
+  const content = (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-5 py-8">
+      {progress && <LessonStatsBar loadout={progress.loadout} />}
+
       {/* Title row */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -89,9 +94,10 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
       </div>
 
       {/* Explanation (left) and workspace (right). Stacked on phones. */}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <article className="border-line flex flex-col gap-4 rounded-3xl border-2 bg-white p-6 shadow-[0_6px_0_var(--color-line)]">
           <LessonMarkdown>{localize(lesson.body, locale)}</LessonMarkdown>
+          {progress && <LessonBuddy outfit={progress.loadout} />}
           <div className="border-sun-400 bg-sun-100 rounded-2xl border-2 p-4">
             <h2 className="text-sun-600 mb-1 text-sm font-black tracking-wide uppercase">
               🎯 {t("task")}
@@ -132,6 +138,18 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
       </nav>
     </main>
   );
+
+  if (!progress) return content;
+  // Shared by the stats bar, Nully and the workspace, so a passed check updates them together.
+  const initialStats: LessonStats = {
+    totalXp: progress.profile.total_xp,
+    streak: progress.streak,
+    activeToday: progress.activeToday,
+    xpToday: progress.dailyGoal.earned,
+    dailyGoalXp: progress.dailyGoal.goal,
+    coins: progress.coins,
+  };
+  return <LessonSessionProvider initial={initialStats}>{content}</LessonSessionProvider>;
 }
 
 /** Grey placeholder blocks shown for a moment while a lesson loads. */

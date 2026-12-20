@@ -58,6 +58,8 @@ async function WardrobeContent({ params }: Pick<PageProps<"/[locale]/wardrobe">,
       <WardrobeClient
         displayName={progress.profile.display_name}
         level={progress.level.level}
+        coins={progress.coins}
+        ownedIds={[...progress.owned]}
         initialLoadout={progress.loadout}
       />
     </>

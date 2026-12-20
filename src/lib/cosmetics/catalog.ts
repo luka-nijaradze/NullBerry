@@ -1,7 +1,10 @@
 import type { LocalizedText } from "@/lib/content/schema";
 
 /**
- * Cosmetics: decorations learners unlock by levelling up.
+ * Cosmetics: decorations for Nully and the profile card.
+ *
+ * Each item appears in the wardrobe shop at its level and is then bought with coins
+ * (earned by learning, see gamification/coins.ts). Level-1 items are free and owned by everyone.
  *
  * Two groups:
  *   - Nully (the mascot / "your character"): hat, eyewear, skin
@@ -9,7 +12,8 @@ import type { LocalizedText } from "@/lib/content/schema";
  *
  * Everything here is plain data + pure functions, so it's easy to test and the server and
  * browser agree on the rules. The server is the one that enforces them (see actions.ts):
- * a learner can only equip an item if their level, calculated from XP, unlocks it.
+ * a learner can only buy an item their level unlocks, with coins they have, and only
+ * equip items they own.
  */
 
 export const SLOTS = ["hat", "eyewear", "skin", "frame", "banner", "title"] as const;
@@ -31,7 +35,7 @@ export type SkinPalette = {
 export type Cosmetic = {
   id: string;
   slot: Slot;
-  /** The level that unlocks it. Level 1 items are owned from the start. */
+  /** The level that puts it in the shop. Level 1 items are free and owned from the start. */
   level: number;
   name: LocalizedText;
   /** Skins only: the mascot's colours. */
@@ -355,6 +359,38 @@ export function isUnlocked(item: Cosmetic, level: number): boolean {
   return level >= item.level;
 }
 
+/** Coins it costs in the shop: rarer (higher-level) items cost more. Level-1 items are free. */
+export function priceOf(item: Cosmetic): number {
+  return item.level <= 1 ? 0 : 5 * (item.level + 1);
+}
+
+/** The ids a learner owns: what they bought, plus every free item. */
+export type Owned = ReadonlySet<string>;
+
+export function isOwned(item: Cosmetic, owned: Owned): boolean {
+  return priceOf(item) === 0 || owned.has(item.id);
+}
+
+export type BuyCheck =
+  | { ok: true; price: number }
+  | { ok: false; reason: "unknown" | "owned" | "locked" | "notEnoughCoins" };
+
+/** Can someone at `level` with `coins` buy `itemId`? The server runs this before charging. */
+export function checkPurchase(
+  itemId: string,
+  level: number,
+  owned: Owned,
+  coins: number,
+): BuyCheck {
+  const item = byId.get(itemId);
+  if (!item) return { ok: false, reason: "unknown" };
+  if (isOwned(item, owned)) return { ok: false, reason: "owned" };
+  if (!isUnlocked(item, level)) return { ok: false, reason: "locked" };
+  const price = priceOf(item);
+  if (coins < price) return { ok: false, reason: "notEnoughCoins" };
+  return { ok: true, price };
+}
+
 /** Items that became available when going from `levelBefore` to `levelAfter` (for the level-up screen). */
 export function unlocksBetween(levelBefore: number, levelAfter: number): Cosmetic[] {
   return COSMETICS.filter((item) => item.level > levelBefore && item.level <= levelAfter);
@@ -366,18 +402,20 @@ export function nextUnlockLevel(level: number): number | null {
   return upcoming.length > 0 ? Math.min(...upcoming) : null;
 }
 
-/** Can `itemId` go into `slot` for someone at `level`? */
-export function canEquip(slot: Slot, itemId: string, level: number): boolean {
+/** Can `itemId` go into `slot` for someone at `level` who owns `owned`? */
+export function canEquip(slot: Slot, itemId: string, level: number, owned: Owned): boolean {
   const item = byId.get(itemId);
-  return item !== undefined && item.slot === slot && isUnlocked(item, level);
+  return (
+    item !== undefined && item.slot === slot && isUnlocked(item, level) && isOwned(item, owned)
+  );
 }
 
 /**
  * Turns whatever is stored in the database into a safe, complete loadout.
- * Unknown ids, items in the wrong slot, or items the learner's level doesn't unlock
+ * Unknown ids, items in the wrong slot, or items the learner hasn't unlocked or doesn't own
  * (e.g. data edited by hand) fall back to the default for that slot.
  */
-export function resolveLoadout(stored: unknown, level: number): Loadout {
+export function resolveLoadout(stored: unknown, level: number, owned: Owned): Loadout {
   const raw = (typeof stored === "object" && stored !== null ? stored : {}) as Record<
     string,
     unknown
@@ -385,7 +423,7 @@ export function resolveLoadout(stored: unknown, level: number): Loadout {
   const loadout = { ...DEFAULT_LOADOUT };
   for (const slot of SLOTS) {
     const value = raw[slot];
-    if (typeof value === "string" && canEquip(slot, value, level)) loadout[slot] = value;
+    if (typeof value === "string" && canEquip(slot, value, level, owned)) loadout[slot] = value;
   }
   return loadout;
 }
