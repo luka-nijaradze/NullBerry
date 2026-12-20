@@ -1,7 +1,6 @@
 import { z } from "zod";
-import type { Locale } from "@/i18n/locales";
 import { rawLessons } from "../../../content/lessons";
-import { LessonSchema, SECTIONS, type Lesson, type LocalizedText, type Section } from "./schema";
+import { LessonSchema, SECTIONS, type Lesson, type Section } from "./schema";
 
 /**
  * Checks raw lesson data and returns it sorted (HTML → CSS → JS, then by order).
@@ -58,9 +57,4 @@ export function getAdjacentLessons(id: string): { previous?: Lesson; next?: Less
   const index = lessons.findIndex((lesson) => lesson.id === id);
   if (index === -1) return {};
   return { previous: lessons[index - 1], next: lessons[index + 1] };
-}
-
-/** Picks the right language out of a lesson's text. */
-export function localize(text: LocalizedText, locale: Locale): string {
-  return text[locale];
 }

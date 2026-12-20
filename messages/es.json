@@ -1,0 +1,228 @@
+{
+  "Metadata": {
+    "title": "Nullberry",
+    "description": "Aprende HTML, CSS y JavaScript con una lección corta al día."
+  },
+  "Header": {
+    "homeLink": "Inicio de Nullberry"
+  },
+  "LanguageSwitcher": {
+    "label": "Idioma"
+  },
+  "Home": {
+    "badge": "HTML · CSS · JavaScript",
+    "titleStart": "Aprende a crear sitios web,",
+    "titleHighlight": "una lección al día",
+    "subtitle": "Lecciones cortas, código real en tu navegador y un camino que se desbloquea a medida que avanzas. Mantén tu racha y sube de nivel.",
+    "ctaSignup": "Empieza gratis",
+    "ctaLogin": "Ya tengo una cuenta",
+    "ctaContinue": "Seguir aprendiendo",
+    "stats": {
+      "lessons": "{count} lecciones",
+      "courses": "{count} cursos",
+      "languages": "4 idiomas"
+    },
+    "preview": {
+      "start": "Empezar"
+    },
+    "demo": {
+      "streak": "Racha de {count} días",
+      "level": "Nivel {level}",
+      "dailyGoal": "Meta diaria"
+    },
+    "sectionsTitle": "Lo que aprenderás",
+    "sectionsSubtitle": "Tres unidades, desde tu primera página web hasta apps que piensan por sí mismas.",
+    "unit": "Unidad {number}",
+    "lessonCount": "{count, plural, =0 {Próximamente} one {# lección} other {# lecciones}}",
+    "moreLessons": "+ {count} lecciones más",
+    "howTitle": "Cómo funciona",
+    "steps": {
+      "learn": {
+        "title": "Lee una lección corta",
+        "text": "Dos minutos de explicación. Sin relleno."
+      },
+      "code": {
+        "title": "Escribe código real",
+        "text": "Escribe en el editor, mira cómo se actualiza la vista previa y recibe respuesta al instante."
+      },
+      "streak": {
+        "title": "Desbloquea el siguiente paso",
+        "text": "Cada lección que superas abre la siguiente en tu camino. ¡Gana XP y mantén tu racha!"
+      }
+    },
+    "rewardsTitle": "Sube de nivel y viste a tu estilo",
+    "rewardsText": "Cada nivel desbloquea algo nuevo para Nully, tu amigo arándano: sombreros, gafas, colores, además de marcos y títulos para tu perfil.",
+    "rewardLevel": "Nivel {level}",
+    "finalTitle": "Tu primera lección dura dos minutos",
+    "finalText": "Crea una cuenta, abre la primera burbuja de tu camino y escribe tu primera línea de HTML."
+  },
+  "Sections": {
+    "html": {
+      "name": "HTML",
+      "description": "La estructura de toda página web."
+    },
+    "css": {
+      "name": "CSS",
+      "description": "Colores, diseño y estilo."
+    },
+    "js": {
+      "name": "JavaScript",
+      "description": "Haz que las páginas piensen y reaccionen."
+    }
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "description": "Esta página no existe o se ha movido.",
+    "back": "Volver al inicio"
+  },
+  "Mascot": {
+    "label": "Nully el arándano, la mascota de Nullberry",
+    "poke": "¡Toca a Nully!"
+  },
+  "Lesson": {
+    "backToCourse": "Curso",
+    "lessonOf": "Lección {current} de {total}",
+    "xp": "+{xp} XP",
+    "task": "Tu tarea",
+    "editorLabel": "Editor de código",
+    "reset": "Restablecer código",
+    "previewTitle": "Vista previa",
+    "consoleTitle": "Consola",
+    "consoleEmpty": "Usa console.log() para ver la salida aquí.",
+    "livePreview": "Se actualiza mientras escribes",
+    "previous": "Anterior",
+    "next": "Siguiente lección",
+    "consoleTimeout": "⏱ Detenido: tu código se ejecutó durante más de 2 segundos."
+  },
+  "Checker": {
+    "check": "Comprobar respuesta",
+    "checking": "Comprobando…",
+    "passedTitle": "¡Lo lograste!",
+    "passedText": "Todas las comprobaciones superadas. +{xp} XP",
+    "failedTitle": "Todavía no",
+    "failedText": "{passed} de {total} comprobaciones superadas. Corrige las rojas e inténtalo de nuevo.",
+    "codeErrorTitle": "Tu código tiene un error",
+    "codeErrorText": "Corrígelo y vuelve a comprobar. Esto es lo que dijo JavaScript:",
+    "timeoutTitle": "Tu código tardó demasiado",
+    "timeoutText": "Se ejecutó durante más de 2 segundos, así que lo detuvimos. ¿Hay algún bucle que nunca termina?",
+    "errorTitle": "Algo salió mal",
+    "errorText": "No pudimos comprobar tu respuesta. Inténtalo de nuevo.",
+    "notFound": "No se encontró ninguna función llamada {name}.",
+    "threw": "{call} lanzó un error: {error}",
+    "wrongValue": "{call} devolvió {actual}, pero debería devolver {expected}.",
+    "passedCheck": "Superada",
+    "failedCheck": "No superada"
+  },
+  "Auth": {
+    "loginTitle": "¡Bienvenido de nuevo!",
+    "loginSubtitle": "Inicia sesión para mantener tu racha.",
+    "signupTitle": "Empieza tu racha",
+    "signupSubtitle": "Es gratis y tarda 30 segundos.",
+    "displayName": "Tu nombre",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordHint": "Al menos 8 caracteres",
+    "login": "Iniciar sesión",
+    "signup": "Registrarse",
+    "createAccount": "Crear cuenta",
+    "continueWithGoogle": "Continuar con Google",
+    "or": "o",
+    "logout": "Cerrar sesión",
+    "dashboard": "Panel",
+    "noAccount": "¿Eres nuevo?",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "submitting": "Un momento…",
+    "checkEmailTitle": "Revisa tu correo 📬",
+    "checkEmailText": "Enviamos un enlace a {email}. Haz clic en él para terminar el registro.",
+    "errors": {
+      "emailInvalid": "Introduce un correo electrónico válido.",
+      "passwordTooShort": "Tu contraseña necesita al menos 8 caracteres.",
+      "passwordTooLong": "Tu contraseña puede tener como máximo 72 caracteres.",
+      "nameRequired": "Introduce tu nombre (hasta 40 caracteres).",
+      "invalidCredentials": "El correo y la contraseña no coinciden.",
+      "emailTaken": "Ya existe una cuenta con este correo.",
+      "rateLimit": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+      "notConfigured": "El inicio de sesión aún no está configurado: faltan las claves de Supabase (consulta el README).",
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "callback": "Ese enlace no es válido o ha caducado. Inicia sesión."
+    }
+  },
+  "Dashboard": {
+    "title": "Panel",
+    "greeting": "¡Hola, {name}! 👋",
+    "startLearning": "Empezar a aprender",
+    "continue": "Seguir aprendiendo",
+    "loadError": "No pudimos cargar tu progreso. Actualiza la página.",
+    "level": "Nivel {level}",
+    "customize": "Personalizar",
+    "xpToNext": "XP para el nivel {level}",
+    "totalXp": "{xp} XP ganados en total",
+    "streakTitle": "Racha",
+    "streakSafe": "Racha a salvo por hoy. ¡Hasta mañana!",
+    "streakAtRisk": "¡Termina una lección hoy para mantener tu racha!",
+    "streakStart": "Termina una lección para empezar una racha.",
+    "goalTitle": "Meta diaria",
+    "goalProgress": "{earned} / {goal} XP hoy",
+    "courseComplete": "🎉 Terminaste todas las lecciones. ¡Increíble!",
+    "nextUnlockTitle": "Próximo desbloqueo",
+    "nextUnlockText": "Llega al nivel {level} para desbloquear:",
+    "allUnlocked": "Lo has desbloqueado todo. ¡Leyenda! 👑",
+    "lessonsTitle": "Lecciones",
+    "pathHint": "Termina una lección para desbloquear la siguiente."
+  },
+  "Sound": {
+    "turnOn": "Activar sonido",
+    "turnOff": "Desactivar sonido"
+  },
+  "Wardrobe": {
+    "title": "Armario",
+    "subtitle": "Viste a Nully y dale estilo a tu perfil. Sube de nivel para desbloquear más.",
+    "back": "Panel",
+    "level": "Nivel {level}",
+    "characterTitle": "Tu personaje",
+    "profileTitle": "Tu perfil",
+    "equip": "Equipar",
+    "equipped": "Equipado",
+    "unlocksAt": "Nivel {level}",
+    "loadError": "No pudimos cargar tu armario. Actualiza la página.",
+    "slots": {
+      "hat": "Sombreros",
+      "eyewear": "Gafas",
+      "skin": "Colores",
+      "frame": "Marcos de avatar",
+      "banner": "Banners",
+      "title": "Títulos"
+    },
+    "errors": {
+      "locked": "Ese objeto aún está bloqueado. ¡Sigue subiendo de nivel!",
+      "notSaved": "El guardado aún no está configurado en el servidor, así que tu elección no se guardó.",
+      "error": "Algo salió mal. Inténtalo de nuevo."
+    }
+  },
+  "Progress": {
+    "saving": "Guardando tu progreso…",
+    "earned": "+{xp} XP guardados · {total} XP en total",
+    "streak": "Racha de {days, plural, one {# día} other {# días}}",
+    "goalMet": "¡Meta diaria cumplida!",
+    "practice": "Ronda de práctica: ya completaste esta lección, así que no hay XP extra.",
+    "notSaved": "Todas las comprobaciones superadas (+{xp} XP), pero aún no se puede guardar el progreso: el servidor no está configurado del todo.",
+    "notSignedIn": "Inicia sesión para guardar tu progreso.",
+    "error": "Todas las comprobaciones superadas, pero no pudimos guardar tu progreso. Inténtalo de nuevo.",
+    "levelUp": "¡Subiste de nivel! Ahora eres nivel {level}",
+    "unlocked": "Nuevos objetos desbloqueados:",
+    "openWardrobe": "Abrir armario"
+  },
+  "Path": {
+    "unit": "Unidad {number}",
+    "lessonsDone": "{done} / {total} hechas",
+    "start": "Empezar",
+    "node": {
+      "done": "{title} (hecha)",
+      "current": "{title} (empieza aquí)",
+      "open": "{title}",
+      "locked": "{title} (bloqueada)"
+    },
+    "trophyEarned": "¡{section} completado!",
+    "trophyLocked": "Termina todas las lecciones de {section} para ganar este trofeo"
+  }
+}

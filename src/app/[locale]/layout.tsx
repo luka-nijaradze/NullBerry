@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   };
 }
 
-// The root layout: every page is inside /en/... or /ka/..., so <html lang> is always correct.
+// The root layout: every page is inside /en/..., /es/..., /ru/... or /ka/..., so <html lang> is always correct.
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();

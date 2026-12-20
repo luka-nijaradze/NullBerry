@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Flexbox basics",
-    "ka": "Flexbox-ის საფუძვლები"
+    "ka": "Flexbox-ის საფუძვლები",
+    "es": "Fundamentos de Flexbox",
+    "ru": "Основы Flexbox"
   },
   "body": {
     "en": "## Laying things out in a row\n\nNavigation bars, button groups, card rows, headers — Flexbox builds them all. Put `display: flex` on a **container**, and its direct children (**flex items**) line up:\n\n```css\n.toolbar {\n  display: flex;\n  gap: 12px;\n}\n```\n\nThat's it — the children now sit side by side, with `12px` between them.\n\n### Direction\n\n`flex-direction` sets the **main axis** — the direction items flow:\n\n- `row` (default) — left to right\n- `column` — top to bottom\n- `row-reverse` / `column-reverse` — the opposite way\n\n```css\n.sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n```\n\n### Why `gap` and not margins?\n\n`gap` adds space **only between** items — never before the first or after the last. With margins you'd have to remove the extra space on the last item. `gap` is cleaner, and it's what modern codebases use.\n\n> Remember: `display: flex` goes on the **parent**. The children are what get arranged.",
-    "ka": "## ელემენტების მწკრივად განლაგება\n\nნავიგაციის ზოლები, ღილაკების ჯგუფები, ბარათების მწკრივები, ჰედერები — ყველაფერს Flexbox აწყობს. დაუწერე `display: flex` **კონტეინერს**, და მისი პირდაპირი შვილები (**flex ელემენტები**) გაეწყობა:\n\n```css\n.toolbar {\n  display: flex;\n  gap: 12px;\n}\n```\n\nსულ ესაა — შვილები ახლა გვერდიგვერდ დგანან, მათ შორის `12px`-ით.\n\n### მიმართულება\n\n`flex-direction` აყენებს **მთავარ ღერძს** — მიმართულებას, რომლითაც ელემენტები ლაგდება:\n\n- `row` (ნაგულისხმევი) — მარცხნიდან მარჯვნივ\n- `column` — ზემოდან ქვემოთ\n- `row-reverse` / `column-reverse` — საპირისპირო მიმართულებით\n\n```css\n.sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n```\n\n### რატომ `gap` და არა margin?\n\n`gap` სივრცეს ამატებს **მხოლოდ ელემენტებს შორის** — არასდროს პირველის წინ ან ბოლოს შემდეგ. margin-ით ბოლო ელემენტზე ზედმეტი სივრცის მოშორება მოგიწევდა. `gap` უფრო სუფთაა და თანამედროვე პროექტები მას იყენებენ.\n\n> დაიმახსოვრე: `display: flex` იწერება **მშობელზე**. ლაგდება მისი შვილები."
+    "ka": "## ელემენტების მწკრივად განლაგება\n\nნავიგაციის ზოლები, ღილაკების ჯგუფები, ბარათების მწკრივები, ჰედერები — ყველაფერს Flexbox აწყობს. დაუწერე `display: flex` **კონტეინერს**, და მისი პირდაპირი შვილები (**flex ელემენტები**) გაეწყობა:\n\n```css\n.toolbar {\n  display: flex;\n  gap: 12px;\n}\n```\n\nსულ ესაა — შვილები ახლა გვერდიგვერდ დგანან, მათ შორის `12px`-ით.\n\n### მიმართულება\n\n`flex-direction` აყენებს **მთავარ ღერძს** — მიმართულებას, რომლითაც ელემენტები ლაგდება:\n\n- `row` (ნაგულისხმევი) — მარცხნიდან მარჯვნივ\n- `column` — ზემოდან ქვემოთ\n- `row-reverse` / `column-reverse` — საპირისპირო მიმართულებით\n\n```css\n.sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n```\n\n### რატომ `gap` და არა margin?\n\n`gap` სივრცეს ამატებს **მხოლოდ ელემენტებს შორის** — არასდროს პირველის წინ ან ბოლოს შემდეგ. margin-ით ბოლო ელემენტზე ზედმეტი სივრცის მოშორება მოგიწევდა. `gap` უფრო სუფთაა და თანამედროვე პროექტები მას იყენებენ.\n\n> დაიმახსოვრე: `display: flex` იწერება **მშობელზე**. ლაგდება მისი შვილები.",
+    "es": "## Colocar cosas en fila\n\nBarras de navegación, grupos de botones, filas de tarjetas, cabeceras: Flexbox los construye todos. Pon `display: flex` en un **contenedor** y sus hijos directos (**elementos flex**) se alinean:\n\n```css\n.toolbar {\n  display: flex;\n  gap: 12px;\n}\n```\n\nEso es todo: ahora los hijos quedan uno al lado del otro, con `12px` entre ellos.\n\n### Dirección\n\n`flex-direction` define el **eje principal**, la dirección en la que fluyen los elementos:\n\n- `row` (por defecto) — de izquierda a derecha\n- `column` — de arriba abajo\n- `row-reverse` / `column-reverse` — en sentido contrario\n\n```css\n.sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n```\n\n### ¿Por qué `gap` y no márgenes?\n\n`gap` añade espacio **solo entre** los elementos, nunca antes del primero ni después del último. Con márgenes tendrías que quitar el espacio sobrante del último. `gap` es más limpio, y es lo que usan los proyectos modernos.\n\n> Recuerda: `display: flex` va en el **padre**. Los hijos son los que se ordenan.",
+    "ru": "## Выстраиваем элементы в ряд\n\nПанели навигации, группы кнопок, ряды карточек, шапки — всё это строит Flexbox. Задай `display: flex` **контейнеру**, и его прямые потомки (**flex-элементы**) выстроятся в линию:\n\n```css\n.toolbar {\n  display: flex;\n  gap: 12px;\n}\n```\n\nВот и всё — теперь потомки стоят рядом с промежутком `12px`.\n\n### Направление\n\n`flex-direction` задаёт **главную ось** — направление, в котором идут элементы:\n\n- `row` (по умолчанию) — слева направо\n- `column` — сверху вниз\n- `row-reverse` / `column-reverse` — в обратную сторону\n\n```css\n.sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n```\n\n### Почему `gap`, а не margin?\n\n`gap` добавляет место **только между** элементами — никогда перед первым или после последнего. С margin пришлось бы убирать лишний отступ у последнего. `gap` чище, и именно его используют в современных проектах.\n\n> Запомни: `display: flex` задаётся **родителю**. Расставляются его потомки."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Make `.toolbar` a flex container with `gap: 12px`. Make `.sidebar` a flex container with `flex-direction: column` and `gap: 8px`.",
-      "ka": "`.toolbar` გახადე flex კონტეინერი `gap: 12px`-ით. `.sidebar` გახადე flex კონტეინერი `flex-direction: column`-ით და `gap: 8px`-ით."
+      "ka": "`.toolbar` გახადე flex კონტეინერი `gap: 12px`-ით. `.sidebar` გახადე flex კონტეინერი `flex-direction: column`-ით და `gap: 8px`-ით.",
+      "es": "Convierte `.toolbar` en un contenedor flex con `gap: 12px`. Convierte `.sidebar` en un contenedor flex con `flex-direction: column` y `gap: 8px`.",
+      "ru": "Сделай `.toolbar` flex-контейнером с `gap: 12px`. Сделай `.sidebar` flex-контейнером с `flex-direction: column` и `gap: 8px`."
     },
     "html": "<div class=\"toolbar\">\n  <button>Bold</button>\n  <button>Italic</button>\n  <button>Link</button>\n</div>\n<nav class=\"sidebar\">\n  <a href=\"#\">Dashboard</a>\n  <a href=\"#\">Lessons</a>\n  <a href=\"#\">Settings</a>\n</nav>\n",
     "starterCode": ".toolbar {\n\n}\n\n.sidebar {\n\n}\n",
@@ -28,7 +34,9 @@
         "value": "flex",
         "message": {
           "en": "Give `.toolbar` `display: flex`.",
-          "ka": "`.toolbar`-ს მიეცი `display: flex`."
+          "ka": "`.toolbar`-ს მიეცი `display: flex`.",
+          "es": "Dale a `.toolbar` `display: flex`.",
+          "ru": "Дай `.toolbar` `display: flex`."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "12px",
         "message": {
           "en": "Give `.toolbar` `gap: 12px`.",
-          "ka": "`.toolbar`-ს მიეცი `gap: 12px`."
+          "ka": "`.toolbar`-ს მიეცი `gap: 12px`.",
+          "es": "Dale a `.toolbar` `gap: 12px`.",
+          "ru": "Дай `.toolbar` `gap: 12px`."
         }
       },
       {
@@ -48,7 +58,9 @@
         "value": "flex",
         "message": {
           "en": "Give `.sidebar` `display: flex`.",
-          "ka": "`.sidebar`-ს მიეცი `display: flex`."
+          "ka": "`.sidebar`-ს მიეცი `display: flex`.",
+          "es": "Dale a `.sidebar` `display: flex`.",
+          "ru": "Дай `.sidebar` `display: flex`."
         }
       },
       {
@@ -58,7 +70,9 @@
         "value": "column",
         "message": {
           "en": "Give `.sidebar` `flex-direction: column`.",
-          "ka": "`.sidebar`-ს მიეცი `flex-direction: column`."
+          "ka": "`.sidebar`-ს მიეცი `flex-direction: column`.",
+          "es": "Dale a `.sidebar` `flex-direction: column`.",
+          "ru": "Дай `.sidebar` `flex-direction: column`."
         }
       },
       {
@@ -68,7 +82,9 @@
         "value": "8px",
         "message": {
           "en": "Give `.sidebar` `gap: 8px`.",
-          "ka": "`.sidebar`-ს მიეცი `gap: 8px`."
+          "ka": "`.sidebar`-ს მიეცი `gap: 8px`.",
+          "es": "Dale a `.sidebar` `gap: 8px`.",
+          "ru": "Дай `.sidebar` `gap: 8px`."
         }
       }
     ]

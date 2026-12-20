@@ -6,6 +6,7 @@ import { buttonStyles, Confetti } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { CheckOutcome, CheckResult } from "@/lib/checker/types";
 import { cn } from "@/lib/cn";
+import { localize } from "@/lib/content/schema";
 import { getCosmetic } from "@/lib/cosmetics/catalog";
 import type { CompleteLessonResult } from "@/lib/progress/actions";
 import { InlineCode } from "./InlineCode";
@@ -117,7 +118,7 @@ function SavedLine({ saved, xp }: { saved?: CompleteLessonResult | "saving" | nu
 /** Shown inside the success box when this lesson pushed the learner to a new level. */
 function LevelUp({ level, unlocked }: { level: number; unlocked: string[] }) {
   const t = useTranslations("Progress");
-  const locale = useLocale() as "en" | "ka";
+  const locale = useLocale();
   const items = unlocked.map(getCosmetic).filter((item) => item !== undefined);
   return (
     <div className="animate-pop border-sun-400 bg-sun-100 mt-4 rounded-2xl border-2 p-4">
@@ -128,7 +129,7 @@ function LevelUp({ level, unlocked }: { level: number; unlocked: string[] }) {
           <ul className="mt-2 flex flex-wrap gap-2">
             {items.map((item) => (
               <li key={item.id} className="rounded-full bg-white px-3 py-1 text-sm font-extrabold">
-                🎁 {item.name[locale]}
+                🎁 {localize(item.name, locale)}
               </li>
             ))}
           </ul>
@@ -162,7 +163,7 @@ function ResultRow({ result }: { result: CheckResult }) {
       </span>
       <div className="flex flex-col gap-1">
         <span className="font-bold">
-          <InlineCode text={result.message[locale as "en" | "ka"]} />
+          <InlineCode text={localize(result.message, locale)} />
         </span>
         {!result.passed && detail && (
           <span className="text-ink-soft font-mono text-sm">

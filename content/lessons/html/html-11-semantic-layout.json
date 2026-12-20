@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Semantic page layout",
-    "ka": "სემანტიკური განლაგება"
+    "ka": "სემანტიკური განლაგება",
+    "es": "Estructura semántica de la página",
+    "ru": "Семантическая разметка страницы"
   },
   "body": {
     "en": "## Tags that describe the page\n\nAlmost every website has the same big regions. HTML has a tag for each:\n\n```html\n<header>\n  <h1>Nullberry</h1>\n  <nav>\n    <a href=\"/\">Home</a>\n    <a href=\"/courses\">Courses</a>\n    <a href=\"/pricing\">Pricing</a>\n  </nav>\n</header>\n\n<main>\n  <h2>Learn to code, one day at a time</h2>\n</main>\n\n<footer>\n  <p>© 2026 Nullberry</p>\n</footer>\n```\n\n- `<header>` — the top of the page: logo, site name, often the navigation\n- `<nav>` — a block of **main navigation** links\n- `<main>` — the unique content of *this* page (only **one** per page)\n- `<footer>` — the bottom: copyright, contact, secondary links\n\n### Why not just `<div>`s?\n\nA page made only of `<div>`s looks identical — but it's meaningless to machines. With semantic tags:\n\n- screen-reader users can jump straight to `<main>` or `<nav>`,\n- search engines know which part is the real content,\n- your teammates can read the code faster.\n\nThis is called **semantic HTML**, and interviewers love to ask about it.",
-    "ka": "## თეგები, რომლებიც გვერდს აღწერს\n\nთითქმის ყველა ვებსაიტს ერთნაირი დიდი რეგიონები აქვს. HTML-ს თითოეულისთვის აქვს თეგი:\n\n```html\n<header>\n  <h1>Nullberry</h1>\n  <nav>\n    <a href=\"/\">მთავარი</a>\n    <a href=\"/courses\">კურსები</a>\n    <a href=\"/pricing\">ფასები</a>\n  </nav>\n</header>\n\n<main>\n  <h2>ისწავლე პროგრამირება, დღეში ერთი გაკვეთილით</h2>\n</main>\n\n<footer>\n  <p>© 2026 Nullberry</p>\n</footer>\n```\n\n- `<header>` — გვერდის ზედა ნაწილი: ლოგო, საიტის სახელი, ხშირად ნავიგაცია\n- `<nav>` — **მთავარი ნავიგაციის** ბმულების ბლოკი\n- `<main>` — *ამ* გვერდის უნიკალური შინაარსი (თითო გვერდზე მხოლოდ **ერთი**)\n- `<footer>` — ქვედა ნაწილი: საავტორო უფლებები, კონტაქტი, დამატებითი ბმულები\n\n### რატომ არა უბრალოდ `<div>`-ები?\n\nმხოლოდ `<div>`-ებისგან აწყობილი გვერდი ზუსტად ისე გამოიყურება — მაგრამ მანქანებისთვის უაზროა. სემანტიკური თეგებით:\n\n- ეკრანის წამკითხველის მომხმარებლებს შეუძლიათ პირდაპირ `<main>`-ზე ან `<nav>`-ზე გადავიდნენ,\n- საძიებო სისტემებმა იციან, რომელი ნაწილია ნამდვილი შინაარსი,\n- შენი თანაგუნდელები კოდს უფრო სწრაფად კითხულობენ.\n\nამას ჰქვია **სემანტიკური HTML**, და გასაუბრებებზე ამაზე ხშირად კითხულობენ."
+    "ka": "## თეგები, რომლებიც გვერდს აღწერს\n\nთითქმის ყველა ვებსაიტს ერთნაირი დიდი რეგიონები აქვს. HTML-ს თითოეულისთვის აქვს თეგი:\n\n```html\n<header>\n  <h1>Nullberry</h1>\n  <nav>\n    <a href=\"/\">მთავარი</a>\n    <a href=\"/courses\">კურსები</a>\n    <a href=\"/pricing\">ფასები</a>\n  </nav>\n</header>\n\n<main>\n  <h2>ისწავლე პროგრამირება, დღეში ერთი გაკვეთილით</h2>\n</main>\n\n<footer>\n  <p>© 2026 Nullberry</p>\n</footer>\n```\n\n- `<header>` — გვერდის ზედა ნაწილი: ლოგო, საიტის სახელი, ხშირად ნავიგაცია\n- `<nav>` — **მთავარი ნავიგაციის** ბმულების ბლოკი\n- `<main>` — *ამ* გვერდის უნიკალური შინაარსი (თითო გვერდზე მხოლოდ **ერთი**)\n- `<footer>` — ქვედა ნაწილი: საავტორო უფლებები, კონტაქტი, დამატებითი ბმულები\n\n### რატომ არა უბრალოდ `<div>`-ები?\n\nმხოლოდ `<div>`-ებისგან აწყობილი გვერდი ზუსტად ისე გამოიყურება — მაგრამ მანქანებისთვის უაზროა. სემანტიკური თეგებით:\n\n- ეკრანის წამკითხველის მომხმარებლებს შეუძლიათ პირდაპირ `<main>`-ზე ან `<nav>`-ზე გადავიდნენ,\n- საძიებო სისტემებმა იციან, რომელი ნაწილია ნამდვილი შინაარსი,\n- შენი თანაგუნდელები კოდს უფრო სწრაფად კითხულობენ.\n\nამას ჰქვია **სემანტიკური HTML**, და გასაუბრებებზე ამაზე ხშირად კითხულობენ.",
+    "es": "## Etiquetas que describen la página\n\nCasi todos los sitios web tienen las mismas grandes zonas. HTML tiene una etiqueta para cada una:\n\n```html\n<header>\n  <h1>Nullberry</h1>\n  <nav>\n    <a href=\"/\">Inicio</a>\n    <a href=\"/courses\">Cursos</a>\n    <a href=\"/pricing\">Precios</a>\n  </nav>\n</header>\n\n<main>\n  <h2>Aprende a programar, día a día</h2>\n</main>\n\n<footer>\n  <p>© 2026 Nullberry</p>\n</footer>\n```\n\n- `<header>` — la parte superior de la página: logo, nombre del sitio y a menudo la navegación\n- `<nav>` — un bloque de enlaces de **navegación principal**\n- `<main>` — el contenido único de *esta* página (solo **uno** por página)\n- `<footer>` — la parte inferior: copyright, contacto, enlaces secundarios\n\n### ¿Por qué no usar solo `<div>`?\n\nUna página hecha solo de `<div>` se ve igual, pero no significa nada para las máquinas. Con etiquetas semánticas:\n\n- quienes usan lectores de pantalla pueden saltar directamente a `<main>` o `<nav>`,\n- los buscadores saben qué parte es el contenido real,\n- tus compañeros leen el código más rápido.\n\nEsto se llama **HTML semántico**, y en las entrevistas les encanta preguntarlo.",
+    "ru": "## Теги, которые описывают страницу\n\nПочти у каждого сайта одни и те же крупные области. Для каждой в HTML есть свой тег:\n\n```html\n<header>\n  <h1>Nullberry</h1>\n  <nav>\n    <a href=\"/\">Главная</a>\n    <a href=\"/courses\">Курсы</a>\n    <a href=\"/pricing\">Цены</a>\n  </nav>\n</header>\n\n<main>\n  <h2>Учись программировать день за днём</h2>\n</main>\n\n<footer>\n  <p>© 2026 Nullberry</p>\n</footer>\n```\n\n- `<header>` — верх страницы: логотип, название сайта, часто навигация\n- `<nav>` — блок ссылок **основной навигации**\n- `<main>` — уникальное содержимое *этой* страницы (только **один** на страницу)\n- `<footer>` — низ страницы: копирайт, контакты, второстепенные ссылки\n\n### Почему не просто `<div>`?\n\nСтраница только из `<div>` выглядит так же, но для машин она бессмысленна. С семантическими тегами:\n\n- пользователи программ чтения с экрана могут сразу перейти к `<main>` или `<nav>`,\n- поисковики знают, где настоящее содержимое,\n- коллеги быстрее читают твой код.\n\nЭто называется **семантический HTML**, и о нём очень любят спрашивать на собеседованиях."
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Build the page skeleton: a `<header>` containing a `<nav>` with **3** links, then a `<main>` with an `<h2>`, then a `<footer>`.",
-      "ka": "ააწყე გვერდის ჩონჩხი: `<header>`, რომელშიც არის `<nav>` **3** ბმულით, შემდეგ `<main>` `<h2>`-ით, შემდეგ `<footer>`."
+      "ka": "ააწყე გვერდის ჩონჩხი: `<header>`, რომელშიც არის `<nav>` **3** ბმულით, შემდეგ `<main>` `<h2>`-ით, შემდეგ `<footer>`.",
+      "es": "Construye el esqueleto de la página: un `<header>` que contenga un `<nav>` con **3** enlaces, luego un `<main>` con un `<h2>` y después un `<footer>`.",
+      "ru": "Собери каркас страницы: `<header>` с `<nav>` из **3** ссылок, затем `<main>` с `<h2>`, затем `<footer>`."
     },
     "starterCode": "<!-- header with nav -->\n\n<!-- main -->\n\n<!-- footer -->\n",
     "solution": "<header>\n  <nav>\n    <a href=\"/\">Home</a>\n    <a href=\"/courses\">Courses</a>\n    <a href=\"/pricing\">Pricing</a>\n  </nav>\n</header>\n\n<main>\n  <h2>Learn to code, one day at a time</h2>\n</main>\n\n<footer>\n  <p>© 2026 Nullberry</p>\n</footer>\n",
@@ -26,7 +32,9 @@
         "count": 3,
         "message": {
           "en": "Put a `<nav>` with 3 links inside the `<header>`.",
-          "ka": "`<header>`-ში ჩასვი `<nav>` 3 ბმულით."
+          "ka": "`<header>`-ში ჩასვი `<nav>` 3 ბმულით.",
+          "es": "Pon un `<nav>` con 3 enlaces dentro del `<header>`.",
+          "ru": "Помести `<nav>` с 3 ссылками внутрь `<header>`."
         }
       },
       {
@@ -35,7 +43,9 @@
         "count": 1,
         "message": {
           "en": "Add exactly one `<main>`.",
-          "ka": "დაამატე ზუსტად ერთი `<main>`."
+          "ka": "დაამატე ზუსტად ერთი `<main>`.",
+          "es": "Añade exactamente un `<main>`.",
+          "ru": "Добавь ровно один `<main>`."
         }
       },
       {
@@ -43,7 +53,9 @@
         "selector": "main h2",
         "message": {
           "en": "Add an `<h2>` inside `<main>`.",
-          "ka": "`<main>`-ში დაამატე `<h2>`."
+          "ka": "`<main>`-ში დაამატე `<h2>`.",
+          "es": "Añade un `<h2>` dentro de `<main>`.",
+          "ru": "Добавь `<h2>` внутрь `<main>`."
         }
       },
       {
@@ -51,7 +63,9 @@
         "selector": "footer",
         "message": {
           "en": "Add a `<footer>`.",
-          "ka": "დაამატე `<footer>`."
+          "ka": "დაამატე `<footer>`.",
+          "es": "Añade un `<footer>`.",
+          "ru": "Добавь `<footer>`."
         }
       }
     ]

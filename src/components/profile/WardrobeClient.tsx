@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useOptimistic, useState, useTransition } from "react";
 import { cn } from "@/lib/cn";
+import { localize } from "@/lib/content/schema";
 import {
   CHARACTER_SLOTS,
   getCosmeticsBySlot,
@@ -28,7 +29,7 @@ type WardrobeClientProps = {
  */
 export function WardrobeClient({ displayName, level, initialLoadout }: WardrobeClientProps) {
   const t = useTranslations("Wardrobe");
-  const locale = useLocale() as "en" | "ka";
+  const locale = useLocale();
   const [loadout, setOptimisticLoadout] = useOptimistic(
     initialLoadout,
     (current: Loadout, change: { slot: Slot; itemId: string }) => ({
@@ -79,7 +80,7 @@ export function WardrobeClient({ displayName, level, initialLoadout }: WardrobeC
                   )}
                 >
                   <CosmeticThumb item={item} locale={locale} dimmed={!unlocked} />
-                  <span className="text-sm font-bold">{item.name[locale]}</span>
+                  <span className="text-sm font-bold">{localize(item.name, locale)}</span>
                   <span
                     className={cn(
                       "rounded-full px-2 py-0.5 text-xs font-extrabold",

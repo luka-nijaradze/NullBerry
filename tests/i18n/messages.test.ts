@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import en from "../../messages/en.json";
+import es from "../../messages/es.json";
 import ka from "../../messages/ka.json";
+import ru from "../../messages/ru.json";
 import { isLocale } from "@/i18n/locales";
 import { SECTIONS } from "@/lib/content/schema";
 
@@ -18,22 +20,32 @@ const placeholders = (message: string) =>
   [...message.matchAll(/\{\s*(\w+)\s*[,}]/g)].map((m) => m[1]).sort();
 
 const enEntries = new Map(flatten(en));
-const kaEntries = new Map(flatten(ka));
+const translations = { ka, es, ru };
 
 describe("translation files", () => {
-  it("have exactly the same keys in English and Georgian", () => {
-    expect([...kaEntries.keys()].sort()).toEqual([...enEntries.keys()].sort());
+  describe.each(Object.entries(translations))("%s", (_, messages) => {
+    const entries = new Map(flatten(messages));
+
+    it("has exactly the same keys as English", () => {
+      expect([...entries.keys()].sort()).toEqual([...enEntries.keys()].sort());
+    });
+
+    it("has no empty messages", () => {
+      for (const [key, value] of entries) {
+        expect(value.trim(), key).not.toBe("");
+      }
+    });
+
+    it("uses the same placeholders as English", () => {
+      for (const [key, enMessage] of enEntries) {
+        expect(placeholders(entries.get(key) ?? ""), key).toEqual(placeholders(enMessage));
+      }
+    });
   });
 
-  it("have no empty messages", () => {
-    for (const [key, value] of [...enEntries, ...kaEntries]) {
+  it("has no empty English messages", () => {
+    for (const [key, value] of enEntries) {
       expect(value.trim(), key).not.toBe("");
-    }
-  });
-
-  it("use the same placeholders in both languages", () => {
-    for (const [key, enMessage] of enEntries) {
-      expect(placeholders(kaEntries.get(key) ?? ""), key).toEqual(placeholders(enMessage));
     }
   });
 
@@ -49,6 +61,8 @@ describe("isLocale", () => {
   it("accepts supported locales only", () => {
     expect(isLocale("en")).toBe(true);
     expect(isLocale("ka")).toBe(true);
+    expect(isLocale("es")).toBe(true);
+    expect(isLocale("ru")).toBe(true);
     expect(isLocale("fr")).toBe(false);
     expect(isLocale(undefined)).toBe(false);
   });

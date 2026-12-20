@@ -3,16 +3,25 @@
   "section": "js",
   "order": 1,
   "xp": 20,
-  "title": { "en": "Functions", "ka": "ფუნქციები" },
+  "title": {
+    "en": "Functions",
+    "ka": "ფუნქციები",
+    "es": "Funciones",
+    "ru": "Функции"
+  },
   "body": {
     "en": "## What is a function?\n\nA function is a named block of code you can run again and again. It takes **parameters** and gives back a result with `return`:\n\n```js\nfunction double(n) {\n  return n * 2;\n}\n\ndouble(4); // 8\n```",
-    "ka": "## რა არის ფუნქცია?\n\nფუნქცია არის კოდის ბლოკი, რომელსაც სახელი აქვს და შეგიძლია ბევრჯერ გამოიძახო. ის იღებს **პარამეტრებს** და `return`-ით აბრუნებს შედეგს:\n\n```js\nfunction double(n) {\n  return n * 2;\n}\n\ndouble(4); // 8\n```"
+    "ka": "## რა არის ფუნქცია?\n\nფუნქცია არის კოდის ბლოკი, რომელსაც სახელი აქვს და შეგიძლია ბევრჯერ გამოიძახო. ის იღებს **პარამეტრებს** და `return`-ით აბრუნებს შედეგს:\n\n```js\nfunction double(n) {\n  return n * 2;\n}\n\ndouble(4); // 8\n```",
+    "es": "## ¿Qué es una función?\n\nUna función es un bloque de código con nombre que puedes ejecutar una y otra vez. Recibe **parámetros** y devuelve un resultado con `return`:\n\n```js\nfunction double(n) {\n  return n * 2;\n}\n\ndouble(4); // 8\n```",
+    "ru": "## Что такое функция?\n\nФункция — это именованный блок кода, который можно запускать снова и снова. Она принимает **параметры** и возвращает результат через `return`:\n\n```js\nfunction double(n) {\n  return n * 2;\n}\n\ndouble(4); // 8\n```"
   },
   "exercise": {
     "language": "js",
     "instructions": {
       "en": "Write a function `add` that takes two numbers, `a` and `b`, and returns their sum.",
-      "ka": "დაწერე ფუნქცია `add`, რომელიც იღებს ორ რიცხვს, `a`-ს და `b`-ს, და აბრუნებს მათ ჯამს."
+      "ka": "დაწერე ფუნქცია `add`, რომელიც იღებს ორ რიცხვს, `a`-ს და `b`-ს, და აბრუნებს მათ ჯამს.",
+      "es": "Escribe una función `add` que reciba dos números, `a` y `b`, y devuelva su suma.",
+      "ru": "Напиши функцию `add`, которая принимает два числа, `a` и `b`, и возвращает их сумму."
     },
     "starterCode": "function add(a, b) {\n  // your code here\n}\n",
     "solution": "function add(a, b) {\n  return a + b;\n}\n",
@@ -21,13 +30,24 @@
         "type": "jsTest",
         "functionName": "add",
         "cases": [
-          { "args": [2, 3], "expected": 5 },
-          { "args": [-1, 1], "expected": 0 },
-          { "args": [0, 0], "expected": 0 }
+          {
+            "args": [2, 3],
+            "expected": 5
+          },
+          {
+            "args": [-1, 1],
+            "expected": 0
+          },
+          {
+            "args": [0, 0],
+            "expected": 0
+          }
         ],
         "message": {
           "en": "`add(a, b)` should return `a + b`.",
-          "ka": "`add(a, b)` უნდა აბრუნებდეს `a + b`-ს."
+          "ka": "`add(a, b)` უნდა აბრუნებდეს `a + b`-ს.",
+          "es": "`add(a, b)` debe devolver `a + b`.",
+          "ru": "`add(a, b)` должна возвращать `a + b`."
         }
       }
     ]

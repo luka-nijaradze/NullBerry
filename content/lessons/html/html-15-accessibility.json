@@ -5,17 +5,23 @@
   "xp": 30,
   "title": {
     "en": "Accessibility essentials",
-    "ka": "ხელმისაწვდომობის საფუძვლები"
+    "ka": "ხელმისაწვდომობის საფუძვლები",
+    "es": "Lo esencial de la accesibilidad",
+    "ru": "Основы доступности"
   },
   "body": {
     "en": "## Building for everyone\n\nAbout **1 in 6 people** live with a disability. Accessible HTML lets them use your site with screen readers, keyboards, voice control or zoom — and in many countries it's a legal requirement for business sites. The good news: most of it is just writing HTML correctly.\n\n### 1. Buttons and links need a name\n\nAn icon-only button reads as just \"button\" to a screen reader. Give it a name with `aria-label`:\n\n```html\n<button aria-label=\"Close menu\">✕</button>\n```\n\n### 2. Links must make sense on their own\n\nScreen-reader users often pull up a list of all links. Ten links called \"click here\" are useless:\n\n```html\n<!-- ❌ --> <a href=\"/pricing\">Click here</a> to see our plans.\n<!-- ✅ --> See <a href=\"/pricing\">our pricing plans</a>.\n```\n\n### 3. Decorative images get an empty alt\n\n```html\n<img src=\"swirl.svg\" alt=\"\">\n```\n\n`alt=\"\"` means \"skip me\". A **missing** alt is worse: screen readers read the file name instead.\n\n### 4. Use real elements\n\nA `<div>` with a click handler can't be reached with the Tab key and isn't announced as a button. A `<button>` gets keyboard support, focus and the right role for free.\n\n### 5. Set the page language\n\nOn a full page, `<html lang=\"en\">` (or `lang=\"ka\"`) tells screen readers which voice and pronunciation to use.",
-    "ka": "## ვებსაიტი ყველასთვის\n\nდაახლოებით **ყოველ მე-6 ადამიანს** აქვს შეზღუდული შესაძლებლობა. ხელმისაწვდომი HTML მათ საშუალებას აძლევს გამოიყენონ შენი საიტი ეკრანის წამკითხველით, კლავიატურით, ხმოვანი მართვით ან გადიდებით — და ბევრ ქვეყანაში ეს ბიზნეს საიტებისთვის კანონითაა სავალდებულო. კარგი ამბავი: ამის უმეტესობა უბრალოდ HTML-ის სწორად წერაა.\n\n### 1. ღილაკებს და ბმულებს სახელი სჭირდება\n\nმხოლოდ ხატულიანი ღილაკი ეკრანის წამკითხველისთვის უბრალოდ „ღილაკია“. მიეცი სახელი `aria-label`-ით:\n\n```html\n<button aria-label=\"Close menu\">✕</button>\n```\n\n### 2. ბმულები თავისთავად უნდა იყოს გასაგები\n\nეკრანის წამკითხველის მომხმარებლები ხშირად ხსნიან ყველა ბმულის სიას. ათი ბმული სახელით „დააჭირე აქ“ უსარგებლოა:\n\n```html\n<!-- ❌ --> <a href=\"/pricing\">დააჭირე აქ</a> გეგმების სანახავად.\n<!-- ✅ --> ნახე <a href=\"/pricing\">ჩვენი ფასების გეგმები</a>.\n```\n\n### 3. დეკორატიულ სურათებს ცარიელი alt\n\n```html\n<img src=\"swirl.svg\" alt=\"\">\n```\n\n`alt=\"\"` ნიშნავს „გამომტოვე“. **დაკარგული** alt უარესია: ეკრანის წამკითხველი ფაილის სახელს კითხულობს.\n\n### 4. გამოიყენე ნამდვილი ელემენტები\n\n`<div>` დაჭერის დამმუშავებლით Tab ღილაკით ვერ მიიღწევა და ღილაკად არ ცხადდება. `<button>` უფასოდ იღებს კლავიატურის მხარდაჭერას, ფოკუსს და სწორ როლს.\n\n### 5. მიუთითე გვერდის ენა\n\nსრულ გვერდზე `<html lang=\"en\">` (ან `lang=\"ka\"`) ეკრანის წამკითხველს ეუბნება, რომელი ხმა და გამოთქმა გამოიყენოს."
+    "ka": "## ვებსაიტი ყველასთვის\n\nდაახლოებით **ყოველ მე-6 ადამიანს** აქვს შეზღუდული შესაძლებლობა. ხელმისაწვდომი HTML მათ საშუალებას აძლევს გამოიყენონ შენი საიტი ეკრანის წამკითხველით, კლავიატურით, ხმოვანი მართვით ან გადიდებით — და ბევრ ქვეყანაში ეს ბიზნეს საიტებისთვის კანონითაა სავალდებულო. კარგი ამბავი: ამის უმეტესობა უბრალოდ HTML-ის სწორად წერაა.\n\n### 1. ღილაკებს და ბმულებს სახელი სჭირდება\n\nმხოლოდ ხატულიანი ღილაკი ეკრანის წამკითხველისთვის უბრალოდ „ღილაკია“. მიეცი სახელი `aria-label`-ით:\n\n```html\n<button aria-label=\"Close menu\">✕</button>\n```\n\n### 2. ბმულები თავისთავად უნდა იყოს გასაგები\n\nეკრანის წამკითხველის მომხმარებლები ხშირად ხსნიან ყველა ბმულის სიას. ათი ბმული სახელით „დააჭირე აქ“ უსარგებლოა:\n\n```html\n<!-- ❌ --> <a href=\"/pricing\">დააჭირე აქ</a> გეგმების სანახავად.\n<!-- ✅ --> ნახე <a href=\"/pricing\">ჩვენი ფასების გეგმები</a>.\n```\n\n### 3. დეკორატიულ სურათებს ცარიელი alt\n\n```html\n<img src=\"swirl.svg\" alt=\"\">\n```\n\n`alt=\"\"` ნიშნავს „გამომტოვე“. **დაკარგული** alt უარესია: ეკრანის წამკითხველი ფაილის სახელს კითხულობს.\n\n### 4. გამოიყენე ნამდვილი ელემენტები\n\n`<div>` დაჭერის დამმუშავებლით Tab ღილაკით ვერ მიიღწევა და ღილაკად არ ცხადდება. `<button>` უფასოდ იღებს კლავიატურის მხარდაჭერას, ფოკუსს და სწორ როლს.\n\n### 5. მიუთითე გვერდის ენა\n\nსრულ გვერდზე `<html lang=\"en\">` (ან `lang=\"ka\"`) ეკრანის წამკითხველს ეუბნება, რომელი ხმა და გამოთქმა გამოიყენოს.",
+    "es": "## Construir para todos\n\nAlrededor de **1 de cada 6 personas** vive con alguna discapacidad. El HTML accesible les permite usar tu sitio con lectores de pantalla, teclado, control por voz o zoom, y en muchos países es un requisito legal para los sitios de empresas. La buena noticia: la mayor parte consiste simplemente en escribir bien el HTML.\n\n### 1. Los botones y enlaces necesitan un nombre\n\nUn botón que solo tiene un icono se lee como \"botón\" en un lector de pantalla. Dale un nombre con `aria-label`:\n\n```html\n<button aria-label=\"Cerrar menú\">✕</button>\n```\n\n### 2. Los enlaces deben entenderse por sí solos\n\nQuienes usan lectores de pantalla a menudo abren una lista con todos los enlaces. Diez enlaces llamados \"haz clic aquí\" no sirven de nada:\n\n```html\n<!-- ❌ --> <a href=\"/pricing\">Haz clic aquí</a> para ver nuestros planes.\n<!-- ✅ --> Consulta <a href=\"/pricing\">nuestros planes de precios</a>.\n```\n\n### 3. Las imágenes decorativas llevan alt vacío\n\n```html\n<img src=\"swirl.svg\" alt=\"\">\n```\n\n`alt=\"\"` significa \"sáltame\". Que **falte** el alt es peor: los lectores de pantalla leen el nombre del archivo.\n\n### 4. Usa elementos reales\n\nA un `<div>` con un manejador de clic no se llega con la tecla Tab y no se anuncia como botón. Un `<button>` tiene soporte de teclado, foco y el rol correcto gratis.\n\n### 5. Indica el idioma de la página\n\nEn una página completa, `<html lang=\"es\">` (o `lang=\"en\"`) indica a los lectores de pantalla qué voz y pronunciación usar.",
+    "ru": "## Делаем сайты для всех\n\nПримерно **каждый шестой человек** живёт с инвалидностью. Доступный HTML позволяет таким людям пользоваться сайтом с программами чтения с экрана, клавиатурой, голосовым управлением или увеличением — а во многих странах это ещё и требование закона для сайтов компаний. Хорошая новость: в основном это просто правильно написанный HTML.\n\n### 1. У кнопок и ссылок должно быть имя\n\nКнопка с одной иконкой читается программой чтения с экрана просто как «кнопка». Дай ей имя через `aria-label`:\n\n```html\n<button aria-label=\"Закрыть меню\">✕</button>\n```\n\n### 2. Ссылки должны быть понятны сами по себе\n\nПользователи программ чтения с экрана часто открывают список всех ссылок. Десять ссылок «нажмите здесь» бесполезны:\n\n```html\n<!-- ❌ --> <a href=\"/pricing\">Нажмите здесь</a>, чтобы увидеть тарифы.\n<!-- ✅ --> Посмотрите <a href=\"/pricing\">наши тарифы</a>.\n```\n\n### 3. У декоративных изображений пустой alt\n\n```html\n<img src=\"swirl.svg\" alt=\"\">\n```\n\n`alt=\"\"` означает «пропусти меня». **Отсутствующий** alt хуже: программы чтения с экрана прочитают имя файла.\n\n### 4. Используй настоящие элементы\n\nДо `<div>` с обработчиком клика нельзя добраться клавишей Tab, и он не объявляется как кнопка. `<button>` бесплатно получает поддержку клавиатуры, фокус и правильную роль.\n\n### 5. Укажи язык страницы\n\nНа полной странице `<html lang=\"ru\">` (или `lang=\"en\"`) подсказывает программам чтения с экрана, каким голосом и с каким произношением читать."
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Fix the three problems: give the ✕ button `aria-label=\"Close menu\"`, give the decorative swirl image an empty `alt=\"\"`, and change the link text to **See our pricing plans**.",
-      "ka": "გაასწორე სამი პრობლემა: ✕ ღილაკს მიეცი `aria-label=\"Close menu\"`, დეკორატიულ სურათს — ცარიელი `alt=\"\"`, და ბმულის ტექსტი შეცვალე **See our pricing plans**-ით."
+      "ka": "გაასწორე სამი პრობლემა: ✕ ღილაკს მიეცი `aria-label=\"Close menu\"`, დეკორატიულ სურათს — ცარიელი `alt=\"\"`, და ბმულის ტექსტი შეცვალე **See our pricing plans**-ით.",
+      "es": "Corrige los tres problemas: dale al botón ✕ `aria-label=\"Close menu\"`, dale a la imagen decorativa un `alt=\"\"` vacío y cambia el texto del enlace a **See our pricing plans**.",
+      "ru": "Исправь три проблемы: дай кнопке ✕ `aria-label=\"Close menu\"`, дай декоративной картинке пустой `alt=\"\"` и замени текст ссылки на **See our pricing plans**."
     },
     "starterCode": "<header>\n  <img src=\"swirl.svg\">\n  <button>✕</button>\n</header>\n<p><a href=\"/pricing\">Click here</a></p>\n",
     "solution": "<header>\n  <img src=\"swirl.svg\" alt=\"\">\n  <button aria-label=\"Close menu\">✕</button>\n</header>\n<p><a href=\"/pricing\">See our pricing plans</a></p>\n",
@@ -27,7 +33,9 @@
         "value": "Close menu",
         "message": {
           "en": "Give the button `aria-label=\"Close menu\"`.",
-          "ka": "ღილაკს მიეცი `aria-label=\"Close menu\"`."
+          "ka": "ღილაკს მიეცი `aria-label=\"Close menu\"`.",
+          "es": "Dale al botón `aria-label=\"Close menu\"`.",
+          "ru": "Дай кнопке `aria-label=\"Close menu\"`."
         }
       },
       {
@@ -37,7 +45,9 @@
         "value": "",
         "message": {
           "en": "Give the decorative image an empty `alt=\"\"`.",
-          "ka": "დეკორატიულ სურათს მიეცი ცარიელი `alt=\"\"`."
+          "ka": "დეკორატიულ სურათს მიეცი ცარიელი `alt=\"\"`.",
+          "es": "Dale a la imagen decorativa un `alt=\"\"` vacío.",
+          "ru": "Дай декоративному изображению пустой `alt=\"\"`."
         }
       },
       {
@@ -46,7 +56,9 @@
         "text": "See our pricing plans",
         "message": {
           "en": "Change the link text to “See our pricing plans”.",
-          "ka": "ბმულის ტექსტი შეცვალე „See our pricing plans“-ით."
+          "ka": "ბმულის ტექსტი შეცვალე „See our pricing plans“-ით.",
+          "es": "Cambia el texto del enlace a “See our pricing plans”.",
+          "ru": "Замени текст ссылки на «See our pricing plans»."
         }
       }
     ]

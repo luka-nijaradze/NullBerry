@@ -25,7 +25,7 @@ describe("parseCheckerMessage", () => {
 
 describe("toOutcome", () => {
   const checks: Check[] = [
-    { type: "elementExists", selector: "h1", message: { en: "m", ka: "m" } },
+    { type: "elementExists", selector: "h1", message: { en: "m", es: "m", ru: "m", ka: "m" } },
   ];
 
   it("evaluates facts", () => {

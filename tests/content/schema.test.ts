@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { LessonSchema } from "@/lib/content/schema";
+import { localize, LessonSchema } from "@/lib/content/schema";
 
-const text = (en: string) => ({ en, ka: `${en} (ka)` });
+const text = (en: string) => ({ en, es: `${en} (es)`, ru: `${en} (ru)`, ka: `${en} (ka)` });
 
 // A small valid CSS lesson; each test breaks one thing on purpose.
 const validLesson = {
@@ -34,18 +34,29 @@ const errorPaths = (data: unknown) => {
   return result.success ? [] : result.error.issues.map((issue) => issue.path.join("."));
 };
 
+describe("localize", () => {
+  it("picks the requested language", () => {
+    const text = { en: "Colors", es: "Colores", ru: "Цвета", ka: "ფერები" };
+    expect(localize(text, "en")).toBe("Colors");
+    expect(localize(text, "es")).toBe("Colores");
+    expect(localize(text, "ru")).toBe("Цвета");
+    expect(localize(text, "ka")).toBe("ფერები");
+  });
+});
+
 describe("LessonSchema", () => {
   it("accepts a valid lesson", () => {
     expect(LessonSchema.safeParse(validLesson).success).toBe(true);
   });
 
-  it("requires both languages", () => {
-    expect(errorPaths({ ...validLesson, title: { en: "Colors" } })).toContain("title.ka");
+  it("requires every language", () => {
+    const paths = errorPaths({ ...validLesson, title: { en: "Colors" } });
+    for (const locale of ["es", "ru", "ka"]) expect(paths).toContain(`title.${locale}`);
   });
 
   it("rejects an empty translation", () => {
-    expect(errorPaths({ ...validLesson, title: { en: "Colors", ka: "   " } })).toContain(
-      "title.ka",
+    expect(errorPaths({ ...validLesson, title: { ...text("Colors"), ru: "   " } })).toContain(
+      "title.ru",
     );
   });
 

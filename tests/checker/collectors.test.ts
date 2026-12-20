@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { collectDomFacts, runJsCases } from "@/lib/checker/collectors";
 import type { DomCheck, JsTestCheck } from "@/lib/content/schema";
 
-const message = { en: "m", ka: "m" };
+const message = { en: "m", es: "m", ru: "m", ka: "m" };
 
 /** Rebuilds a function from its source text, the same way the preview injects it. */
 const fromSource = <T>(fn: T): T => new Function(`return (${String(fn)})`)() as T;

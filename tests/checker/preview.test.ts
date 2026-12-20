@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildPreviewDocument, escapeClosingTag } from "@/lib/checker/preview";
 import type { Check } from "@/lib/content/schema";
 
-const message = { en: "m", ka: "m" };
+const message = { en: "m", es: "m", ru: "m", ka: "m" };
 const h1Check: Check = { type: "elementExists", selector: "h1", message };
 const jsCheck: Check = {
   type: "jsTest",

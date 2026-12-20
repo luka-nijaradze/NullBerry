@@ -5,17 +5,23 @@
   "xp": 30,
   "title": {
     "en": "Custom data attributes",
-    "ka": "მორგებული data ატრიბუტები"
+    "ka": "მორგებული data ატრიბუტები",
+    "es": "Atributos de datos personalizados",
+    "ru": "Пользовательские data-атрибуты"
   },
   "body": {
     "en": "## Storing extra information in HTML\n\nSometimes an element needs to carry information that isn't visible text: a product's id, its price in cents, which action a button triggers. **`data-*` attributes** are the standard place for it:\n\n```html\n<article class=\"product\" data-id=\"42\" data-price=\"1900\" data-category=\"books\">\n  <h3>Eloquent JavaScript</h3>\n  <button data-action=\"add-to-cart\">Add to cart</button>\n</article>\n```\n\n- The name must start with `data-` and use lowercase words joined by hyphens.\n- The value is always text.\n- They have **no effect** on how the page looks or behaves — until your CSS or JavaScript uses them.\n\n### Using them\n\nIn JavaScript, they appear on `element.dataset`, with the name turned into camelCase:\n\n```js\nproduct.dataset.id;        // \"42\"\nproduct.dataset.category;  // \"books\"\n```\n\nIn CSS, you can select by them:\n\n```css\n[data-category=\"books\"] { border-color: teal; }\n```\n\n### When to use them (and when not)\n\n- ✅ Ids and settings that your JavaScript needs\n- ❌ Private data: everything in HTML is visible to anyone who opens DevTools\n- ❌ Instead of real attributes: use `disabled`, not `data-disabled`",
-    "ka": "## დამატებითი ინფორმაციის შენახვა HTML-ში\n\nზოგჯერ ელემენტს უნდა ჰქონდეს ინფორმაცია, რომელიც ხილული ტექსტი არ არის: პროდუქტის id, ფასი თეთრებში, რომელ მოქმედებას იწვევს ღილაკი. ამისთვის სტანდარტული ადგილია **`data-*` ატრიბუტები**:\n\n```html\n<article class=\"product\" data-id=\"42\" data-price=\"1900\" data-category=\"books\">\n  <h3>Eloquent JavaScript</h3>\n  <button data-action=\"add-to-cart\">კალათაში დამატება</button>\n</article>\n```\n\n- სახელი უნდა იწყებოდეს `data-`-ით და შედგებოდეს პატარა ასოებით დაწერილი, დეფისით შეერთებული სიტყვებისგან.\n- მნიშვნელობა ყოველთვის ტექსტია.\n- გვერდის იერსახესა და ქცევაზე **გავლენა არ აქვთ** — სანამ შენი CSS ან JavaScript მათ არ გამოიყენებს.\n\n### გამოყენება\n\nJavaScript-ში ისინი ჩანს `element.dataset`-ზე, სახელით camelCase-ში:\n\n```js\nproduct.dataset.id;        // \"42\"\nproduct.dataset.category;  // \"books\"\n```\n\nCSS-ში შეგიძლია მათით შეარჩიო:\n\n```css\n[data-category=\"books\"] { border-color: teal; }\n```\n\n### როდის გამოვიყენოთ (და როდის არა)\n\n- ✅ id-ები და პარამეტრები, რომლებიც შენს JavaScript-ს სჭირდება\n- ❌ პირადი მონაცემები: HTML-ში ყველაფერი ჩანს ნებისმიერისთვის, ვინც DevTools-ს გახსნის\n- ❌ ნამდვილი ატრიბუტების ნაცვლად: გამოიყენე `disabled` და არა `data-disabled`"
+    "ka": "## დამატებითი ინფორმაციის შენახვა HTML-ში\n\nზოგჯერ ელემენტს უნდა ჰქონდეს ინფორმაცია, რომელიც ხილული ტექსტი არ არის: პროდუქტის id, ფასი თეთრებში, რომელ მოქმედებას იწვევს ღილაკი. ამისთვის სტანდარტული ადგილია **`data-*` ატრიბუტები**:\n\n```html\n<article class=\"product\" data-id=\"42\" data-price=\"1900\" data-category=\"books\">\n  <h3>Eloquent JavaScript</h3>\n  <button data-action=\"add-to-cart\">კალათაში დამატება</button>\n</article>\n```\n\n- სახელი უნდა იწყებოდეს `data-`-ით და შედგებოდეს პატარა ასოებით დაწერილი, დეფისით შეერთებული სიტყვებისგან.\n- მნიშვნელობა ყოველთვის ტექსტია.\n- გვერდის იერსახესა და ქცევაზე **გავლენა არ აქვთ** — სანამ შენი CSS ან JavaScript მათ არ გამოიყენებს.\n\n### გამოყენება\n\nJavaScript-ში ისინი ჩანს `element.dataset`-ზე, სახელით camelCase-ში:\n\n```js\nproduct.dataset.id;        // \"42\"\nproduct.dataset.category;  // \"books\"\n```\n\nCSS-ში შეგიძლია მათით შეარჩიო:\n\n```css\n[data-category=\"books\"] { border-color: teal; }\n```\n\n### როდის გამოვიყენოთ (და როდის არა)\n\n- ✅ id-ები და პარამეტრები, რომლებიც შენს JavaScript-ს სჭირდება\n- ❌ პირადი მონაცემები: HTML-ში ყველაფერი ჩანს ნებისმიერისთვის, ვინც DevTools-ს გახსნის\n- ❌ ნამდვილი ატრიბუტების ნაცვლად: გამოიყენე `disabled` და არა `data-disabled`",
+    "es": "## Guardar información extra en el HTML\n\nA veces un elemento necesita llevar información que no es texto visible: el id de un producto, su precio en céntimos, qué acción lanza un botón. Los **atributos `data-*`** son el lugar estándar para eso:\n\n```html\n<article class=\"product\" data-id=\"42\" data-price=\"1900\" data-category=\"books\">\n  <h3>Eloquent JavaScript</h3>\n  <button data-action=\"add-to-cart\">Añadir al carrito</button>\n</article>\n```\n\n- El nombre debe empezar por `data-` y usar palabras en minúscula unidas con guiones.\n- El valor siempre es texto.\n- **No afectan** al aspecto ni al comportamiento de la página, hasta que tu CSS o JavaScript los usa.\n\n### Cómo usarlos\n\nEn JavaScript aparecen en `element.dataset`, con el nombre en camelCase:\n\n```js\nproduct.dataset.id;        // \"42\"\nproduct.dataset.category;  // \"books\"\n```\n\nEn CSS puedes seleccionar por ellos:\n\n```css\n[data-category=\"books\"] { border-color: teal; }\n```\n\n### Cuándo usarlos (y cuándo no)\n\n- ✅ Ids y ajustes que necesita tu JavaScript\n- ❌ Datos privados: todo lo que hay en el HTML lo ve cualquiera que abra las DevTools\n- ❌ En lugar de atributos reales: usa `disabled`, no `data-disabled`",
+    "ru": "## Храним дополнительную информацию в HTML\n\nИногда элемент должен нести информацию, которая не видна как текст: id товара, цену в центах, какое действие запускает кнопка. Стандартное место для этого — **атрибуты `data-*`**:\n\n```html\n<article class=\"product\" data-id=\"42\" data-price=\"1900\" data-category=\"books\">\n  <h3>Eloquent JavaScript</h3>\n  <button data-action=\"add-to-cart\">В корзину</button>\n</article>\n```\n\n- Имя должно начинаться с `data-` и состоять из строчных слов через дефис.\n- Значение — всегда текст.\n- Они **никак не влияют** на вид и поведение страницы, пока их не использует твой CSS или JavaScript.\n\n### Как их использовать\n\nВ JavaScript они доступны в `element.dataset`, а имя превращается в camelCase:\n\n```js\nproduct.dataset.id;        // \"42\"\nproduct.dataset.category;  // \"books\"\n```\n\nВ CSS по ним можно выбирать элементы:\n\n```css\n[data-category=\"books\"] { border-color: teal; }\n```\n\n### Когда использовать (а когда нет)\n\n- ✅ Id и настройки, которые нужны твоему JavaScript\n- ❌ Личные данные: всё в HTML видно любому, кто откроет DevTools\n- ❌ Вместо настоящих атрибутов: используй `disabled`, а не `data-disabled`"
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Give both `.product` cards a `data-id` (`\"101\"` and `\"102\"`) and a `data-price` (`\"1900\"` and `\"2900\"`). Give each button `data-action=\"add-to-cart\"`.",
-      "ka": "ორივე `.product` ბარათს მიეცი `data-id` (`\"101\"` და `\"102\"`) და `data-price` (`\"1900\"` და `\"2900\"`). თითოეულ ღილაკს მიეცი `data-action=\"add-to-cart\"`."
+      "ka": "ორივე `.product` ბარათს მიეცი `data-id` (`\"101\"` და `\"102\"`) და `data-price` (`\"1900\"` და `\"2900\"`). თითოეულ ღილაკს მიეცი `data-action=\"add-to-cart\"`.",
+      "es": "Dale a las dos tarjetas `.product` un `data-id` (`\"101\"` y `\"102\"`) y un `data-price` (`\"1900\"` y `\"2900\"`). Dale a cada botón `data-action=\"add-to-cart\"`.",
+      "ru": "Дай обеим карточкам `.product` атрибуты `data-id` (`\"101\"` и `\"102\"`) и `data-price` (`\"1900\"` и `\"2900\"`). Дай каждой кнопке `data-action=\"add-to-cart\"`."
     },
     "starterCode": "<article class=\"product\">\n  <h3>HTML &amp; CSS book</h3>\n  <button>Add to cart</button>\n</article>\n<article class=\"product\">\n  <h3>JavaScript book</h3>\n  <button>Add to cart</button>\n</article>\n",
     "solution": "<article class=\"product\" data-id=\"101\" data-price=\"1900\">\n  <h3>HTML &amp; CSS book</h3>\n  <button data-action=\"add-to-cart\">Add to cart</button>\n</article>\n<article class=\"product\" data-id=\"102\" data-price=\"2900\">\n  <h3>JavaScript book</h3>\n  <button data-action=\"add-to-cart\">Add to cart</button>\n</article>\n",
@@ -27,7 +33,9 @@
         "value": "101",
         "message": {
           "en": "The first product needs `data-id=\"101\"`.",
-          "ka": "პირველ პროდუქტს სჭირდება `data-id=\"101\"`."
+          "ka": "პირველ პროდუქტს სჭირდება `data-id=\"101\"`.",
+          "es": "El primer producto necesita `data-id=\"101\"`.",
+          "ru": "У первого товара должен быть `data-id=\"101\"`."
         }
       },
       {
@@ -37,7 +45,9 @@
         "value": "1900",
         "message": {
           "en": "The first product needs `data-price=\"1900\"`.",
-          "ka": "პირველ პროდუქტს სჭირდება `data-price=\"1900\"`."
+          "ka": "პირველ პროდუქტს სჭირდება `data-price=\"1900\"`.",
+          "es": "El primer producto necesita `data-price=\"1900\"`.",
+          "ru": "У первого товара должен быть `data-price=\"1900\"`."
         }
       },
       {
@@ -45,7 +55,9 @@
         "selector": ".product[data-id=\"102\"][data-price=\"2900\"]",
         "message": {
           "en": "The second product needs `data-id=\"102\"` and `data-price=\"2900\"`.",
-          "ka": "მეორე პროდუქტს სჭირდება `data-id=\"102\"` და `data-price=\"2900\"`."
+          "ka": "მეორე პროდუქტს სჭირდება `data-id=\"102\"` და `data-price=\"2900\"`.",
+          "es": "El segundo producto necesita `data-id=\"102\"` y `data-price=\"2900\"`.",
+          "ru": "У второго товара должны быть `data-id=\"102\"` и `data-price=\"2900\"`."
         }
       },
       {
@@ -54,7 +66,9 @@
         "count": 2,
         "message": {
           "en": "Both buttons need `data-action=\"add-to-cart\"`.",
-          "ka": "ორივე ღილაკს სჭირდება `data-action=\"add-to-cart\"`."
+          "ka": "ორივე ღილაკს სჭირდება `data-action=\"add-to-cart\"`.",
+          "es": "Los dos botones necesitan `data-action=\"add-to-cart\"`.",
+          "ru": "Обеим кнопкам нужен `data-action=\"add-to-cart\"`."
         }
       }
     ]

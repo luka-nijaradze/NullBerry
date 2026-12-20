@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "The box model",
-    "ka": "ბოქს მოდელი"
+    "ka": "ბოქს მოდელი",
+    "es": "El modelo de caja",
+    "ru": "Блочная модель"
   },
   "body": {
     "en": "## Every element is a box\n\nThis is the single most important idea in CSS layout. Every element is a rectangle made of four layers, from the inside out:\n\n1. **content** — the text or image\n2. **padding** — space *inside* the box, between the content and the border (it takes the background color)\n3. **border** — the line around the box\n4. **margin** — space *outside* the box, pushing other elements away (always transparent)\n\n```css\n.card {\n  padding: 24px;\n  border: 2px solid #6c5ce7;\n  margin-bottom: 16px;\n}\n```\n\n### Shorthand values\n\n`padding` and `margin` accept 1 to 4 values:\n\n```css\npadding: 16px;              /* all four sides */\npadding: 16px 24px;         /* top & bottom, left & right */\npadding: 8px 16px 24px 32px; /* top, right, bottom, left (clockwise) */\nmargin-top: 32px;           /* one side only */\n```\n\n`border` takes **width, style and color**: `border: 1px solid #ddd`. The style is required — without `solid`, `dashed` or `dotted`, no border shows up.\n\n### Padding or margin?\n\n- Want the background to grow, or more space between text and the edge? → **padding**\n- Want more space between two separate boxes? → **margin**\n\n> Tip: open your browser's DevTools (F12), select an element and look at the \"box model\" diagram. Professionals use it every day.",
-    "ka": "## ყველა ელემენტი ყუთია\n\nეს CSS განლაგების ყველაზე მნიშვნელოვანი იდეაა. ყველა ელემენტი არის მართკუთხედი ოთხი ფენით, შიგნიდან გარეთ:\n\n1. **content** — ტექსტი ან სურათი\n2. **padding** — სივრცე ყუთის *შიგნით*, შინაარსსა და ჩარჩოს შორის (ფონის ფერს იღებს)\n3. **border** — ხაზი ყუთის ირგვლივ\n4. **margin** — სივრცე ყუთის *გარეთ*, რომელიც სხვა ელემენტებს აშორებს (ყოველთვის გამჭვირვალე)\n\n```css\n.card {\n  padding: 24px;\n  border: 2px solid #6c5ce7;\n  margin-bottom: 16px;\n}\n```\n\n### შემოკლებული მნიშვნელობები\n\n`padding` და `margin` იღებს 1-დან 4-მდე მნიშვნელობას:\n\n```css\npadding: 16px;              /* ოთხივე მხარე */\npadding: 16px 24px;         /* ზედა და ქვედა, მარცხენა და მარჯვენა */\npadding: 8px 16px 24px 32px; /* ზედა, მარჯვენა, ქვედა, მარცხენა (საათის ისრით) */\nmargin-top: 32px;           /* მხოლოდ ერთი მხარე */\n```\n\n`border` იღებს **სისქეს, სტილს და ფერს**: `border: 1px solid #ddd`. სტილი სავალდებულოა — `solid`, `dashed` ან `dotted`-ის გარეშე ჩარჩო არ გამოჩნდება.\n\n### padding თუ margin?\n\n- გინდა, რომ ფონი გაიზარდოს, ან მეტი სივრცე ტექსტსა და კიდეს შორის? → **padding**\n- გინდა მეტი სივრცე ორ ცალკე ყუთს შორის? → **margin**\n\n> რჩევა: გახსენი ბრაუზერის DevTools (F12), მონიშნე ელემენტი და ნახე „box model“-ის დიაგრამა. პროფესიონალები მას ყოველდღე იყენებენ."
+    "ka": "## ყველა ელემენტი ყუთია\n\nეს CSS განლაგების ყველაზე მნიშვნელოვანი იდეაა. ყველა ელემენტი არის მართკუთხედი ოთხი ფენით, შიგნიდან გარეთ:\n\n1. **content** — ტექსტი ან სურათი\n2. **padding** — სივრცე ყუთის *შიგნით*, შინაარსსა და ჩარჩოს შორის (ფონის ფერს იღებს)\n3. **border** — ხაზი ყუთის ირგვლივ\n4. **margin** — სივრცე ყუთის *გარეთ*, რომელიც სხვა ელემენტებს აშორებს (ყოველთვის გამჭვირვალე)\n\n```css\n.card {\n  padding: 24px;\n  border: 2px solid #6c5ce7;\n  margin-bottom: 16px;\n}\n```\n\n### შემოკლებული მნიშვნელობები\n\n`padding` და `margin` იღებს 1-დან 4-მდე მნიშვნელობას:\n\n```css\npadding: 16px;              /* ოთხივე მხარე */\npadding: 16px 24px;         /* ზედა და ქვედა, მარცხენა და მარჯვენა */\npadding: 8px 16px 24px 32px; /* ზედა, მარჯვენა, ქვედა, მარცხენა (საათის ისრით) */\nmargin-top: 32px;           /* მხოლოდ ერთი მხარე */\n```\n\n`border` იღებს **სისქეს, სტილს და ფერს**: `border: 1px solid #ddd`. სტილი სავალდებულოა — `solid`, `dashed` ან `dotted`-ის გარეშე ჩარჩო არ გამოჩნდება.\n\n### padding თუ margin?\n\n- გინდა, რომ ფონი გაიზარდოს, ან მეტი სივრცე ტექსტსა და კიდეს შორის? → **padding**\n- გინდა მეტი სივრცე ორ ცალკე ყუთს შორის? → **margin**\n\n> რჩევა: გახსენი ბრაუზერის DevTools (F12), მონიშნე ელემენტი და ნახე „box model“-ის დიაგრამა. პროფესიონალები მას ყოველდღე იყენებენ.",
+    "es": "## Cada elemento es una caja\n\nEsta es la idea más importante de la maquetación con CSS. Cada elemento es un rectángulo formado por cuatro capas, de dentro hacia fuera:\n\n1. **content** — el texto o la imagen\n2. **padding** — espacio *dentro* de la caja, entre el contenido y el borde (toma el color de fondo)\n3. **border** — la línea alrededor de la caja\n4. **margin** — espacio *fuera* de la caja, que aparta a los demás elementos (siempre transparente)\n\n```css\n.card {\n  padding: 24px;\n  border: 2px solid #6c5ce7;\n  margin-bottom: 16px;\n}\n```\n\n### Valores abreviados\n\n`padding` y `margin` aceptan de 1 a 4 valores:\n\n```css\npadding: 16px;              /* los cuatro lados */\npadding: 16px 24px;         /* arriba y abajo, izquierda y derecha */\npadding: 8px 16px 24px 32px; /* arriba, derecha, abajo, izquierda (sentido horario) */\nmargin-top: 32px;           /* solo un lado */\n```\n\n`border` recibe **grosor, estilo y color**: `border: 1px solid #ddd`. El estilo es obligatorio: sin `solid`, `dashed` o `dotted` no aparece ningún borde.\n\n### ¿Padding o margin?\n\n- ¿Quieres que crezca el fondo o más espacio entre el texto y el borde? → **padding**\n- ¿Quieres más espacio entre dos cajas separadas? → **margin**\n\n> Consejo: abre las DevTools de tu navegador (F12), selecciona un elemento y mira el diagrama del \"box model\". Los profesionales lo usan a diario.",
+    "ru": "## Каждый элемент — это коробка\n\nЭто самая важная идея в CSS-вёрстке. Каждый элемент — прямоугольник из четырёх слоёв, изнутри наружу:\n\n1. **content** — текст или изображение\n2. **padding** — внутренний отступ, пространство *внутри* коробки между содержимым и рамкой (закрашивается фоном)\n3. **border** — рамка вокруг коробки\n4. **margin** — внешний отступ, пространство *снаружи* коробки, которое отодвигает другие элементы (всегда прозрачное)\n\n```css\n.card {\n  padding: 24px;\n  border: 2px solid #6c5ce7;\n  margin-bottom: 16px;\n}\n```\n\n### Сокращённая запись\n\n`padding` и `margin` принимают от 1 до 4 значений:\n\n```css\npadding: 16px;              /* все четыре стороны */\npadding: 16px 24px;         /* верх и низ, лево и право */\npadding: 8px 16px 24px 32px; /* верх, право, низ, лево (по часовой) */\nmargin-top: 32px;           /* только одна сторона */\n```\n\n`border` принимает **толщину, стиль и цвет**: `border: 1px solid #ddd`. Стиль обязателен — без `solid`, `dashed` или `dotted` рамка не появится.\n\n### Padding или margin?\n\n- Хочешь, чтобы фон стал больше, или больше места между текстом и краем? → **padding**\n- Хочешь больше места между двумя отдельными коробками? → **margin**\n\n> Совет: открой DevTools в браузере (F12), выбери элемент и посмотри на схему «box model». Профессионалы пользуются ей каждый день."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Give `.card` `padding: 24px`, a `2px solid #6c5ce7` border and `margin-bottom: 16px`.",
-      "ka": "`.card`-ს მიეცი `padding: 24px`, ჩარჩო `2px solid #6c5ce7` და `margin-bottom: 16px`."
+      "ka": "`.card`-ს მიეცი `padding: 24px`, ჩარჩო `2px solid #6c5ce7` და `margin-bottom: 16px`.",
+      "es": "Dale a `.card` `padding: 24px`, un borde `2px solid #6c5ce7` y `margin-bottom: 16px`.",
+      "ru": "Дай `.card` `padding: 24px`, рамку `2px solid #6c5ce7` и `margin-bottom: 16px`."
     },
     "html": "<div class=\"card\">\n  <h3>Lesson 1</h3>\n  <p>Your first web page</p>\n</div>\n<div class=\"card\">\n  <h3>Lesson 2</h3>\n  <p>Headings and page outline</p>\n</div>\n",
     "starterCode": ".card {\n\n}\n",
@@ -28,7 +34,9 @@
         "value": "24px",
         "message": {
           "en": "Give `.card` `padding: 24px`.",
-          "ka": "`.card`-ს მიეცი `padding: 24px`."
+          "ka": "`.card`-ს მიეცი `padding: 24px`.",
+          "es": "Dale a `.card` `padding: 24px`.",
+          "ru": "Дай `.card` `padding: 24px`."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "24px",
         "message": {
           "en": "The padding should be `24px` on all sides.",
-          "ka": "padding ყველა მხარეს `24px` უნდა იყოს."
+          "ka": "padding ყველა მხარეს `24px` უნდა იყოს.",
+          "es": "El padding debe ser de `24px` en todos los lados.",
+          "ru": "Padding должен быть `24px` со всех сторон."
         }
       },
       {
@@ -48,7 +58,9 @@
         "value": "solid",
         "message": {
           "en": "The border style should be `solid`.",
-          "ka": "ჩარჩოს სტილი უნდა იყოს `solid`."
+          "ka": "ჩარჩოს სტილი უნდა იყოს `solid`.",
+          "es": "El estilo del borde debe ser `solid`.",
+          "ru": "Стиль рамки должен быть `solid`."
         }
       },
       {
@@ -58,7 +70,9 @@
         "value": "rgb(108, 92, 231)",
         "message": {
           "en": "The border color should be `#6c5ce7`.",
-          "ka": "ჩარჩოს ფერი უნდა იყოს `#6c5ce7`."
+          "ka": "ჩარჩოს ფერი უნდა იყოს `#6c5ce7`.",
+          "es": "El color del borde debe ser `#6c5ce7`.",
+          "ru": "Цвет рамки должен быть `#6c5ce7`."
         }
       },
       {
@@ -68,7 +82,9 @@
         "value": "16px",
         "message": {
           "en": "Add `margin-bottom: 16px`.",
-          "ka": "დაამატე `margin-bottom: 16px`."
+          "ka": "დაამატე `margin-bottom: 16px`.",
+          "es": "Añade `margin-bottom: 16px`.",
+          "ru": "Добавь `margin-bottom: 16px`."
         }
       }
     ]

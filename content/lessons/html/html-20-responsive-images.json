@@ -5,17 +5,23 @@
   "xp": 30,
   "title": {
     "en": "Fast, responsive images",
-    "ka": "სწრაფი, რესპონსიული სურათები"
+    "ka": "სწრაფი, რესპონსიული სურათები",
+    "es": "Imágenes rápidas y adaptables",
+    "ru": "Быстрые адаптивные изображения"
   },
   "body": {
     "en": "## Images are usually the heaviest part of a page\n\nA single 4000-pixel photo can weigh more than the rest of your site combined. Sending it to a 375-pixel phone wastes the user's data and slows the page down. HTML lets the browser choose the right file.\n\n### `srcset` and `sizes`\n\n```html\n<img\n  src=\"hero-800.jpg\"\n  srcset=\"hero-400.jpg 400w, hero-800.jpg 800w, hero-1600.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 600px\"\n  alt=\"Students coding together\"\n  width=\"800\" height=\"500\"\n  loading=\"lazy\"\n>\n```\n\n- `srcset` — the same image in several widths. `400w` means \"this file is 400 pixels wide\".\n- `sizes` — how wide the image will be **displayed**: full screen width on small screens, otherwise 600px.\n- The browser combines both with the screen's pixel density and downloads the **smallest file that still looks sharp**.\n- `src` — the fallback for old browsers.\n\n### Two more performance habits\n\n- `width` and `height` — let the browser reserve space before the image loads, so the text doesn't jump around. This is part of Google's Core Web Vitals.\n- `loading=\"lazy\"` — images below the fold only load when the user scrolls near them. (Don't lazy-load the main image at the top of the page.)",
-    "ka": "## სურათები ჩვეულებრივ გვერდის ყველაზე მძიმე ნაწილია\n\nერთი 4000-პიქსელიანი ფოტო შეიძლება მთელ დანარჩენ საიტზე მეტს იწონიდეს. მისი 375-პიქსელიან ტელეფონზე გაგზავნა მომხმარებლის ინტერნეტს ფლანგავს და გვერდს ანელებს. HTML ბრაუზერს საშუალებას აძლევს, სწორი ფაილი აირჩიოს.\n\n### `srcset` და `sizes`\n\n```html\n<img\n  src=\"hero-800.jpg\"\n  srcset=\"hero-400.jpg 400w, hero-800.jpg 800w, hero-1600.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 600px\"\n  alt=\"სტუდენტები ერთად წერენ კოდს\"\n  width=\"800\" height=\"500\"\n  loading=\"lazy\"\n>\n```\n\n- `srcset` — ერთი და იგივე სურათი რამდენიმე სიგანით. `400w` ნიშნავს „ეს ფაილი 400 პიქსელი სიგანისაა“.\n- `sizes` — რა სიგანით **გამოჩნდება** სურათი: პატარა ეკრანებზე ეკრანის მთელი სიგანით, სხვა შემთხვევაში 600px.\n- ბრაუზერი ორივეს ეკრანის პიქსელების სიმკვრივესთან აერთიანებს და ჩამოტვირთავს **ყველაზე პატარა ფაილს, რომელიც მაინც მკვეთრად გამოიყურება**.\n- `src` — სათადარიგო ვარიანტი ძველი ბრაუზერებისთვის.\n\n### კიდევ ორი სისწრაფის ჩვევა\n\n- `width` და `height` — ბრაუზერს საშუალებას აძლევს, სურათის ჩატვირთვამდე ადგილი დაიტოვოს, რომ ტექსტი არ ახტეს. ეს Google-ის Core Web Vitals-ის ნაწილია.\n- `loading=\"lazy\"` — ეკრანის ქვემოთ მყოფი სურათები მხოლოდ მაშინ იტვირთება, როცა მომხმარებელი მათთან ახლოს ჩამოსქროლავს. (გვერდის ზედა მთავარ სურათს ნუ ჩატვირთავ lazy-ით.)"
+    "ka": "## სურათები ჩვეულებრივ გვერდის ყველაზე მძიმე ნაწილია\n\nერთი 4000-პიქსელიანი ფოტო შეიძლება მთელ დანარჩენ საიტზე მეტს იწონიდეს. მისი 375-პიქსელიან ტელეფონზე გაგზავნა მომხმარებლის ინტერნეტს ფლანგავს და გვერდს ანელებს. HTML ბრაუზერს საშუალებას აძლევს, სწორი ფაილი აირჩიოს.\n\n### `srcset` და `sizes`\n\n```html\n<img\n  src=\"hero-800.jpg\"\n  srcset=\"hero-400.jpg 400w, hero-800.jpg 800w, hero-1600.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 600px\"\n  alt=\"სტუდენტები ერთად წერენ კოდს\"\n  width=\"800\" height=\"500\"\n  loading=\"lazy\"\n>\n```\n\n- `srcset` — ერთი და იგივე სურათი რამდენიმე სიგანით. `400w` ნიშნავს „ეს ფაილი 400 პიქსელი სიგანისაა“.\n- `sizes` — რა სიგანით **გამოჩნდება** სურათი: პატარა ეკრანებზე ეკრანის მთელი სიგანით, სხვა შემთხვევაში 600px.\n- ბრაუზერი ორივეს ეკრანის პიქსელების სიმკვრივესთან აერთიანებს და ჩამოტვირთავს **ყველაზე პატარა ფაილს, რომელიც მაინც მკვეთრად გამოიყურება**.\n- `src` — სათადარიგო ვარიანტი ძველი ბრაუზერებისთვის.\n\n### კიდევ ორი სისწრაფის ჩვევა\n\n- `width` და `height` — ბრაუზერს საშუალებას აძლევს, სურათის ჩატვირთვამდე ადგილი დაიტოვოს, რომ ტექსტი არ ახტეს. ეს Google-ის Core Web Vitals-ის ნაწილია.\n- `loading=\"lazy\"` — ეკრანის ქვემოთ მყოფი სურათები მხოლოდ მაშინ იტვირთება, როცა მომხმარებელი მათთან ახლოს ჩამოსქროლავს. (გვერდის ზედა მთავარ სურათს ნუ ჩატვირთავ lazy-ით.)",
+    "es": "## Las imágenes suelen ser lo más pesado de una página\n\nUna sola foto de 4000 píxeles puede pesar más que todo el resto de tu sitio junto. Enviarla a un móvil de 375 píxeles desperdicia los datos del usuario y hace la página más lenta. HTML permite que el navegador elija el archivo adecuado.\n\n### `srcset` y `sizes`\n\n```html\n<img\n  src=\"hero-800.jpg\"\n  srcset=\"hero-400.jpg 400w, hero-800.jpg 800w, hero-1600.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 600px\"\n  alt=\"Estudiantes programando juntos\"\n  width=\"800\" height=\"500\"\n  loading=\"lazy\"\n>\n```\n\n- `srcset` — la misma imagen en varios anchos. `400w` significa \"este archivo mide 400 píxeles de ancho\".\n- `sizes` — con qué ancho se **mostrará** la imagen: todo el ancho de la pantalla en pantallas pequeñas y, si no, 600px.\n- El navegador combina ambos con la densidad de píxeles de la pantalla y descarga el **archivo más pequeño que aún se vea nítido**.\n- `src` — la alternativa para navegadores antiguos.\n\n### Dos hábitos más de rendimiento\n\n- `width` y `height` — permiten que el navegador reserve espacio antes de que cargue la imagen, para que el texto no salte. Esto forma parte de las Core Web Vitals de Google.\n- `loading=\"lazy\"` — las imágenes que quedan más abajo solo se cargan cuando el usuario se acerca a ellas. (No uses carga diferida para la imagen principal de la parte superior.)",
+    "ru": "## Изображения — обычно самая тяжёлая часть страницы\n\nОдна фотография в 4000 пикселей может весить больше, чем весь остальной сайт. Отправлять её на телефон шириной 375 пикселей — значит тратить трафик пользователя и замедлять страницу. HTML позволяет браузеру выбрать подходящий файл.\n\n### `srcset` и `sizes`\n\n```html\n<img\n  src=\"hero-800.jpg\"\n  srcset=\"hero-400.jpg 400w, hero-800.jpg 800w, hero-1600.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 600px\"\n  alt=\"Студенты вместе пишут код\"\n  width=\"800\" height=\"500\"\n  loading=\"lazy\"\n>\n```\n\n- `srcset` — одно и то же изображение разной ширины. `400w` означает «ширина этого файла 400 пикселей».\n- `sizes` — какой ширины изображение будет **показано**: на всю ширину экрана на маленьких экранах, иначе 600px.\n- Браузер учитывает оба атрибута и плотность пикселей экрана и скачивает **самый маленький файл, который всё ещё выглядит чётко**.\n- `src` — запасной вариант для старых браузеров.\n\n### Ещё две привычки для скорости\n\n- `width` и `height` — позволяют браузеру зарезервировать место до загрузки изображения, чтобы текст не прыгал. Это часть Core Web Vitals от Google.\n- `loading=\"lazy\"` — изображения ниже первого экрана загружаются, только когда пользователь до них докрутит. (Не делай ленивую загрузку для главного изображения вверху страницы.)"
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Upgrade the gallery image: add a `srcset` with `photo-400.jpg 400w`, `photo-800.jpg 800w` and `photo-1600.jpg 1600w`, a `sizes` attribute, `width=\"800\"`, `height=\"600\"` and `loading=\"lazy\"`.",
-      "ka": "გააუმჯობესე გალერეის სურათი: დაამატე `srcset` მნიშვნელობებით `photo-400.jpg 400w`, `photo-800.jpg 800w` და `photo-1600.jpg 1600w`, `sizes` ატრიბუტი, `width=\"800\"`, `height=\"600\"` და `loading=\"lazy\"`."
+      "ka": "გააუმჯობესე გალერეის სურათი: დაამატე `srcset` მნიშვნელობებით `photo-400.jpg 400w`, `photo-800.jpg 800w` და `photo-1600.jpg 1600w`, `sizes` ატრიბუტი, `width=\"800\"`, `height=\"600\"` და `loading=\"lazy\"`.",
+      "es": "Mejora la imagen de la galería: añade un `srcset` con `photo-400.jpg 400w`, `photo-800.jpg 800w` y `photo-1600.jpg 1600w`, un atributo `sizes`, `width=\"800\"`, `height=\"600\"` y `loading=\"lazy\"`.",
+      "ru": "Улучши изображение галереи: добавь `srcset` с `photo-400.jpg 400w`, `photo-800.jpg 800w` и `photo-1600.jpg 1600w`, атрибут `sizes`, `width=\"800\"`, `height=\"600\"` и `loading=\"lazy\"`."
     },
     "starterCode": "<h2>Our office</h2>\n<img src=\"photo-800.jpg\" alt=\"Our bright office with plants and standing desks\">\n",
     "solution": "<h2>Our office</h2>\n<img\n  src=\"photo-800.jpg\"\n  srcset=\"photo-400.jpg 400w, photo-800.jpg 800w, photo-1600.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 600px\"\n  alt=\"Our bright office with plants and standing desks\"\n  width=\"800\"\n  height=\"600\"\n  loading=\"lazy\"\n>\n",
@@ -25,7 +31,9 @@
         "selector": "img[srcset*=\"photo-400.jpg 400w\"][srcset*=\"photo-800.jpg 800w\"][srcset*=\"photo-1600.jpg 1600w\"]",
         "message": {
           "en": "Add a `srcset` listing the 400w, 800w and 1600w files.",
-          "ka": "დაამატე `srcset` 400w, 800w და 1600w ფაილებით."
+          "ka": "დაამატე `srcset` 400w, 800w და 1600w ფაილებით.",
+          "es": "Añade un `srcset` con los archivos de 400w, 800w y 1600w.",
+          "ru": "Добавь `srcset` с файлами 400w, 800w и 1600w."
         }
       },
       {
@@ -33,7 +41,9 @@
         "selector": "img[sizes]",
         "message": {
           "en": "Add a `sizes` attribute.",
-          "ka": "დაამატე `sizes` ატრიბუტი."
+          "ka": "დაამატე `sizes` ატრიბუტი.",
+          "es": "Añade un atributo `sizes`.",
+          "ru": "Добавь атрибут `sizes`."
         }
       },
       {
@@ -41,7 +51,9 @@
         "selector": "img[width=\"800\"][height=\"600\"]",
         "message": {
           "en": "Add `width=\"800\"` and `height=\"600\"`.",
-          "ka": "დაამატე `width=\"800\"` და `height=\"600\"`."
+          "ka": "დაამატე `width=\"800\"` და `height=\"600\"`.",
+          "es": "Añade `width=\"800\"` y `height=\"600\"`.",
+          "ru": "Добавь `width=\"800\"` и `height=\"600\"`."
         }
       },
       {
@@ -51,7 +63,9 @@
         "value": "lazy",
         "message": {
           "en": "Add `loading=\"lazy\"`.",
-          "ka": "დაამატე `loading=\"lazy\"`."
+          "ka": "დაამატე `loading=\"lazy\"`.",
+          "es": "Añade `loading=\"lazy\"`.",
+          "ru": "Добавь `loading=\"lazy\"`."
         }
       },
       {
@@ -59,7 +73,9 @@
         "selector": "img[alt]:not([alt=\"\"])",
         "message": {
           "en": "Keep the descriptive `alt` text.",
-          "ka": "შეინარჩუნე აღწერითი `alt` ტექსტი."
+          "ka": "შეინარჩუნე აღწერითი `alt` ტექსტი.",
+          "es": "Mantén el texto `alt` descriptivo.",
+          "ru": "Сохрани описательный текст `alt`."
         }
       }
     ]

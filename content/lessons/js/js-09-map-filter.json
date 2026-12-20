@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "map and filter",
-    "ka": "map და filter"
+    "ka": "map და filter",
+    "es": "map y filter",
+    "ru": "map и filter"
   },
   "body": {
     "en": "## Transforming lists without loops\n\nProfessional JavaScript uses array **methods** more than hand-written loops. They're shorter and say exactly what you mean.\n\n### Arrow functions — a quick intro\n\nThese methods take a function as an argument. The short **arrow** syntax makes that easy to read:\n\n```js\nconst double = (n) => n * 2;   // same as: function (n) { return n * 2; }\n```\n\n### `map` — change every item\n\n`map` returns a **new array** of the same length, with each item transformed:\n\n```js\nconst prices = [10, 20, 30];\nconst withTax = prices.map((p) => p * 1.2);   // [12, 24, 36]\n```\n\n### `filter` — keep some items\n\n`filter` returns a **new array** with only the items where the function returns `true`:\n\n```js\nconst scores = [45, 82, 67, 91];\nconst passed = scores.filter((s) => s >= 60);   // [82, 67, 91]\n```\n\n### Chaining\n\nBecause each returns an array, you can chain them:\n\n```js\nconst names = users\n  .filter((u) => u.active)\n  .map((u) => u.name);\n```\n\nRead it like a sentence: \"take the users, keep the active ones, get their names.\"\n\nNeither method changes the original array — that makes bugs much rarer.",
-    "ka": "## სიების გარდაქმნა ციკლების გარეშე\n\nპროფესიონალური JavaScript მასივის **მეთოდებს** უფრო ხშირად იყენებს, ვიდრე ხელით დაწერილ ციკლებს. ისინი უფრო მოკლეა და ზუსტად იმას ამბობს, რასაც გულისხმობ.\n\n### ისრის ფუნქციები — მოკლე შესავალი\n\nეს მეთოდები არგუმენტად ფუნქციას იღებს. მოკლე **ისრის** სინტაქსი ამას ადვილად წასაკითხს ხდის:\n\n```js\nconst double = (n) => n * 2;   // იგივეა, რაც: function (n) { return n * 2; }\n```\n\n### `map` — შეცვალე ყველა ელემენტი\n\n`map` აბრუნებს იმავე სიგრძის **ახალ მასივს**, სადაც თითოეული ელემენტი გარდაქმნილია:\n\n```js\nconst prices = [10, 20, 30];\nconst withTax = prices.map((p) => p * 1.2);   // [12, 24, 36]\n```\n\n### `filter` — დატოვე ზოგიერთი ელემენტი\n\n`filter` აბრუნებს **ახალ მასივს** მხოლოდ იმ ელემენტებით, რომლებისთვისაც ფუნქცია `true`-ს აბრუნებს:\n\n```js\nconst scores = [45, 82, 67, 91];\nconst passed = scores.filter((s) => s >= 60);   // [82, 67, 91]\n```\n\n### ჯაჭვად შეერთება\n\nრადგან თითოეული მასივს აბრუნებს, შეგიძლია ჯაჭვად შეაერთო:\n\n```js\nconst names = users\n  .filter((u) => u.active)\n  .map((u) => u.name);\n```\n\nწაიკითხე როგორც წინადადება: „აიღე მომხმარებლები, დატოვე აქტიურები, აიღე მათი სახელები.“\n\nარცერთი მეთოდი ორიგინალ მასივს არ ცვლის — ეს შეცდომებს ბევრად უფრო იშვიათს ხდის."
+    "ka": "## სიების გარდაქმნა ციკლების გარეშე\n\nპროფესიონალური JavaScript მასივის **მეთოდებს** უფრო ხშირად იყენებს, ვიდრე ხელით დაწერილ ციკლებს. ისინი უფრო მოკლეა და ზუსტად იმას ამბობს, რასაც გულისხმობ.\n\n### ისრის ფუნქციები — მოკლე შესავალი\n\nეს მეთოდები არგუმენტად ფუნქციას იღებს. მოკლე **ისრის** სინტაქსი ამას ადვილად წასაკითხს ხდის:\n\n```js\nconst double = (n) => n * 2;   // იგივეა, რაც: function (n) { return n * 2; }\n```\n\n### `map` — შეცვალე ყველა ელემენტი\n\n`map` აბრუნებს იმავე სიგრძის **ახალ მასივს**, სადაც თითოეული ელემენტი გარდაქმნილია:\n\n```js\nconst prices = [10, 20, 30];\nconst withTax = prices.map((p) => p * 1.2);   // [12, 24, 36]\n```\n\n### `filter` — დატოვე ზოგიერთი ელემენტი\n\n`filter` აბრუნებს **ახალ მასივს** მხოლოდ იმ ელემენტებით, რომლებისთვისაც ფუნქცია `true`-ს აბრუნებს:\n\n```js\nconst scores = [45, 82, 67, 91];\nconst passed = scores.filter((s) => s >= 60);   // [82, 67, 91]\n```\n\n### ჯაჭვად შეერთება\n\nრადგან თითოეული მასივს აბრუნებს, შეგიძლია ჯაჭვად შეაერთო:\n\n```js\nconst names = users\n  .filter((u) => u.active)\n  .map((u) => u.name);\n```\n\nწაიკითხე როგორც წინადადება: „აიღე მომხმარებლები, დატოვე აქტიურები, აიღე მათი სახელები.“\n\nარცერთი მეთოდი ორიგინალ მასივს არ ცვლის — ეს შეცდომებს ბევრად უფრო იშვიათს ხდის.",
+    "es": "## Transformar listas sin bucles\n\nEl JavaScript profesional usa **métodos** de arrays más que bucles escritos a mano. Son más cortos y dicen exactamente lo que quieres.\n\n### Funciones flecha: una introducción rápida\n\nEstos métodos reciben una función como argumento. La sintaxis corta de **flecha** hace que se lea fácil:\n\n```js\nconst double = (n) => n * 2;   // igual que: function (n) { return n * 2; }\n```\n\n### `map`: cambiar cada elemento\n\n`map` devuelve un **array nuevo** de la misma longitud, con cada elemento transformado:\n\n```js\nconst prices = [10, 20, 30];\nconst withTax = prices.map((p) => p * 1.2);   // [12, 24, 36]\n```\n\n### `filter`: quedarse con algunos elementos\n\n`filter` devuelve un **array nuevo** solo con los elementos para los que la función devuelve `true`:\n\n```js\nconst scores = [45, 82, 67, 91];\nconst passed = scores.filter((s) => s >= 60);   // [82, 67, 91]\n```\n\n### Encadenar\n\nComo cada uno devuelve un array, puedes encadenarlos:\n\n```js\nconst names = users\n  .filter((u) => u.active)\n  .map((u) => u.name);\n```\n\nLéelo como una frase: \"toma los usuarios, quédate con los activos y obtén sus nombres\".\n\nNinguno de los dos métodos cambia el array original, y eso hace que los errores sean mucho más raros.",
+    "ru": "## Преобразуем списки без циклов\n\nПрофессиональный JavaScript использует **методы** массивов чаще, чем написанные вручную циклы. Они короче и говорят ровно то, что ты имеешь в виду.\n\n### Стрелочные функции — короткое введение\n\nЭти методы принимают функцию как аргумент. Короткий **стрелочный** синтаксис делает это удобочитаемым:\n\n```js\nconst double = (n) => n * 2;   // то же, что: function (n) { return n * 2; }\n```\n\n### `map` — изменить каждый элемент\n\n`map` возвращает **новый массив** той же длины, где каждый элемент преобразован:\n\n```js\nconst prices = [10, 20, 30];\nconst withTax = prices.map((p) => p * 1.2);   // [12, 24, 36]\n```\n\n### `filter` — оставить некоторые элементы\n\n`filter` возвращает **новый массив** только из тех элементов, для которых функция вернула `true`:\n\n```js\nconst scores = [45, 82, 67, 91];\nconst passed = scores.filter((s) => s >= 60);   // [82, 67, 91]\n```\n\n### Цепочки\n\nРаз каждый метод возвращает массив, их можно соединять в цепочку:\n\n```js\nconst names = users\n  .filter((u) => u.active)\n  .map((u) => u.name);\n```\n\nЧитай как предложение: «возьми пользователей, оставь активных, получи их имена».\n\nНи один из методов не меняет исходный массив — из-за этого ошибок становится гораздо меньше."
   },
   "exercise": {
     "language": "js",
     "instructions": {
       "en": "Write `getPassing(scores)` that uses `filter` to keep scores of **60 or more**. Then write `addBonus(scores)` that uses `map` to add **5** to every score.",
-      "ka": "დაწერე `getPassing(scores)`, რომელიც `filter`-ით ტოვებს **60 ან მეტ** ქულებს. შემდეგ დაწერე `addBonus(scores)`, რომელიც `map`-ით ყველა ქულას **5**-ს უმატებს."
+      "ka": "დაწერე `getPassing(scores)`, რომელიც `filter`-ით ტოვებს **60 ან მეტ** ქულებს. შემდეგ დაწერე `addBonus(scores)`, რომელიც `map`-ით ყველა ქულას **5**-ს უმატებს.",
+      "es": "Escribe `getPassing(scores)` que use `filter` para quedarse con las notas de **60 o más**. Luego escribe `addBonus(scores)` que use `map` para sumar **5** a cada nota.",
+      "ru": "Напиши `getPassing(scores)`, которая через `filter` оставляет оценки **60 и выше**. Затем напиши `addBonus(scores)`, которая через `map` прибавляет **5** к каждой оценке."
     },
     "starterCode": "function getPassing(scores) {\n  // return scores.filter(...)\n}\n\nfunction addBonus(scores) {\n  // return scores.map(...)\n}\n",
     "solution": "function getPassing(scores) {\n  return scores.filter((score) => score >= 60);\n}\n\nfunction addBonus(scores) {\n  return scores.map((score) => score + 5);\n}\n",
@@ -35,7 +41,9 @@
         ],
         "message": {
           "en": "`getPassing([45, 82, 60, 59, 91])` should return `[82, 60, 91]`.",
-          "ka": "`getPassing([45, 82, 60, 59, 91])` უნდა აბრუნებდეს `[82, 60, 91]`-ს."
+          "ka": "`getPassing([45, 82, 60, 59, 91])` უნდა აბრუნებდეს `[82, 60, 91]`-ს.",
+          "es": "`getPassing([45, 82, 60, 59, 91])` debe devolver `[82, 60, 91]`.",
+          "ru": "`getPassing([45, 82, 60, 59, 91])` должна возвращать `[82, 60, 91]`."
         }
       },
       {
@@ -53,7 +61,9 @@
         ],
         "message": {
           "en": "`addBonus([10, 20, 30])` should return `[15, 25, 35]`.",
-          "ka": "`addBonus([10, 20, 30])` უნდა აბრუნებდეს `[15, 25, 35]`-ს."
+          "ka": "`addBonus([10, 20, 30])` უნდა აბრუნებდეს `[15, 25, 35]`-ს.",
+          "es": "`addBonus([10, 20, 30])` debe devolver `[15, 25, 35]`.",
+          "ru": "`addBonus([10, 20, 30])` должна возвращать `[15, 25, 35]`."
         }
       }
     ]

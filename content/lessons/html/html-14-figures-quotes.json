@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Figures, captions and quotes",
-    "ka": "ფიგურები, წარწერები და ციტატები"
+    "ka": "ფიგურები, წარწერები და ციტატები",
+    "es": "Figuras, pies de foto y citas",
+    "ru": "Иллюстрации, подписи и цитаты"
   },
   "body": {
     "en": "## Images with captions: `<figure>`\n\nWhen an image (or chart, or code sample) has a caption, wrap both in a `<figure>`. `<figcaption>` links the caption to the image for assistive technology:\n\n```html\n<figure>\n  <img src=\"chart.png\" alt=\"Bar chart: sign-ups doubled from May to June\">\n  <figcaption>Sign-ups after launching daily streaks.</figcaption>\n</figure>\n```\n\nThe `alt` describes the image; the `<figcaption>` adds context. They're not the same text.\n\n## Quotes\n\n- `<blockquote>` — a longer quote, shown as its own block\n- `<q>` — a short quote inside a sentence (the browser adds quote marks)\n- `<cite>` — the title of a work, or the source of a quote\n\n```html\n<blockquote>\n  <p>The secret of getting ahead is getting started.</p>\n</blockquote>\n<p>— <cite>Mark Twain</cite></p>\n```\n\nTestimonials on landing pages are usually built exactly like this — a `<figure>` holding a `<blockquote>` and a `<figcaption>` with the person's name.",
-    "ka": "## სურათები წარწერით: `<figure>`\n\nროცა სურათს (ან დიაგრამას, ან კოდის მაგალითს) წარწერა აქვს, ორივე მოაქციე `<figure>`-ში. `<figcaption>` წარწერას სურათთან აკავშირებს დამხმარე ტექნოლოგიებისთვის:\n\n```html\n<figure>\n  <img src=\"chart.png\" alt=\"სვეტოვანი დიაგრამა: რეგისტრაციები მაისიდან ივნისამდე გაორმაგდა\">\n  <figcaption>რეგისტრაციები ყოველდღიური სერიების გაშვების შემდეგ.</figcaption>\n</figure>\n```\n\n`alt` აღწერს სურათს; `<figcaption>` ამატებს კონტექსტს. ეს ერთი და იგივე ტექსტი არ არის.\n\n## ციტატები\n\n- `<blockquote>` — გრძელი ციტატა, ცალკე ბლოკად\n- `<q>` — მოკლე ციტატა წინადადების შიგნით (ბრაუზერი ბრჭყალებს ამატებს)\n- `<cite>` — ნაწარმოების სათაური ან ციტატის წყარო\n\n```html\n<blockquote>\n  <p>წინსვლის საიდუმლო დაწყებაშია.</p>\n</blockquote>\n<p>— <cite>მარკ ტვენი</cite></p>\n```\n\nლენდინგ გვერდებზე მომხმარებლების შეფასებები ჩვეულებრივ ზუსტად ასე აიწყობა — `<figure>`, რომელშიც არის `<blockquote>` და `<figcaption>` ადამიანის სახელით."
+    "ka": "## სურათები წარწერით: `<figure>`\n\nროცა სურათს (ან დიაგრამას, ან კოდის მაგალითს) წარწერა აქვს, ორივე მოაქციე `<figure>`-ში. `<figcaption>` წარწერას სურათთან აკავშირებს დამხმარე ტექნოლოგიებისთვის:\n\n```html\n<figure>\n  <img src=\"chart.png\" alt=\"სვეტოვანი დიაგრამა: რეგისტრაციები მაისიდან ივნისამდე გაორმაგდა\">\n  <figcaption>რეგისტრაციები ყოველდღიური სერიების გაშვების შემდეგ.</figcaption>\n</figure>\n```\n\n`alt` აღწერს სურათს; `<figcaption>` ამატებს კონტექსტს. ეს ერთი და იგივე ტექსტი არ არის.\n\n## ციტატები\n\n- `<blockquote>` — გრძელი ციტატა, ცალკე ბლოკად\n- `<q>` — მოკლე ციტატა წინადადების შიგნით (ბრაუზერი ბრჭყალებს ამატებს)\n- `<cite>` — ნაწარმოების სათაური ან ციტატის წყარო\n\n```html\n<blockquote>\n  <p>წინსვლის საიდუმლო დაწყებაშია.</p>\n</blockquote>\n<p>— <cite>მარკ ტვენი</cite></p>\n```\n\nლენდინგ გვერდებზე მომხმარებლების შეფასებები ჩვეულებრივ ზუსტად ასე აიწყობა — `<figure>`, რომელშიც არის `<blockquote>` და `<figcaption>` ადამიანის სახელით.",
+    "es": "## Imágenes con pie de foto: `<figure>`\n\nCuando una imagen (o un gráfico, o un ejemplo de código) tiene un pie de foto, envuelve ambos en un `<figure>`. `<figcaption>` vincula el pie con la imagen para las tecnologías de asistencia:\n\n```html\n<figure>\n  <img src=\"chart.png\" alt=\"Gráfico de barras: los registros se duplicaron de mayo a junio\">\n  <figcaption>Registros tras lanzar las rachas diarias.</figcaption>\n</figure>\n```\n\nEl `alt` describe la imagen; el `<figcaption>` añade contexto. No son el mismo texto.\n\n## Citas\n\n- `<blockquote>` — una cita larga, mostrada como bloque propio\n- `<q>` — una cita corta dentro de una frase (el navegador añade las comillas)\n- `<cite>` — el título de una obra o la fuente de una cita\n\n```html\n<blockquote>\n  <p>El secreto para salir adelante es empezar.</p>\n</blockquote>\n<p>— <cite>Mark Twain</cite></p>\n```\n\nLos testimonios de las páginas de aterrizaje suelen construirse exactamente así: un `<figure>` con un `<blockquote>` y un `<figcaption>` con el nombre de la persona.",
+    "ru": "## Изображения с подписью: `<figure>`\n\nЕсли у изображения (или графика, или примера кода) есть подпись, оберни их вместе в `<figure>`. `<figcaption>` связывает подпись с изображением для вспомогательных технологий:\n\n```html\n<figure>\n  <img src=\"chart.png\" alt=\"Столбчатая диаграмма: регистрации выросли вдвое с мая по июнь\">\n  <figcaption>Регистрации после запуска ежедневных серий.</figcaption>\n</figure>\n```\n\n`alt` описывает изображение, а `<figcaption>` добавляет контекст. Это разные тексты.\n\n## Цитаты\n\n- `<blockquote>` — длинная цитата отдельным блоком\n- `<q>` — короткая цитата внутри предложения (браузер сам добавит кавычки)\n- `<cite>` — название произведения или источник цитаты\n\n```html\n<blockquote>\n  <p>Секрет успеха — просто начать.</p>\n</blockquote>\n<p>— <cite>Марк Твен</cite></p>\n```\n\nОтзывы на лендингах обычно делают именно так: `<figure>` с `<blockquote>` и `<figcaption>` с именем человека."
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Build a testimonial: a `<figure>` containing a `<blockquote>` (with a `<p>` quote inside) and a `<figcaption>` with the text **Nino, frontend developer**.",
-      "ka": "ააწყე შეფასება: `<figure>`, რომელშიც არის `<blockquote>` (შიგნით `<p>` ციტატით) და `<figcaption>` ტექსტით **Nino, frontend developer**."
+      "ka": "ააწყე შეფასება: `<figure>`, რომელშიც არის `<blockquote>` (შიგნით `<p>` ციტატით) და `<figcaption>` ტექსტით **Nino, frontend developer**.",
+      "es": "Crea un testimonio: un `<figure>` que contenga un `<blockquote>` (con una cita en un `<p>`) y un `<figcaption>` con el texto **Nino, frontend developer**.",
+      "ru": "Сделай отзыв: `<figure>`, внутри которого `<blockquote>` (с цитатой в `<p>`) и `<figcaption>` с текстом **Nino, frontend developer**."
     },
     "starterCode": "<h2>What learners say</h2>\n<!-- testimonial goes here -->\n",
     "solution": "<h2>What learners say</h2>\n<figure>\n  <blockquote>\n    <p>Ten minutes a day got me my first developer job.</p>\n  </blockquote>\n  <figcaption>Nino, frontend developer</figcaption>\n</figure>\n",
@@ -25,7 +31,9 @@
         "selector": "figure > blockquote p",
         "message": {
           "en": "Put a `<blockquote>` with a `<p>` inside the `<figure>`.",
-          "ka": "`<figure>`-ში ჩასვი `<blockquote>` `<p>`-ით."
+          "ka": "`<figure>`-ში ჩასვი `<blockquote>` `<p>`-ით.",
+          "es": "Pon un `<blockquote>` con un `<p>` dentro del `<figure>`.",
+          "ru": "Помести `<blockquote>` с `<p>` внутрь `<figure>`."
         }
       },
       {
@@ -34,7 +42,9 @@
         "text": "Nino, frontend developer",
         "message": {
           "en": "Add a `<figcaption>` saying “Nino, frontend developer”.",
-          "ka": "დაამატე `<figcaption>` ტექსტით „Nino, frontend developer“."
+          "ka": "დაამატე `<figcaption>` ტექსტით „Nino, frontend developer“.",
+          "es": "Añade un `<figcaption>` que diga “Nino, frontend developer”.",
+          "ru": "Добавь `<figcaption>` с текстом «Nino, frontend developer»."
         }
       }
     ]

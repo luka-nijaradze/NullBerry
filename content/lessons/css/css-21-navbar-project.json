@@ -5,17 +5,23 @@
   "xp": 30,
   "title": {
     "en": "Project: a professional navbar",
-    "ka": "პროექტი: პროფესიონალური ნავიგაცია"
+    "ka": "პროექტი: პროფესიონალური ნავიგაცია",
+    "es": "Proyecto: una barra de navegación profesional",
+    "ru": "Проект: профессиональная навигация"
   },
   "body": {
     "en": "## Build the component every site needs\n\nThe navigation bar is the most-used component on the web. A good one is a showcase of everything you've learned in this section:\n\n- **Flexbox** to line up the logo, links and button\n- **Sticky positioning** so it stays in reach\n- **Spacing** with `gap` and `padding`\n- **Typography** for a confident logo\n- **Button styling** for the call to action\n\n### The layout\n\n```\n[ Logo ]            [ Courses  Pricing  Blog ]  [ Sign up ]\n```\n\nThe trick: give the `.links` group `margin-left: auto`. In a flex container, an `auto` margin **eats all the free space**, pushing the links (and everything after them) to the right — while the logo stays on the left.\n\n```css\n.navbar { display: flex; align-items: center; gap: 24px; }\n.links  { margin-left: auto; display: flex; gap: 16px; }\n```\n\n### Polish\n\n- `align-items: center` keeps the logo, links and button vertically aligned even though they have different sizes.\n- A pill-shaped CTA button draws the eye to the one action you want visitors to take.\n- Sticky + `z-index` + a background so it stays readable while scrolling.\n\nTake your time on this one — you can reuse this navbar in every project you build.",
-    "ka": "## ააწყე კომპონენტი, რომელიც ყველა საიტს სჭირდება\n\nნავიგაციის ზოლი ვებში ყველაზე ხშირად გამოყენებული კომპონენტია. კარგი ნავიგაცია ყველაფრის ჩვენებაა, რაც ამ სექციაში ისწავლე:\n\n- **Flexbox** ლოგოს, ბმულებისა და ღილაკის გასასწორებლად\n- **Sticky პოზიციონირება**, რომ ყოველთვის ხელმისაწვდომი იყოს\n- **დაშორებები** `gap`-ით და `padding`-ით\n- **ტიპოგრაფია** თავდაჯერებული ლოგოსთვის\n- **ღილაკის სტილი** მოქმედებისკენ მოწოდებისთვის\n\n### განლაგება\n\n```\n[ ლოგო ]            [ კურსები  ფასები  ბლოგი ]  [ რეგისტრაცია ]\n```\n\nხრიკი: `.links` ჯგუფს მიეცი `margin-left: auto`. flex კონტეინერში `auto` margin **მთელ თავისუფალ სივრცეს ჭამს** და ბმულებს (და მათ შემდეგ ყველაფერს) მარჯვნივ უბიძგებს — ლოგო კი მარცხნივ რჩება.\n\n```css\n.navbar { display: flex; align-items: center; gap: 24px; }\n.links  { margin-left: auto; display: flex; gap: 16px; }\n```\n\n### დახვეწა\n\n- `align-items: center` ლოგოს, ბმულებს და ღილაკს ვერტიკალურად ასწორებს, მიუხედავად სხვადასხვა ზომისა.\n- „აბის“ ფორმის CTA ღილაკი ყურადღებას იმ ერთ მოქმედებაზე ამახვილებს, რომელიც გინდა, ვიზიტორებმა გააკეთონ.\n- Sticky + `z-index` + ფონი, რომ სქროლვისას წაკითხვადი დარჩეს.\n\nამ გაკვეთილს დრო დაუთმე — ამ ნავიგაციას ყველა პროექტში გამოიყენებ."
+    "ka": "## ააწყე კომპონენტი, რომელიც ყველა საიტს სჭირდება\n\nნავიგაციის ზოლი ვებში ყველაზე ხშირად გამოყენებული კომპონენტია. კარგი ნავიგაცია ყველაფრის ჩვენებაა, რაც ამ სექციაში ისწავლე:\n\n- **Flexbox** ლოგოს, ბმულებისა და ღილაკის გასასწორებლად\n- **Sticky პოზიციონირება**, რომ ყოველთვის ხელმისაწვდომი იყოს\n- **დაშორებები** `gap`-ით და `padding`-ით\n- **ტიპოგრაფია** თავდაჯერებული ლოგოსთვის\n- **ღილაკის სტილი** მოქმედებისკენ მოწოდებისთვის\n\n### განლაგება\n\n```\n[ ლოგო ]            [ კურსები  ფასები  ბლოგი ]  [ რეგისტრაცია ]\n```\n\nხრიკი: `.links` ჯგუფს მიეცი `margin-left: auto`. flex კონტეინერში `auto` margin **მთელ თავისუფალ სივრცეს ჭამს** და ბმულებს (და მათ შემდეგ ყველაფერს) მარჯვნივ უბიძგებს — ლოგო კი მარცხნივ რჩება.\n\n```css\n.navbar { display: flex; align-items: center; gap: 24px; }\n.links  { margin-left: auto; display: flex; gap: 16px; }\n```\n\n### დახვეწა\n\n- `align-items: center` ლოგოს, ბმულებს და ღილაკს ვერტიკალურად ასწორებს, მიუხედავად სხვადასხვა ზომისა.\n- „აბის“ ფორმის CTA ღილაკი ყურადღებას იმ ერთ მოქმედებაზე ამახვილებს, რომელიც გინდა, ვიზიტორებმა გააკეთონ.\n- Sticky + `z-index` + ფონი, რომ სქროლვისას წაკითხვადი დარჩეს.\n\nამ გაკვეთილს დრო დაუთმე — ამ ნავიგაციას ყველა პროექტში გამოიყენებ.",
+    "es": "## Construye el componente que necesita todo sitio\n\nLa barra de navegación es el componente más usado de la web. Una buena barra es un escaparate de todo lo que has aprendido en esta sección:\n\n- **Flexbox** para alinear el logo, los enlaces y el botón\n- **Posicionamiento sticky** para que siga a mano\n- **Espaciado** con `gap` y `padding`\n- **Tipografía** para un logo con personalidad\n- **Estilo de botón** para la llamada a la acción\n\n### La disposición\n\n```\n[ Logo ]            [ Cursos  Precios  Blog ]  [ Registrarse ]\n```\n\nEl truco: dale al grupo `.links` `margin-left: auto`. En un contenedor flex, un margen `auto` **se come todo el espacio libre** y empuja los enlaces (y todo lo que va después) a la derecha, mientras el logo se queda a la izquierda.\n\n```css\n.navbar { display: flex; align-items: center; gap: 24px; }\n.links  { margin-left: auto; display: flex; gap: 16px; }\n```\n\n### Pulido\n\n- `align-items: center` mantiene el logo, los enlaces y el botón alineados verticalmente aunque tengan tamaños distintos.\n- Un botón de llamada a la acción con forma de píldora atrae la mirada hacia la única acción que quieres que hagan los visitantes.\n- Sticky + `z-index` + un fondo para que siga siendo legible al desplazarse.\n\nTómate tu tiempo con esta: podrás reutilizar esta barra en todos tus proyectos.",
+    "ru": "## Собери компонент, который нужен каждому сайту\n\nПанель навигации — самый используемый компонент в вебе. Хорошая навигация — это витрина всего, что ты изучил в этом разделе:\n\n- **Flexbox**, чтобы выстроить логотип, ссылки и кнопку\n- **Липкое позиционирование**, чтобы она была под рукой\n- **Отступы** через `gap` и `padding`\n- **Типографика** для уверенного логотипа\n- **Стили кнопки** для призыва к действию\n\n### Раскладка\n\n```\n[ Логотип ]         [ Курсы  Цены  Блог ]  [ Регистрация ]\n```\n\nТрюк: дай группе `.links` `margin-left: auto`. Во flex-контейнере отступ `auto` **съедает всё свободное место** и отталкивает ссылки (и всё после них) вправо, а логотип остаётся слева.\n\n```css\n.navbar { display: flex; align-items: center; gap: 24px; }\n.links  { margin-left: auto; display: flex; gap: 16px; }\n```\n\n### Полировка\n\n- `align-items: center` выравнивает логотип, ссылки и кнопку по вертикали, даже если они разного размера.\n- Кнопка-«таблетка» с призывом к действию притягивает взгляд к единственному действию, которого ты ждёшь от посетителей.\n- Sticky + `z-index` + фон, чтобы навигация оставалась читаемой при прокрутке.\n\nНе торопись с этим проектом — такую навигацию можно переиспользовать в каждом твоём проекте."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Style the navbar: `.navbar` gets `display: flex`, `align-items: center`, `gap: 24px`, `position: sticky` and `top: 0`. `.logo` gets `font-weight: 700`. `.links` gets `margin-left: auto`, `display: flex` and `gap: 16px`. `.cta` gets `border-radius: 999px`.",
-      "ka": "გააფორმე ნავიგაცია: `.navbar`-ს — `display: flex`, `align-items: center`, `gap: 24px`, `position: sticky` და `top: 0`. `.logo`-ს — `font-weight: 700`. `.links`-ს — `margin-left: auto`, `display: flex` და `gap: 16px`. `.cta`-ს — `border-radius: 999px`."
+      "ka": "გააფორმე ნავიგაცია: `.navbar`-ს — `display: flex`, `align-items: center`, `gap: 24px`, `position: sticky` და `top: 0`. `.logo`-ს — `font-weight: 700`. `.links`-ს — `margin-left: auto`, `display: flex` და `gap: 16px`. `.cta`-ს — `border-radius: 999px`.",
+      "es": "Da estilo a la barra: `.navbar` lleva `display: flex`, `align-items: center`, `gap: 24px`, `position: sticky` y `top: 0`. `.logo` lleva `font-weight: 700`. `.links` lleva `margin-left: auto`, `display: flex` y `gap: 16px`. `.cta` lleva `border-radius: 999px`.",
+      "ru": "Оформи навигацию: `.navbar` получает `display: flex`, `align-items: center`, `gap: 24px`, `position: sticky` и `top: 0`. `.logo` получает `font-weight: 700`. `.links` получает `margin-left: auto`, `display: flex` и `gap: 16px`. `.cta` получает `border-radius: 999px`."
     },
     "html": "<header class=\"navbar\">\n  <a class=\"logo\" href=\"#\">Nullberry</a>\n  <nav class=\"links\">\n    <a href=\"#\">Courses</a>\n    <a href=\"#\">Pricing</a>\n    <a href=\"#\">Blog</a>\n  </nav>\n  <a class=\"cta\" href=\"#\">Sign up</a>\n</header>\n<p>Page content…</p>\n",
     "starterCode": ".navbar {\n  padding: 12px 16px;\n  background-color: white;\n\n}\n\n.logo {\n  font-size: 20px;\n\n}\n\n.links {\n\n}\n\n.cta {\n  padding: 8px 20px;\n  background-color: #6c5ce7;\n  color: white;\n\n}\n",
@@ -28,7 +34,9 @@
         "value": "flex",
         "message": {
           "en": "Give `.navbar` `display: flex`.",
-          "ka": "`.navbar`-ს მიეცი `display: flex`."
+          "ka": "`.navbar`-ს მიეცი `display: flex`.",
+          "es": "Dale a `.navbar` `display: flex`.",
+          "ru": "Дай `.navbar` `display: flex`."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "center",
         "message": {
           "en": "Give `.navbar` `align-items: center`.",
-          "ka": "`.navbar`-ს მიეცი `align-items: center`."
+          "ka": "`.navbar`-ს მიეცი `align-items: center`.",
+          "es": "Dale a `.navbar` `align-items: center`.",
+          "ru": "Дай `.navbar` `align-items: center`."
         }
       },
       {
@@ -48,7 +58,9 @@
         "value": "24px",
         "message": {
           "en": "Give `.navbar` `gap: 24px`.",
-          "ka": "`.navbar`-ს მიეცი `gap: 24px`."
+          "ka": "`.navbar`-ს მიეცი `gap: 24px`.",
+          "es": "Dale a `.navbar` `gap: 24px`.",
+          "ru": "Дай `.navbar` `gap: 24px`."
         }
       },
       {
@@ -58,7 +70,9 @@
         "value": "sticky",
         "message": {
           "en": "Make `.navbar` sticky with `position: sticky` and `top: 0`.",
-          "ka": "`.navbar` გახადე sticky: `position: sticky` და `top: 0`."
+          "ka": "`.navbar` გახადე sticky: `position: sticky` და `top: 0`.",
+          "es": "Haz `.navbar` sticky con `position: sticky` y `top: 0`.",
+          "ru": "Сделай `.navbar` липкой: `position: sticky` и `top: 0`."
         }
       },
       {
@@ -68,7 +82,9 @@
         "value": "0px",
         "message": {
           "en": "Add `top: 0` to `.navbar`.",
-          "ka": "`.navbar`-ს დაუმატე `top: 0`."
+          "ka": "`.navbar`-ს დაუმატე `top: 0`.",
+          "es": "Añade `top: 0` a `.navbar`.",
+          "ru": "Добавь `.navbar` `top: 0`."
         }
       },
       {
@@ -78,7 +94,9 @@
         "value": "700",
         "message": {
           "en": "Give `.logo` `font-weight: 700`.",
-          "ka": "`.logo`-ს მიეცი `font-weight: 700`."
+          "ka": "`.logo`-ს მიეცი `font-weight: 700`.",
+          "es": "Dale a `.logo` `font-weight: 700`.",
+          "ru": "Дай `.logo` `font-weight: 700`."
         }
       },
       {
@@ -88,7 +106,9 @@
         "value": "flex",
         "message": {
           "en": "Give `.links` `display: flex`.",
-          "ka": "`.links`-ს მიეცი `display: flex`."
+          "ka": "`.links`-ს მიეცი `display: flex`.",
+          "es": "Dale a `.links` `display: flex`.",
+          "ru": "Дай `.links` `display: flex`."
         }
       },
       {
@@ -98,7 +118,9 @@
         "value": "16px",
         "message": {
           "en": "Give `.links` `gap: 16px`.",
-          "ka": "`.links`-ს მიეცი `gap: 16px`."
+          "ka": "`.links`-ს მიეცი `gap: 16px`.",
+          "es": "Dale a `.links` `gap: 16px`.",
+          "ru": "Дай `.links` `gap: 16px`."
         }
       },
       {
@@ -108,7 +130,9 @@
         "value": "999px",
         "message": {
           "en": "Give `.cta` `border-radius: 999px`.",
-          "ka": "`.cta`-ს მიეცი `border-radius: 999px`."
+          "ka": "`.cta`-ს მიეცი `border-radius: 999px`.",
+          "es": "Dale a `.cta` `border-radius: 999px`.",
+          "ru": "Дай `.cta` `border-radius: 999px`."
         }
       }
     ]

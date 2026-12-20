@@ -5,17 +5,23 @@
   "xp": 30,
   "title": {
     "en": "reduce: from many to one",
-    "ka": "reduce: ბევრიდან ერთამდე"
+    "ka": "reduce: ბევრიდან ერთამდე",
+    "es": "reduce: de muchos a uno",
+    "ru": "reduce: из многих в одно"
   },
   "body": {
     "en": "## Boiling an array down to one value\n\n`map` and `filter` return arrays. `reduce` combines all items into **a single value** — a total, a maximum, an object, anything.\n\n```js\nconst prices = [10, 20, 30];\nconst total = prices.reduce((sum, price) => sum + price, 0);   // 60\n```\n\nIt takes two arguments:\n\n1. A **reducer** function `(accumulator, item) => newAccumulator`\n2. The **starting value** of the accumulator (`0` here)\n\nStep by step:\n\n- start: `sum = 0`\n- item 10 → `sum = 0 + 10 = 10`\n- item 20 → `sum = 10 + 20 = 30`\n- item 30 → `sum = 30 + 30 = 60` ✅\n\nIt's exactly the accumulator loop you already know, in one line.\n\n### Real example: a shopping cart\n\n```js\nconst cart = [\n  { name: \"T-shirt\", price: 20, quantity: 2 },\n  { name: \"Mug\", price: 8, quantity: 1 },\n];\n\nconst total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);  // 48\n```\n\n> **Always pass a starting value.** Without it, `reduce` crashes on an empty array — and an empty cart is a very real situation.",
-    "ka": "## მასივის ერთ მნიშვნელობამდე დაყვანა\n\n`map` და `filter` მასივებს აბრუნებს. `reduce` ყველა ელემენტს **ერთ მნიშვნელობად** აერთიანებს — ჯამად, მაქსიმუმად, ობიექტად, ნებისმიერ რამედ.\n\n```js\nconst prices = [10, 20, 30];\nconst total = prices.reduce((sum, price) => sum + price, 0);   // 60\n```\n\nის ორ არგუმენტს იღებს:\n\n1. **reducer** ფუნქციას `(accumulator, item) => newAccumulator`\n2. დამგროვებლის **საწყის მნიშვნელობას** (აქ `0`)\n\nნაბიჯ-ნაბიჯ:\n\n- დასაწყისი: `sum = 0`\n- ელემენტი 10 → `sum = 0 + 10 = 10`\n- ელემენტი 20 → `sum = 10 + 20 = 30`\n- ელემენტი 30 → `sum = 30 + 30 = 60` ✅\n\nეს ზუსტად ის დამგროვებლის ციკლია, რომელიც უკვე იცი, ერთ ხაზში.\n\n### რეალური მაგალითი: საყიდლების კალათა\n\n```js\nconst cart = [\n  { name: \"T-shirt\", price: 20, quantity: 2 },\n  { name: \"Mug\", price: 8, quantity: 1 },\n];\n\nconst total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);  // 48\n```\n\n> **ყოველთვის მიუთითე საწყისი მნიშვნელობა.** მის გარეშე `reduce` ცარიელ მასივზე ავარიულად ჩერდება — ცარიელი კალათა კი ძალიან რეალური სიტუაციაა."
+    "ka": "## მასივის ერთ მნიშვნელობამდე დაყვანა\n\n`map` და `filter` მასივებს აბრუნებს. `reduce` ყველა ელემენტს **ერთ მნიშვნელობად** აერთიანებს — ჯამად, მაქსიმუმად, ობიექტად, ნებისმიერ რამედ.\n\n```js\nconst prices = [10, 20, 30];\nconst total = prices.reduce((sum, price) => sum + price, 0);   // 60\n```\n\nის ორ არგუმენტს იღებს:\n\n1. **reducer** ფუნქციას `(accumulator, item) => newAccumulator`\n2. დამგროვებლის **საწყის მნიშვნელობას** (აქ `0`)\n\nნაბიჯ-ნაბიჯ:\n\n- დასაწყისი: `sum = 0`\n- ელემენტი 10 → `sum = 0 + 10 = 10`\n- ელემენტი 20 → `sum = 10 + 20 = 30`\n- ელემენტი 30 → `sum = 30 + 30 = 60` ✅\n\nეს ზუსტად ის დამგროვებლის ციკლია, რომელიც უკვე იცი, ერთ ხაზში.\n\n### რეალური მაგალითი: საყიდლების კალათა\n\n```js\nconst cart = [\n  { name: \"T-shirt\", price: 20, quantity: 2 },\n  { name: \"Mug\", price: 8, quantity: 1 },\n];\n\nconst total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);  // 48\n```\n\n> **ყოველთვის მიუთითე საწყისი მნიშვნელობა.** მის გარეშე `reduce` ცარიელ მასივზე ავარიულად ჩერდება — ცარიელი კალათა კი ძალიან რეალური სიტუაციაა.",
+    "es": "## Reducir un array a un solo valor\n\n`map` y `filter` devuelven arrays. `reduce` combina todos los elementos en **un único valor**: un total, un máximo, un objeto, lo que sea.\n\n```js\nconst prices = [10, 20, 30];\nconst total = prices.reduce((sum, price) => sum + price, 0);   // 60\n```\n\nRecibe dos argumentos:\n\n1. Una función **reductora** `(acumulador, elemento) => nuevoAcumulador`\n2. El **valor inicial** del acumulador (`0` aquí)\n\nPaso a paso:\n\n- inicio: `sum = 0`\n- elemento 10 → `sum = 0 + 10 = 10`\n- elemento 20 → `sum = 10 + 20 = 30`\n- elemento 30 → `sum = 30 + 30 = 60` ✅\n\nEs exactamente el bucle acumulador que ya conoces, en una línea.\n\n### Ejemplo real: un carrito de compra\n\n```js\nconst cart = [\n  { name: \"Camiseta\", price: 20, quantity: 2 },\n  { name: \"Taza\", price: 8, quantity: 1 },\n];\n\nconst total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);  // 48\n```\n\n> **Pasa siempre un valor inicial.** Sin él, `reduce` falla con un array vacío, y un carrito vacío es una situación muy real.",
+    "ru": "## Сводим массив к одному значению\n\n`map` и `filter` возвращают массивы. `reduce` объединяет все элементы в **одно значение** — сумму, максимум, объект, что угодно.\n\n```js\nconst prices = [10, 20, 30];\nconst total = prices.reduce((sum, price) => sum + price, 0);   // 60\n```\n\nОн принимает два аргумента:\n\n1. Функцию-**редьюсер** `(аккумулятор, элемент) => новыйАккумулятор`\n2. **Начальное значение** аккумулятора (здесь `0`)\n\nПо шагам:\n\n- начало: `sum = 0`\n- элемент 10 → `sum = 0 + 10 = 10`\n- элемент 20 → `sum = 10 + 20 = 30`\n- элемент 30 → `sum = 30 + 30 = 60` ✅\n\nЭто тот же цикл-накопитель, который ты уже знаешь, только в одну строку.\n\n### Реальный пример: корзина покупок\n\n```js\nconst cart = [\n  { name: \"Футболка\", price: 20, quantity: 2 },\n  { name: \"Кружка\", price: 8, quantity: 1 },\n];\n\nconst total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);  // 48\n```\n\n> **Всегда передавай начальное значение.** Без него `reduce` падает на пустом массиве — а пустая корзина встречается постоянно."
   },
   "exercise": {
     "language": "js",
     "instructions": {
       "en": "Write `cartTotal(items)` that uses `reduce` to return the total price of a cart. Each item has `price` and `quantity`. An empty cart costs `0`.",
-      "ka": "დაწერე `cartTotal(items)`, რომელიც `reduce`-ით აბრუნებს კალათის ჯამურ ფასს. თითოეულ ელემენტს აქვს `price` და `quantity`. ცარიელი კალათა ღირს `0`."
+      "ka": "დაწერე `cartTotal(items)`, რომელიც `reduce`-ით აბრუნებს კალათის ჯამურ ფასს. თითოეულ ელემენტს აქვს `price` და `quantity`. ცარიელი კალათა ღირს `0`.",
+      "es": "Escribe `cartTotal(items)` que use `reduce` para devolver el precio total de un carrito. Cada elemento tiene `price` y `quantity`. Un carrito vacío cuesta `0`.",
+      "ru": "Напиши `cartTotal(items)`, которая с помощью `reduce` возвращает общую стоимость корзины. У каждого товара есть `price` и `quantity`. Пустая корзина стоит `0`."
     },
     "starterCode": "function cartTotal(items) {\n  // return items.reduce(...)\n}\n",
     "solution": "function cartTotal(items) {\n  return items.reduce((sum, item) => sum + item.price * item.quantity, 0);\n}\n",
@@ -60,7 +66,9 @@
         ],
         "message": {
           "en": "The cart in the example should total `48`, and an empty cart `0`.",
-          "ka": "მაგალითის კალათის ჯამი უნდა იყოს `48`, ცარიელი კალათისა — `0`."
+          "ka": "მაგალითის კალათის ჯამი უნდა იყოს `48`, ცარიელი კალათისა — `0`.",
+          "es": "El carrito del ejemplo debe sumar `48`, y un carrito vacío, `0`.",
+          "ru": "Корзина из примера должна стоить `48`, а пустая — `0`."
         }
       }
     ]

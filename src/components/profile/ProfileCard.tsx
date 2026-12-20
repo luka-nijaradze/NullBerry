@@ -1,11 +1,13 @@
+import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
+import { localize } from "@/lib/content/schema";
 import { getCosmetic, type Loadout } from "@/lib/cosmetics/catalog";
 import { ProfileAvatar } from "./ProfileAvatar";
 
 type ProfileCardProps = {
   displayName: string;
   loadout: Loadout;
-  locale: "en" | "ka";
+  locale: Locale;
   /** Already-translated "Level {n}" text. */
   levelLabel: string;
   /** Optional buttons on the right (e.g. "Customize"). */
@@ -49,7 +51,7 @@ export function ProfileCard({
                   darkBanner ? "bg-ink text-sun-100" : "bg-flame-100 text-flame-700",
                 )}
               >
-                {title.name[locale]}
+                {localize(title.name, locale)}
               </span>
             )}
             <span className="bg-sun-100 text-sun-600 rounded-full px-3 py-1 text-sm font-extrabold">

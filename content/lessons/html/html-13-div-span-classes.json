@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "div, span, classes and ids",
-    "ka": "div, span, კლასები და id-ები"
+    "ka": "div, span, კლასები და id-ები",
+    "es": "div, span, clases e ids",
+    "ru": "div, span, классы и id"
   },
   "body": {
     "en": "## Generic containers\n\nWhen no semantic tag fits, use a generic one:\n\n- `<div>` — a **block** container. It starts on a new line and takes the full width. Used to group things for layout.\n- `<span>` — an **inline** container. It sits inside a line of text. Used to style a few words.\n\n```html\n<div class=\"card\">\n  <h3>Pro plan</h3>\n  <p>Only <span class=\"price\">$9</span> per month</p>\n</div>\n```\n\nOn their own, `<div>` and `<span>` do nothing visible — they become useful together with CSS and JavaScript.\n\n## Naming elements: `class` and `id`\n\n- `class` — a **reusable** label. Many elements can share it, and one element can have several: `class=\"card featured\"`.\n- `id` — a **unique** name. Only one element on the page may have a given id.\n\n```html\n<div class=\"card\" id=\"pro-plan\">...</div>\n```\n\nCSS targets them with `.card` and `#pro-plan`; JavaScript finds them the same way. Links can jump to an id: `<a href=\"#pro-plan\">`.\n\n### Naming tips\n\nName things by **what they are**, not how they look: `class=\"error-message\"` survives a redesign; `class=\"red-text\"` doesn't. Use lowercase words joined with hyphens.",
-    "ka": "## უნივერსალური კონტეინერები\n\nროცა არცერთი სემანტიკური თეგი არ ერგება, გამოიყენე უნივერსალური:\n\n- `<div>` — **ბლოკური** კონტეინერი. იწყება ახალი ხაზიდან და მთელ სიგანეს იკავებს. გამოიყენება ელემენტების დასაჯგუფებლად განლაგებისთვის.\n- `<span>` — **ხაზოვანი** კონტეინერი. ტექსტის ხაზის შიგნით დგას. გამოიყენება რამდენიმე სიტყვის სტილისთვის.\n\n```html\n<div class=\"card\">\n  <h3>Pro გეგმა</h3>\n  <p>მხოლოდ <span class=\"price\">$9</span> თვეში</p>\n</div>\n```\n\nთავისთავად `<div>` და `<span>` არაფერს ცვლის ვიზუალურად — ისინი სასარგებლო ხდება CSS-თან და JavaScript-თან ერთად.\n\n## ელემენტების დასახელება: `class` და `id`\n\n- `class` — **მრავალჯერადი** იარლიყი. ბევრ ელემენტს შეიძლება ჰქონდეს, და ერთ ელემენტს შეიძლება რამდენიმე ჰქონდეს: `class=\"card featured\"`.\n- `id` — **უნიკალური** სახელი. გვერდზე მოცემული id მხოლოდ ერთ ელემენტს შეიძლება ჰქონდეს.\n\n```html\n<div class=\"card\" id=\"pro-plan\">...</div>\n```\n\nCSS მათ მიმართავს `.card`-ით და `#pro-plan`-ით; JavaScript-იც ასევე პოულობს. ბმულს შეუძლია id-ზე გადასვლა: `<a href=\"#pro-plan\">`.\n\n### დასახელების რჩევები\n\nდაასახელე ელემენტები იმით, **რა არიან** და არა როგორ გამოიყურებიან: `class=\"error-message\"` დიზაინის შეცვლას გადაურჩება; `class=\"red-text\"` — ვერა. გამოიყენე პატარა ასოები და სიტყვები დეფისით შეაერთე."
+    "ka": "## უნივერსალური კონტეინერები\n\nროცა არცერთი სემანტიკური თეგი არ ერგება, გამოიყენე უნივერსალური:\n\n- `<div>` — **ბლოკური** კონტეინერი. იწყება ახალი ხაზიდან და მთელ სიგანეს იკავებს. გამოიყენება ელემენტების დასაჯგუფებლად განლაგებისთვის.\n- `<span>` — **ხაზოვანი** კონტეინერი. ტექსტის ხაზის შიგნით დგას. გამოიყენება რამდენიმე სიტყვის სტილისთვის.\n\n```html\n<div class=\"card\">\n  <h3>Pro გეგმა</h3>\n  <p>მხოლოდ <span class=\"price\">$9</span> თვეში</p>\n</div>\n```\n\nთავისთავად `<div>` და `<span>` არაფერს ცვლის ვიზუალურად — ისინი სასარგებლო ხდება CSS-თან და JavaScript-თან ერთად.\n\n## ელემენტების დასახელება: `class` და `id`\n\n- `class` — **მრავალჯერადი** იარლიყი. ბევრ ელემენტს შეიძლება ჰქონდეს, და ერთ ელემენტს შეიძლება რამდენიმე ჰქონდეს: `class=\"card featured\"`.\n- `id` — **უნიკალური** სახელი. გვერდზე მოცემული id მხოლოდ ერთ ელემენტს შეიძლება ჰქონდეს.\n\n```html\n<div class=\"card\" id=\"pro-plan\">...</div>\n```\n\nCSS მათ მიმართავს `.card`-ით და `#pro-plan`-ით; JavaScript-იც ასევე პოულობს. ბმულს შეუძლია id-ზე გადასვლა: `<a href=\"#pro-plan\">`.\n\n### დასახელების რჩევები\n\nდაასახელე ელემენტები იმით, **რა არიან** და არა როგორ გამოიყურებიან: `class=\"error-message\"` დიზაინის შეცვლას გადაურჩება; `class=\"red-text\"` — ვერა. გამოიყენე პატარა ასოები და სიტყვები დეფისით შეაერთე.",
+    "es": "## Contenedores genéricos\n\nCuando ninguna etiqueta semántica encaja, usa una genérica:\n\n- `<div>` — un contenedor de **bloque**. Empieza en una línea nueva y ocupa todo el ancho. Se usa para agrupar cosas en la maquetación.\n- `<span>` — un contenedor **en línea**. Va dentro de una línea de texto. Se usa para dar estilo a unas pocas palabras.\n\n```html\n<div class=\"card\">\n  <h3>Plan Pro</h3>\n  <p>Solo <span class=\"price\">$9</span> al mes</p>\n</div>\n```\n\nPor sí solos, `<div>` y `<span>` no hacen nada visible: se vuelven útiles junto con CSS y JavaScript.\n\n## Nombrar elementos: `class` e `id`\n\n- `class` — una etiqueta **reutilizable**. Muchos elementos pueden compartirla, y un elemento puede tener varias: `class=\"card featured\"`.\n- `id` — un nombre **único**. Solo un elemento de la página puede tener un id concreto.\n\n```html\n<div class=\"card\" id=\"pro-plan\">...</div>\n```\n\nCSS los selecciona con `.card` y `#pro-plan`; JavaScript los encuentra igual. Los enlaces pueden saltar a un id: `<a href=\"#pro-plan\">`.\n\n### Consejos para nombrar\n\nNombra las cosas por **lo que son**, no por cómo se ven: `class=\"error-message\"` sobrevive a un rediseño; `class=\"red-text\"` no. Usa palabras en minúscula unidas con guiones.",
+    "ru": "## Универсальные контейнеры\n\nКогда ни один семантический тег не подходит, используй универсальный:\n\n- `<div>` — **блочный** контейнер. Начинается с новой строки и занимает всю ширину. Нужен, чтобы группировать элементы для раскладки.\n- `<span>` — **строчный** контейнер. Находится внутри строки текста. Нужен, чтобы оформить несколько слов.\n\n```html\n<div class=\"card\">\n  <h3>Тариф Pro</h3>\n  <p>Всего <span class=\"price\">$9</span> в месяц</p>\n</div>\n```\n\nСами по себе `<div>` и `<span>` ничего видимого не делают — они становятся полезными вместе с CSS и JavaScript.\n\n## Имена элементов: `class` и `id`\n\n- `class` — **многоразовая** метка. Её могут разделять многие элементы, а у одного элемента их может быть несколько: `class=\"card featured\"`.\n- `id` — **уникальное** имя. Конкретный id может быть только у одного элемента на странице.\n\n```html\n<div class=\"card\" id=\"pro-plan\">...</div>\n```\n\nCSS выбирает их через `.card` и `#pro-plan`; JavaScript находит так же. Ссылки могут вести к id: `<a href=\"#pro-plan\">`.\n\n### Советы по именам\n\nНазывай вещи по тому, **чем они являются**, а не как выглядят: `class=\"error-message\"` переживёт редизайн, а `class=\"red-text\"` — нет. Используй строчные слова через дефис."
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Build two plan cards: two `<div class=\"card\">`s. Each has an `<h3>` and a `<p>` with the price inside a `<span class=\"price\">`. Give the **second** card the id `featured`.",
-      "ka": "ააწყე ორი გეგმის ბარათი: ორი `<div class=\"card\">`. თითოეულს აქვს `<h3>` და `<p>`, სადაც ფასი არის `<span class=\"price\">`-ში. **მეორე** ბარათს მიეცი id `featured`."
+      "ka": "ააწყე ორი გეგმის ბარათი: ორი `<div class=\"card\">`. თითოეულს აქვს `<h3>` და `<p>`, სადაც ფასი არის `<span class=\"price\">`-ში. **მეორე** ბარათს მიეცი id `featured`.",
+      "es": "Crea dos tarjetas de planes: dos `<div class=\"card\">`. Cada una tiene un `<h3>` y un `<p>` con el precio dentro de un `<span class=\"price\">`. Dale a la **segunda** tarjeta el id `featured`.",
+      "ru": "Сделай две карточки тарифов: два `<div class=\"card\">`. В каждой — `<h3>` и `<p>` с ценой внутри `<span class=\"price\">`. Дай **второй** карточке id `featured`."
     },
     "starterCode": "<h2>Pricing</h2>\n<!-- two cards -->\n",
     "solution": "<h2>Pricing</h2>\n<div class=\"card\">\n  <h3>Free</h3>\n  <p>Only <span class=\"price\">$0</span> per month</p>\n</div>\n<div class=\"card\" id=\"featured\">\n  <h3>Pro</h3>\n  <p>Only <span class=\"price\">$9</span> per month</p>\n</div>\n",
@@ -26,7 +32,9 @@
         "count": 2,
         "message": {
           "en": "Add exactly two `<div class=\"card\">`s.",
-          "ka": "დაამატე ზუსტად ორი `<div class=\"card\">`."
+          "ka": "დაამატე ზუსტად ორი `<div class=\"card\">`.",
+          "es": "Añade exactamente dos `<div class=\"card\">`.",
+          "ru": "Добавь ровно два `<div class=\"card\">`."
         }
       },
       {
@@ -35,7 +43,9 @@
         "count": 2,
         "message": {
           "en": "Each card needs an `<h3>`.",
-          "ka": "თითოეულ ბარათს სჭირდება `<h3>`."
+          "ka": "თითოეულ ბარათს სჭირდება `<h3>`.",
+          "es": "Cada tarjeta necesita un `<h3>`.",
+          "ru": "В каждой карточке нужен `<h3>`."
         }
       },
       {
@@ -44,7 +54,9 @@
         "count": 2,
         "message": {
           "en": "Each card needs a `<span class=\"price\">` inside its `<p>`.",
-          "ka": "თითოეულ ბარათს `<p>`-ში სჭირდება `<span class=\"price\">`."
+          "ka": "თითოეულ ბარათს `<p>`-ში სჭირდება `<span class=\"price\">`.",
+          "es": "Cada tarjeta necesita un `<span class=\"price\">` dentro de su `<p>`.",
+          "ru": "В каждой карточке нужен `<span class=\"price\">` внутри `<p>`."
         }
       },
       {
@@ -52,7 +64,9 @@
         "selector": "div.card + div.card#featured",
         "message": {
           "en": "Give the second card `id=\"featured\"`.",
-          "ka": "მეორე ბარათს მიეცი `id=\"featured\"`."
+          "ka": "მეორე ბარათს მიეცი `id=\"featured\"`.",
+          "es": "Dale a la segunda tarjeta `id=\"featured\"`.",
+          "ru": "Дай второй карточке `id=\"featured\"`."
         }
       }
     ]

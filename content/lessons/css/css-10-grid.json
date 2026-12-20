@@ -5,17 +5,23 @@
   "xp": 30,
   "title": {
     "en": "CSS Grid",
-    "ka": "CSS Grid"
+    "ka": "CSS Grid",
+    "es": "CSS Grid",
+    "ru": "CSS Grid"
   },
   "body": {
     "en": "## Two-dimensional layout\n\nFlexbox works in **one** direction at a time (a row *or* a column). **Grid** controls rows **and** columns together — perfect for card galleries, dashboards and whole page layouts.\n\n```css\n.gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n```\n\n- `display: grid` — turns on grid for the container's children.\n- `grid-template-columns` — defines the columns. `1fr` means \"one **fr**action of the free space\". `repeat(3, 1fr)` = three equal columns. You can mix units: `200px 1fr` = a fixed sidebar and a flexible main area.\n- `gap` — space between rows and columns.\n\nItems fill the cells in order, and new rows are created automatically.\n\n### The responsive grid trick\n\n```css\ngrid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n```\n\n\"Fit as many columns as you can, each at least 200px wide.\" Four columns on a laptop, two on a tablet, one on a phone — with a single line and no media queries.\n\n### Flexbox or Grid?\n\n- Items in a single line, sized by their content → **Flexbox** (navbars, buttons, tags)\n- Rows *and* columns that must line up → **Grid** (galleries, pricing tables, layouts)\n\nProfessionals use both, often together.",
-    "ka": "## ორგანზომილებიანი განლაგება\n\nFlexbox ერთდროულად **ერთ** მიმართულებით მუშაობს (მწკრივი *ან* სვეტი). **Grid** აკონტროლებს სტრიქონებს **და** სვეტებს ერთად — იდეალურია ბარათების გალერეებისთვის, დაფებისთვის და მთლიანი გვერდის განლაგებისთვის.\n\n```css\n.gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n```\n\n- `display: grid` — რთავს grid-ს კონტეინერის შვილებისთვის.\n- `grid-template-columns` — განსაზღვრავს სვეტებს. `1fr` ნიშნავს „თავისუფალი სივრცის ერთი **fr**აქცია“. `repeat(3, 1fr)` = სამი თანაბარი სვეტი. ერთეულების შერევაც შეიძლება: `200px 1fr` = ფიქსირებული გვერდითი პანელი და მოქნილი მთავარი არე.\n- `gap` — სივრცე სტრიქონებსა და სვეტებს შორის.\n\nელემენტები უჯრებს თანმიმდევრობით ავსებენ, და ახალი სტრიქონები ავტომატურად იქმნება.\n\n### რესპონსიული grid-ის ხრიკი\n\n```css\ngrid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n```\n\n„მოათავსე რამდენი სვეტიც შეგიძლია, თითოეული მინიმუმ 200px სიგანის.“ ოთხი სვეტი ლეპტოპზე, ორი პლანშეტზე, ერთი ტელეფონზე — ერთი ხაზით და media query-ების გარეშე.\n\n### Flexbox თუ Grid?\n\n- ელემენტები ერთ ხაზზე, შინაარსის ზომით → **Flexbox** (ნავიგაცია, ღილაკები, თეგები)\n- სტრიქონები *და* სვეტები, რომლებიც უნდა გასწორდეს → **Grid** (გალერეები, ფასების ცხრილები, განლაგებები)\n\nპროფესიონალები ორივეს იყენებენ, ხშირად ერთად."
+    "ka": "## ორგანზომილებიანი განლაგება\n\nFlexbox ერთდროულად **ერთ** მიმართულებით მუშაობს (მწკრივი *ან* სვეტი). **Grid** აკონტროლებს სტრიქონებს **და** სვეტებს ერთად — იდეალურია ბარათების გალერეებისთვის, დაფებისთვის და მთლიანი გვერდის განლაგებისთვის.\n\n```css\n.gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n```\n\n- `display: grid` — რთავს grid-ს კონტეინერის შვილებისთვის.\n- `grid-template-columns` — განსაზღვრავს სვეტებს. `1fr` ნიშნავს „თავისუფალი სივრცის ერთი **fr**აქცია“. `repeat(3, 1fr)` = სამი თანაბარი სვეტი. ერთეულების შერევაც შეიძლება: `200px 1fr` = ფიქსირებული გვერდითი პანელი და მოქნილი მთავარი არე.\n- `gap` — სივრცე სტრიქონებსა და სვეტებს შორის.\n\nელემენტები უჯრებს თანმიმდევრობით ავსებენ, და ახალი სტრიქონები ავტომატურად იქმნება.\n\n### რესპონსიული grid-ის ხრიკი\n\n```css\ngrid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n```\n\n„მოათავსე რამდენი სვეტიც შეგიძლია, თითოეული მინიმუმ 200px სიგანის.“ ოთხი სვეტი ლეპტოპზე, ორი პლანშეტზე, ერთი ტელეფონზე — ერთი ხაზით და media query-ების გარეშე.\n\n### Flexbox თუ Grid?\n\n- ელემენტები ერთ ხაზზე, შინაარსის ზომით → **Flexbox** (ნავიგაცია, ღილაკები, თეგები)\n- სტრიქონები *და* სვეტები, რომლებიც უნდა გასწორდეს → **Grid** (გალერეები, ფასების ცხრილები, განლაგებები)\n\nპროფესიონალები ორივეს იყენებენ, ხშირად ერთად.",
+    "es": "## Maquetación en dos dimensiones\n\nFlexbox trabaja en **una** dirección cada vez (una fila *o* una columna). **Grid** controla filas **y** columnas a la vez: perfecto para galerías de tarjetas, paneles y la estructura de páginas enteras.\n\n```css\n.gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n```\n\n- `display: grid` — activa la cuadrícula para los hijos del contenedor.\n- `grid-template-columns` — define las columnas. `1fr` significa \"una **fr**acción del espacio libre\". `repeat(3, 1fr)` = tres columnas iguales. Puedes mezclar unidades: `200px 1fr` = una barra lateral fija y una zona principal flexible.\n- `gap` — espacio entre filas y columnas.\n\nLos elementos llenan las celdas en orden, y las filas nuevas se crean automáticamente.\n\n### El truco de la cuadrícula adaptable\n\n```css\ngrid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n```\n\n\"Mete tantas columnas como quepan, cada una de al menos 200px de ancho.\" Cuatro columnas en un portátil, dos en una tableta, una en un móvil, con una sola línea y sin media queries.\n\n### ¿Flexbox o Grid?\n\n- Elementos en una sola línea, con el tamaño según su contenido → **Flexbox** (barras de navegación, botones, etiquetas)\n- Filas *y* columnas que deben alinearse → **Grid** (galerías, tablas de precios, estructuras de página)\n\nLos profesionales usan ambos, a menudo juntos.",
+    "ru": "## Двумерная раскладка\n\nFlexbox работает в **одном** направлении за раз (строка *или* столбец). **Grid** управляет строками **и** столбцами одновременно — идеально для галерей карточек, дашбордов и раскладки целых страниц.\n\n```css\n.gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n```\n\n- `display: grid` — включает сетку для потомков контейнера.\n- `grid-template-columns` — задаёт столбцы. `1fr` означает «одна **доля** (fraction) свободного места». `repeat(3, 1fr)` = три равных столбца. Единицы можно смешивать: `200px 1fr` = фиксированная боковая панель и гибкая основная область.\n- `gap` — промежуток между строками и столбцами.\n\nЭлементы заполняют ячейки по порядку, а новые строки создаются автоматически.\n\n### Трюк с адаптивной сеткой\n\n```css\ngrid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n```\n\n«Помести столько столбцов, сколько влезет, каждый не уже 200px». Четыре столбца на ноутбуке, два на планшете, один на телефоне — одной строкой и без медиазапросов.\n\n### Flexbox или Grid?\n\n- Элементы в одну линию, размер по содержимому → **Flexbox** (навигация, кнопки, теги)\n- Строки *и* столбцы, которые должны совпадать → **Grid** (галереи, таблицы цен, раскладки)\n\nПрофессионалы используют оба, часто вместе."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Turn `.gallery` into a grid with **three equal columns** (`repeat(3, 1fr)`) and `gap: 16px`.",
-      "ka": "`.gallery` გადააქციე grid-ად **სამი თანაბარი სვეტით** (`repeat(3, 1fr)`) და `gap: 16px`-ით."
+      "ka": "`.gallery` გადააქციე grid-ად **სამი თანაბარი სვეტით** (`repeat(3, 1fr)`) და `gap: 16px`-ით.",
+      "es": "Convierte `.gallery` en una cuadrícula con **tres columnas iguales** (`repeat(3, 1fr)`) y `gap: 16px`.",
+      "ru": "Преврати `.gallery` в сетку из **трёх равных столбцов** (`repeat(3, 1fr)`) с `gap: 16px`."
     },
     "html": "<div class=\"gallery\">\n  <div class=\"tile\">HTML</div>\n  <div class=\"tile\">CSS</div>\n  <div class=\"tile\">JavaScript</div>\n  <div class=\"tile\">Git</div>\n  <div class=\"tile\">React</div>\n  <div class=\"tile\">Node</div>\n</div>\n",
     "starterCode": ".gallery {\n\n}\n\n.tile {\n  padding: 24px;\n  background-color: #efeaff;\n  text-align: center;\n}\n",
@@ -28,7 +34,9 @@
         "value": "grid",
         "message": {
           "en": "Give `.gallery` `display: grid`.",
-          "ka": "`.gallery`-ს მიეცი `display: grid`."
+          "ka": "`.gallery`-ს მიეცი `display: grid`.",
+          "es": "Dale a `.gallery` `display: grid`.",
+          "ru": "Дай `.gallery` `display: grid`."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "16px",
         "message": {
           "en": "Give `.gallery` `gap: 16px`.",
-          "ka": "`.gallery`-ს მიეცი `gap: 16px`."
+          "ka": "`.gallery`-ს მიეცი `gap: 16px`.",
+          "es": "Dale a `.gallery` `gap: 16px`.",
+          "ru": "Дай `.gallery` `gap: 16px`."
         }
       }
     ]

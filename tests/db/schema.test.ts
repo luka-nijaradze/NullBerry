@@ -119,6 +119,13 @@ describe("row level security", () => {
 });
 
 describe("constraints", () => {
+  it("accepts every supported language", async () => {
+    for (const locale of ["en", "es", "ru", "ka"]) {
+      await db.query("update profiles set locale = $2 where id = $1", [alice, locale]);
+    }
+    await db.query("update profiles set locale = 'ka' where id = $1", [alice]);
+  });
+
   it("rejects invalid settings", async () => {
     await expect(
       db.query("update profiles set daily_goal_xp = 7 where id = $1", [alice]),

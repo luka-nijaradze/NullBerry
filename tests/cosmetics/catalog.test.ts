@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { LOCALES } from "@/i18n/locales";
 import { getAllLessons } from "@/lib/content/lessons";
 import {
   canEquip,
@@ -13,6 +14,13 @@ import {
 import { levelFromXp } from "@/lib/gamification/level";
 
 describe("cosmetics catalog", () => {
+  it("names every item in every language", () => {
+    for (const item of COSMETICS) {
+      for (const locale of LOCALES)
+        expect(item.name[locale]?.trim(), `${item.id} ${locale}`).toBeTruthy();
+    }
+  });
+
   it("has unique ids, each in a known slot", () => {
     const ids = COSMETICS.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);

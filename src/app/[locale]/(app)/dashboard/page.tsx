@@ -94,7 +94,7 @@ async function DashboardContent({ params }: Pick<PageProps<"/[locale]/dashboard"
               <p className="truncate text-xl font-black">{profile.display_name}</p>
               {title && (
                 <p className="text-flame-700 truncate text-sm font-extrabold">
-                  {title.name[locale]}
+                  {localize(title.name, locale)}
                 </p>
               )}
             </div>
@@ -156,7 +156,7 @@ async function DashboardContent({ params }: Pick<PageProps<"/[locale]/dashboard"
                     className="border-line flex flex-col items-center gap-1 rounded-2xl border-2 p-2 text-center"
                   >
                     <CosmeticThumb item={item} locale={locale} />
-                    <span className="text-xs font-bold">{item.name[locale]}</span>
+                    <span className="text-xs font-bold">{localize(item.name, locale)}</span>
                   </li>
                 ))}
               </ul>

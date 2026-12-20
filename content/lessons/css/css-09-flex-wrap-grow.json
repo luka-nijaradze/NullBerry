@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Flexible sizes and wrapping",
-    "ka": "მოქნილი ზომები და გადატანა"
+    "ka": "მოქნილი ზომები და გადატანა",
+    "es": "Tamaños flexibles y salto de línea",
+    "ru": "Гибкие размеры и перенос"
   },
   "body": {
     "en": "## Letting items grow\n\nBy default, flex items are only as wide as their content. `flex-grow` lets an item **take up the leftover space**:\n\n```css\n.search input {\n  flex-grow: 1;   /* the input fills all remaining width */\n}\n```\n\nIf several items have `flex-grow: 1`, they share the extra space equally. An item with `flex-grow: 2` gets twice as much as one with `1`.\n\nYou'll often see the shorthand `flex: 1`, which means \"grow, shrink, and start from zero\" — great for equal-width columns.\n\n## Wrapping onto new lines\n\nFlex items stay on one line by default and will squash or overflow to fit. `flex-wrap: wrap` lets them move to the next line when there isn't enough room:\n\n```css\n.tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n```\n\nThis is how tag lists, card grids and photo galleries stay tidy on phones **without any media queries**.\n\n### Real-world pattern: a search bar\n\n```css\n.search { display: flex; gap: 8px; }\n.search input { flex-grow: 1; }\n```\n\nThe button keeps its natural size; the input stretches to fill the rest — on any screen width.",
-    "ka": "## ელემენტების გაზრდა\n\nნაგულისხმევად flex ელემენტები მხოლოდ შინაარსის სიგანისაა. `flex-grow` ელემენტს საშუალებას აძლევს **დარჩენილი სივრცე დაიკავოს**:\n\n```css\n.search input {\n  flex-grow: 1;   /* ველი ავსებს მთელ დარჩენილ სიგანეს */\n}\n```\n\nთუ რამდენიმე ელემენტს აქვს `flex-grow: 1`, ისინი დამატებით სივრცეს თანაბრად ინაწილებენ. `flex-grow: 2`-ის მქონე ელემენტი ორჯერ მეტს იღებს, ვიდრე `1`-ის მქონე.\n\nხშირად ნახავ შემოკლებას `flex: 1`, რაც ნიშნავს „გაიზარდე, შეიკუმშე და დაიწყე ნულიდან“ — შესანიშნავია თანაბარი სიგანის სვეტებისთვის.\n\n## ახალ ხაზზე გადატანა\n\nნაგულისხმევად flex ელემენტები ერთ ხაზზე რჩებიან და მოსათავსებლად იკუმშებიან ან გადადიან საზღვრებს. `flex-wrap: wrap` მათ საშუალებას აძლევს, ადგილის არქონისას შემდეგ ხაზზე გადავიდნენ:\n\n```css\n.tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n```\n\nასე რჩება თეგების სიები, ბარათების ბადეები და ფოტო გალერეები მოწესრიგებული ტელეფონებზე **media query-ების გარეშე**.\n\n### რეალური მაგალითი: საძიებო ზოლი\n\n```css\n.search { display: flex; gap: 8px; }\n.search input { flex-grow: 1; }\n```\n\nღილაკი ინარჩუნებს ბუნებრივ ზომას; ველი იჭიმება დანარჩენის შესავსებად — ეკრანის ნებისმიერ სიგანეზე."
+    "ka": "## ელემენტების გაზრდა\n\nნაგულისხმევად flex ელემენტები მხოლოდ შინაარსის სიგანისაა. `flex-grow` ელემენტს საშუალებას აძლევს **დარჩენილი სივრცე დაიკავოს**:\n\n```css\n.search input {\n  flex-grow: 1;   /* ველი ავსებს მთელ დარჩენილ სიგანეს */\n}\n```\n\nთუ რამდენიმე ელემენტს აქვს `flex-grow: 1`, ისინი დამატებით სივრცეს თანაბრად ინაწილებენ. `flex-grow: 2`-ის მქონე ელემენტი ორჯერ მეტს იღებს, ვიდრე `1`-ის მქონე.\n\nხშირად ნახავ შემოკლებას `flex: 1`, რაც ნიშნავს „გაიზარდე, შეიკუმშე და დაიწყე ნულიდან“ — შესანიშნავია თანაბარი სიგანის სვეტებისთვის.\n\n## ახალ ხაზზე გადატანა\n\nნაგულისხმევად flex ელემენტები ერთ ხაზზე რჩებიან და მოსათავსებლად იკუმშებიან ან გადადიან საზღვრებს. `flex-wrap: wrap` მათ საშუალებას აძლევს, ადგილის არქონისას შემდეგ ხაზზე გადავიდნენ:\n\n```css\n.tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n```\n\nასე რჩება თეგების სიები, ბარათების ბადეები და ფოტო გალერეები მოწესრიგებული ტელეფონებზე **media query-ების გარეშე**.\n\n### რეალური მაგალითი: საძიებო ზოლი\n\n```css\n.search { display: flex; gap: 8px; }\n.search input { flex-grow: 1; }\n```\n\nღილაკი ინარჩუნებს ბუნებრივ ზომას; ველი იჭიმება დანარჩენის შესავსებად — ეკრანის ნებისმიერ სიგანეზე.",
+    "es": "## Dejar crecer a los elementos\n\nPor defecto, los elementos flex son solo tan anchos como su contenido. `flex-grow` permite que un elemento **ocupe el espacio sobrante**:\n\n```css\n.search input {\n  flex-grow: 1;   /* el campo ocupa todo el ancho restante */\n}\n```\n\nSi varios elementos tienen `flex-grow: 1`, se reparten el espacio extra a partes iguales. Un elemento con `flex-grow: 2` recibe el doble que uno con `1`.\n\nA menudo verás la forma abreviada `flex: 1`, que significa \"crece, encoge y empieza desde cero\": genial para columnas del mismo ancho.\n\n## Pasar a nuevas líneas\n\nLos elementos flex se quedan en una sola línea por defecto y se aplastan o desbordan para caber. `flex-wrap: wrap` les permite pasar a la línea siguiente cuando no hay sitio suficiente:\n\n```css\n.tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n```\n\nAsí se mantienen ordenadas en el móvil las listas de etiquetas, las cuadrículas de tarjetas y las galerías de fotos **sin ninguna media query**.\n\n### Patrón real: una barra de búsqueda\n\n```css\n.search { display: flex; gap: 8px; }\n.search input { flex-grow: 1; }\n```\n\nEl botón mantiene su tamaño natural; el campo se estira para llenar el resto, en cualquier ancho de pantalla.",
+    "ru": "## Даём элементам расти\n\nПо умолчанию flex-элементы шириной со своё содержимое. `flex-grow` позволяет элементу **занять оставшееся место**:\n\n```css\n.search input {\n  flex-grow: 1;   /* поле занимает всю оставшуюся ширину */\n}\n```\n\nЕсли у нескольких элементов `flex-grow: 1`, они делят свободное место поровну. Элемент с `flex-grow: 2` получает вдвое больше, чем элемент с `1`.\n\nЧасто встречается сокращение `flex: 1` — «расти, сжимайся и начинай с нуля». Отлично подходит для колонок одинаковой ширины.\n\n## Перенос на новые строки\n\nПо умолчанию flex-элементы остаются в одной строке и сжимаются или вылезают за край, чтобы поместиться. `flex-wrap: wrap` позволяет им переходить на следующую строку, когда места не хватает:\n\n```css\n.tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n```\n\nТак списки тегов, сетки карточек и фотогалереи остаются аккуратными на телефонах **без всяких медиазапросов**.\n\n### Реальный пример: строка поиска\n\n```css\n.search { display: flex; gap: 8px; }\n.search input { flex-grow: 1; }\n```\n\nКнопка сохраняет свой естественный размер, а поле растягивается на остальное место — на экране любой ширины."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Make the `.search input` grow with `flex-grow: 1`. Make `.tags` wrap with `flex-wrap: wrap`.",
-      "ka": "`.search input` გაზარდე `flex-grow: 1`-ით. `.tags`-ს მიეცი `flex-wrap: wrap`."
+      "ka": "`.search input` გაზარდე `flex-grow: 1`-ით. `.tags`-ს მიეცი `flex-wrap: wrap`.",
+      "es": "Haz que `.search input` crezca con `flex-grow: 1`. Haz que `.tags` pase a nuevas líneas con `flex-wrap: wrap`.",
+      "ru": "Сделай так, чтобы `.search input` рос через `flex-grow: 1`. Включи перенос у `.tags` через `flex-wrap: wrap`."
     },
     "html": "<form class=\"search\">\n  <input type=\"search\" placeholder=\"Search lessons\">\n  <button>Search</button>\n</form>\n<div class=\"tags\">\n  <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Flexbox</span><span>Grid</span>\n  <span>Accessibility</span><span>Forms</span><span>Arrays</span><span>Objects</span><span>DOM</span>\n</div>\n",
     "starterCode": ".search {\n  display: flex;\n  gap: 8px;\n}\n\n.search input {\n\n}\n\n.tags {\n  display: flex;\n  gap: 8px;\n\n}\n\n.tags span {\n  padding: 4px 12px;\n  border: 1px solid #ccc;\n  white-space: nowrap;\n}\n",
@@ -28,7 +34,9 @@
         "value": "1",
         "message": {
           "en": "Give `.search input` `flex-grow: 1`.",
-          "ka": "`.search input`-ს მიეცი `flex-grow: 1`."
+          "ka": "`.search input`-ს მიეცი `flex-grow: 1`.",
+          "es": "Dale a `.search input` `flex-grow: 1`.",
+          "ru": "Дай `.search input` `flex-grow: 1`."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "wrap",
         "message": {
           "en": "Give `.tags` `flex-wrap: wrap`.",
-          "ka": "`.tags`-ს მიეცი `flex-wrap: wrap`."
+          "ka": "`.tags`-ს მიეცი `flex-wrap: wrap`.",
+          "es": "Dale a `.tags` `flex-wrap: wrap`.",
+          "ru": "Дай `.tags` `flex-wrap: wrap`."
         }
       }
     ]

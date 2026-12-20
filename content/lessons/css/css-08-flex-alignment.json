@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Aligning with Flexbox",
-    "ka": "Flexbox-ით გასწორება"
+    "ka": "Flexbox-ით გასწორება",
+    "es": "Alinear con Flexbox",
+    "ru": "Выравнивание во Flexbox"
   },
   "body": {
     "en": "## Two axes, two properties\n\nA flex container has a **main axis** (the `flex-direction`) and a **cross axis** (perpendicular to it). For a normal row, main = horizontal, cross = vertical.\n\n**`justify-content`** — distributes items along the **main** axis:\n\n- `flex-start` (default), `center`, `flex-end`\n- `space-between` — first item at the start, last at the end, equal space between\n- `space-around` / `space-evenly` — space around every item\n\n**`align-items`** — aligns items on the **cross** axis:\n\n- `stretch` (default) — items fill the container's height\n- `flex-start`, `center`, `flex-end`\n\n### The classic header\n\nLogo on the left, menu on the right, both vertically centered:\n\n```css\n.header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n```\n\n### Perfect centering\n\nThe famous \"how do I center a div\" question has a three-line answer:\n\n```css\n.parent {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n```\n\n> If you switch to `flex-direction: column`, the axes swap: `justify-content` now works vertically and `align-items` horizontally.",
-    "ka": "## ორი ღერძი, ორი თვისება\n\nflex კონტეინერს აქვს **მთავარი ღერძი** (`flex-direction`) და **განივი ღერძი** (მის მართობულად). ჩვეულებრივი მწკრივისთვის მთავარი = ჰორიზონტალური, განივი = ვერტიკალური.\n\n**`justify-content`** — ანაწილებს ელემენტებს **მთავარ** ღერძზე:\n\n- `flex-start` (ნაგულისხმევი), `center`, `flex-end`\n- `space-between` — პირველი ელემენტი დასაწყისში, ბოლო — ბოლოში, შუაში თანაბარი სივრცე\n- `space-around` / `space-evenly` — სივრცე ყველა ელემენტის ირგვლივ\n\n**`align-items`** — ასწორებს ელემენტებს **განივ** ღერძზე:\n\n- `stretch` (ნაგულისხმევი) — ელემენტები კონტეინერის სიმაღლეს ავსებენ\n- `flex-start`, `center`, `flex-end`\n\n### კლასიკური ჰედერი\n\nლოგო მარცხნივ, მენიუ მარჯვნივ, ორივე ვერტიკალურად ცენტრში:\n\n```css\n.header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n```\n\n### იდეალური ცენტრირება\n\nცნობილ კითხვას „როგორ დავაცენტრო div“ სამხაზიანი პასუხი აქვს:\n\n```css\n.parent {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n```\n\n> თუ `flex-direction: column`-ზე გადახვალ, ღერძები იცვლება: `justify-content` ახლა ვერტიკალურად მუშაობს, `align-items` — ჰორიზონტალურად."
+    "ka": "## ორი ღერძი, ორი თვისება\n\nflex კონტეინერს აქვს **მთავარი ღერძი** (`flex-direction`) და **განივი ღერძი** (მის მართობულად). ჩვეულებრივი მწკრივისთვის მთავარი = ჰორიზონტალური, განივი = ვერტიკალური.\n\n**`justify-content`** — ანაწილებს ელემენტებს **მთავარ** ღერძზე:\n\n- `flex-start` (ნაგულისხმევი), `center`, `flex-end`\n- `space-between` — პირველი ელემენტი დასაწყისში, ბოლო — ბოლოში, შუაში თანაბარი სივრცე\n- `space-around` / `space-evenly` — სივრცე ყველა ელემენტის ირგვლივ\n\n**`align-items`** — ასწორებს ელემენტებს **განივ** ღერძზე:\n\n- `stretch` (ნაგულისხმევი) — ელემენტები კონტეინერის სიმაღლეს ავსებენ\n- `flex-start`, `center`, `flex-end`\n\n### კლასიკური ჰედერი\n\nლოგო მარცხნივ, მენიუ მარჯვნივ, ორივე ვერტიკალურად ცენტრში:\n\n```css\n.header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n```\n\n### იდეალური ცენტრირება\n\nცნობილ კითხვას „როგორ დავაცენტრო div“ სამხაზიანი პასუხი აქვს:\n\n```css\n.parent {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n```\n\n> თუ `flex-direction: column`-ზე გადახვალ, ღერძები იცვლება: `justify-content` ახლა ვერტიკალურად მუშაობს, `align-items` — ჰორიზონტალურად.",
+    "es": "## Dos ejes, dos propiedades\n\nUn contenedor flex tiene un **eje principal** (el `flex-direction`) y un **eje transversal** (perpendicular a él). En una fila normal, el principal es horizontal y el transversal, vertical.\n\n**`justify-content`** — reparte los elementos a lo largo del eje **principal**:\n\n- `flex-start` (por defecto), `center`, `flex-end`\n- `space-between` — el primero al principio, el último al final y el mismo espacio entre ellos\n- `space-around` / `space-evenly` — espacio alrededor de cada elemento\n\n**`align-items`** — alinea los elementos en el eje **transversal**:\n\n- `stretch` (por defecto) — los elementos ocupan toda la altura del contenedor\n- `flex-start`, `center`, `flex-end`\n\n### La cabecera clásica\n\nEl logo a la izquierda, el menú a la derecha, ambos centrados verticalmente:\n\n```css\n.header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n```\n\n### Centrado perfecto\n\nLa famosa pregunta \"¿cómo centro un div?\" tiene una respuesta de tres líneas:\n\n```css\n.parent {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n```\n\n> Si cambias a `flex-direction: column`, los ejes se intercambian: `justify-content` pasa a funcionar en vertical y `align-items` en horizontal.",
+    "ru": "## Две оси, два свойства\n\nУ flex-контейнера есть **главная ось** (`flex-direction`) и **поперечная ось** (перпендикулярная ей). В обычной строке главная ось горизонтальная, а поперечная — вертикальная.\n\n**`justify-content`** — распределяет элементы вдоль **главной** оси:\n\n- `flex-start` (по умолчанию), `center`, `flex-end`\n- `space-between` — первый элемент в начале, последний в конце, между ними равные промежутки\n- `space-around` / `space-evenly` — место вокруг каждого элемента\n\n**`align-items`** — выравнивает элементы по **поперечной** оси:\n\n- `stretch` (по умолчанию) — элементы растягиваются на высоту контейнера\n- `flex-start`, `center`, `flex-end`\n\n### Классическая шапка\n\nЛоготип слева, меню справа, оба по центру по вертикали:\n\n```css\n.header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n```\n\n### Идеальное центрирование\n\nУ знаменитого вопроса «как отцентрировать div» есть ответ в три строки:\n\n```css\n.parent {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n```\n\n> Если переключиться на `flex-direction: column`, оси меняются местами: `justify-content` работает по вертикали, а `align-items` — по горизонтали."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Build the classic header: make `.header` a flex container with `justify-content: space-between` and `align-items: center`. Then give `.menu` `display: flex` and `gap: 16px`.",
-      "ka": "ააწყე კლასიკური ჰედერი: `.header` გახადე flex კონტეინერი `justify-content: space-between`-ით და `align-items: center`-ით. შემდეგ `.menu`-ს მიეცი `display: flex` და `gap: 16px`."
+      "ka": "ააწყე კლასიკური ჰედერი: `.header` გახადე flex კონტეინერი `justify-content: space-between`-ით და `align-items: center`-ით. შემდეგ `.menu`-ს მიეცი `display: flex` და `gap: 16px`.",
+      "es": "Construye la cabecera clásica: convierte `.header` en un contenedor flex con `justify-content: space-between` y `align-items: center`. Luego dale a `.menu` `display: flex` y `gap: 16px`.",
+      "ru": "Собери классическую шапку: сделай `.header` flex-контейнером с `justify-content: space-between` и `align-items: center`. Затем дай `.menu` `display: flex` и `gap: 16px`."
     },
     "html": "<header class=\"header\">\n  <strong class=\"logo\">Nullberry</strong>\n  <nav class=\"menu\">\n    <a href=\"#\">Courses</a>\n    <a href=\"#\">Pricing</a>\n    <a href=\"#\">Log in</a>\n  </nav>\n</header>\n",
     "starterCode": ".header {\n\n}\n\n.menu {\n\n}\n",
@@ -28,7 +34,9 @@
         "value": "flex",
         "message": {
           "en": "Give `.header` `display: flex`.",
-          "ka": "`.header`-ს მიეცი `display: flex`."
+          "ka": "`.header`-ს მიეცი `display: flex`.",
+          "es": "Dale a `.header` `display: flex`.",
+          "ru": "Дай `.header` `display: flex`."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "space-between",
         "message": {
           "en": "Use `justify-content: space-between` on `.header`.",
-          "ka": "`.header`-ზე გამოიყენე `justify-content: space-between`."
+          "ka": "`.header`-ზე გამოიყენე `justify-content: space-between`.",
+          "es": "Usa `justify-content: space-between` en `.header`.",
+          "ru": "Используй `justify-content: space-between` у `.header`."
         }
       },
       {
@@ -48,7 +58,9 @@
         "value": "center",
         "message": {
           "en": "Use `align-items: center` on `.header`.",
-          "ka": "`.header`-ზე გამოიყენე `align-items: center`."
+          "ka": "`.header`-ზე გამოიყენე `align-items: center`.",
+          "es": "Usa `align-items: center` en `.header`.",
+          "ru": "Используй `align-items: center` у `.header`."
         }
       },
       {
@@ -58,7 +70,9 @@
         "value": "flex",
         "message": {
           "en": "Give `.menu` `display: flex`.",
-          "ka": "`.menu`-ს მიეცი `display: flex`."
+          "ka": "`.menu`-ს მიეცი `display: flex`.",
+          "es": "Dale a `.menu` `display: flex`.",
+          "ru": "Дай `.menu` `display: flex`."
         }
       },
       {
@@ -68,7 +82,9 @@
         "value": "16px",
         "message": {
           "en": "Give `.menu` `gap: 16px`.",
-          "ka": "`.menu`-ს მიეცი `gap: 16px`."
+          "ka": "`.menu`-ს მიეცი `gap: 16px`.",
+          "es": "Dale a `.menu` `gap: 16px`.",
+          "ru": "Дай `.menu` `gap: 16px`."
         }
       }
     ]

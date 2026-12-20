@@ -3,7 +3,7 @@ import { deepEqual, evaluateChecks, formatValue } from "@/lib/checker/evaluate";
 import type { DomFact, JsFact } from "@/lib/checker/types";
 import type { Check } from "@/lib/content/schema";
 
-const message = { en: "msg", ka: "msg" };
+const message = { en: "msg", es: "msg", ru: "msg", ka: "msg" };
 const dom = (fact: Partial<DomFact>): DomFact => ({
   kind: "dom",
   count: 1,

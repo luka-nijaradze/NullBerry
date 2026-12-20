@@ -1,5 +1,7 @@
 import { BerryMascot } from "@/components/mascot/BerryMascot";
+import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
+import { localize } from "@/lib/content/schema";
 import { DEFAULT_LOADOUT, type Cosmetic } from "@/lib/cosmetics/catalog";
 import { ProfileAvatar } from "./ProfileAvatar";
 
@@ -10,7 +12,7 @@ export function CosmeticThumb({
   dimmed = false,
 }: {
   item: Cosmetic;
-  locale: "en" | "ka";
+  locale: Locale;
   dimmed?: boolean;
 }) {
   const fade = dimmed && "opacity-40 grayscale";
@@ -40,7 +42,7 @@ export function CosmeticThumb({
       return (
         <div className={cn("flex h-20 items-center justify-center", fade)}>
           <span className="bg-flame-100 text-flame-700 rounded-full px-3 py-1 text-xs font-extrabold">
-            {item.name[locale]}
+            {localize(item.name, locale)}
           </span>
         </div>
       );

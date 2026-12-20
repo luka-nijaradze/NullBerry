@@ -292,7 +292,7 @@ function RewardShowcase({
             )}
           >
             <CosmeticThumb item={item} locale={locale} />
-            <span className="text-sm font-black">{item.name[locale]}</span>
+            <span className="text-sm font-black">{localize(item.name, locale)}</span>
             <Badge tone="sun">⭐ {levelLabel(item.level)}</Badge>
           </Card>
         </li>

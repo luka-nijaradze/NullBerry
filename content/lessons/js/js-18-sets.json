@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Unique values with Set",
-    "ka": "უნიკალური მნიშვნელობები Set-ით"
+    "ka": "უნიკალური მნიშვნელობები Set-ით",
+    "es": "Valores únicos con Set",
+    "ru": "Уникальные значения с Set"
   },
   "body": {
     "en": "## A collection without duplicates\n\nA **`Set`** stores values with **no duplicates**. Adding something that's already there does nothing.\n\n```js\nconst tags = new Set();\ntags.add(\"css\");\ntags.add(\"html\");\ntags.add(\"css\");   // ignored — already in the set\n\ntags.size;          // 2\ntags.has(\"html\");   // true — and very fast, even with millions of items\ntags.delete(\"css\");\n```\n\n### Removing duplicates in one line\n\n```js\nconst visits = [\"home\", \"blog\", \"home\", \"pricing\", \"blog\"];\nconst unique = [...new Set(visits)];   // [\"home\", \"blog\", \"pricing\"]\n```\n\n`new Set(array)` drops the duplicates, and the spread `[...set]` turns it back into an array. The original order is kept.\n\n### Why not just use an array?\n\n`array.includes(x)` checks items one by one — fine for 10 items, slow for 100,000. `set.has(x)` is near-instant at any size. Whenever you keep asking \"have I seen this already?\", reach for a `Set`.\n\n### Comparing values\n\nSets use `===`-style comparison, so they work great for strings and numbers. Two different objects that *look* the same count as two separate values.",
-    "ka": "## კოლექცია დუბლიკატების გარეშე\n\n**`Set`** ინახავს მნიშვნელობებს **დუბლიკატების გარეშე**. იმის დამატება, რაც უკვე არის, არაფერს აკეთებს.\n\n```js\nconst tags = new Set();\ntags.add(\"css\");\ntags.add(\"html\");\ntags.add(\"css\");   // იგნორირდება — უკვე არის\n\ntags.size;          // 2\ntags.has(\"html\");   // true — და ძალიან სწრაფად, მილიონობით ელემენტზეც კი\ntags.delete(\"css\");\n```\n\n### დუბლიკატების მოშორება ერთ ხაზში\n\n```js\nconst visits = [\"home\", \"blog\", \"home\", \"pricing\", \"blog\"];\nconst unique = [...new Set(visits)];   // [\"home\", \"blog\", \"pricing\"]\n```\n\n`new Set(array)` შლის დუბლიკატებს, ხოლო spread `[...set]` მას ისევ მასივად აქცევს. საწყისი თანმიმდევრობა ნარჩუნდება.\n\n### რატომ არა უბრალოდ მასივი?\n\n`array.includes(x)` ელემენტებს სათითაოდ ამოწმებს — 10 ელემენტისთვის კარგია, 100 000-ისთვის ნელი. `set.has(x)` თითქმის მყისიერია ნებისმიერ ზომაზე. როცა მუდმივად კითხულობ „ეს უკვე ვნახე?“, გამოიყენე `Set`.\n\n### მნიშვნელობების შედარება\n\nSet-ები `===`-ის მსგავს შედარებას იყენებს, ამიტომ შესანიშნავად მუშაობს სტრიქონებსა და რიცხვებზე. ორი სხვადასხვა ობიექტი, რომლებიც ერთნაირად *გამოიყურება*, ორ ცალკე მნიშვნელობად ითვლება."
+    "ka": "## კოლექცია დუბლიკატების გარეშე\n\n**`Set`** ინახავს მნიშვნელობებს **დუბლიკატების გარეშე**. იმის დამატება, რაც უკვე არის, არაფერს აკეთებს.\n\n```js\nconst tags = new Set();\ntags.add(\"css\");\ntags.add(\"html\");\ntags.add(\"css\");   // იგნორირდება — უკვე არის\n\ntags.size;          // 2\ntags.has(\"html\");   // true — და ძალიან სწრაფად, მილიონობით ელემენტზეც კი\ntags.delete(\"css\");\n```\n\n### დუბლიკატების მოშორება ერთ ხაზში\n\n```js\nconst visits = [\"home\", \"blog\", \"home\", \"pricing\", \"blog\"];\nconst unique = [...new Set(visits)];   // [\"home\", \"blog\", \"pricing\"]\n```\n\n`new Set(array)` შლის დუბლიკატებს, ხოლო spread `[...set]` მას ისევ მასივად აქცევს. საწყისი თანმიმდევრობა ნარჩუნდება.\n\n### რატომ არა უბრალოდ მასივი?\n\n`array.includes(x)` ელემენტებს სათითაოდ ამოწმებს — 10 ელემენტისთვის კარგია, 100 000-ისთვის ნელი. `set.has(x)` თითქმის მყისიერია ნებისმიერ ზომაზე. როცა მუდმივად კითხულობ „ეს უკვე ვნახე?“, გამოიყენე `Set`.\n\n### მნიშვნელობების შედარება\n\nSet-ები `===`-ის მსგავს შედარებას იყენებს, ამიტომ შესანიშნავად მუშაობს სტრიქონებსა და რიცხვებზე. ორი სხვადასხვა ობიექტი, რომლებიც ერთნაირად *გამოიყურება*, ორ ცალკე მნიშვნელობად ითვლება.",
+    "es": "## Una colección sin duplicados\n\nUn **`Set`** guarda valores **sin duplicados**. Añadir algo que ya está no hace nada.\n\n```js\nconst tags = new Set();\ntags.add(\"css\");\ntags.add(\"html\");\ntags.add(\"css\");   // ignorado: ya está en el set\n\ntags.size;          // 2\ntags.has(\"html\");   // true, y muy rápido incluso con millones de elementos\ntags.delete(\"css\");\n```\n\n### Quitar duplicados en una línea\n\n```js\nconst visits = [\"home\", \"blog\", \"home\", \"pricing\", \"blog\"];\nconst unique = [...new Set(visits)];   // [\"home\", \"blog\", \"pricing\"]\n```\n\n`new Set(array)` descarta los duplicados, y el spread `[...set]` lo vuelve a convertir en array. Se mantiene el orden original.\n\n### ¿Por qué no usar simplemente un array?\n\n`array.includes(x)` comprueba los elementos uno a uno: bien para 10 elementos, lento para 100 000. `set.has(x)` es casi instantáneo con cualquier tamaño. Siempre que te preguntes una y otra vez \"¿ya he visto esto?\", usa un `Set`.\n\n### Comparar valores\n\nLos sets comparan al estilo de `===`, así que funcionan genial con cadenas y números. Dos objetos distintos que *parecen* iguales cuentan como dos valores separados.",
+    "ru": "## Коллекция без повторов\n\n**`Set`** хранит значения **без повторов**. Добавление уже существующего значения ничего не делает.\n\n```js\nconst tags = new Set();\ntags.add(\"css\");\ntags.add(\"html\");\ntags.add(\"css\");   // игнорируется — уже есть в наборе\n\ntags.size;          // 2\ntags.has(\"html\");   // true — и очень быстро, даже на миллионах элементов\ntags.delete(\"css\");\n```\n\n### Убираем дубликаты в одну строку\n\n```js\nconst visits = [\"home\", \"blog\", \"home\", \"pricing\", \"blog\"];\nconst unique = [...new Set(visits)];   // [\"home\", \"blog\", \"pricing\"]\n```\n\n`new Set(array)` отбрасывает дубликаты, а spread `[...set]` превращает его обратно в массив. Исходный порядок сохраняется.\n\n### Почему не просто массив?\n\n`array.includes(x)` проверяет элементы по одному — нормально для 10 элементов, медленно для 100 000. `set.has(x)` работает почти мгновенно при любом размере. Если ты постоянно спрашиваешь «я это уже видел?», бери `Set`.\n\n### Сравнение значений\n\nSet сравнивает значения как `===`, поэтому отлично работает со строками и числами. Два разных объекта, которые *выглядят* одинаково, считаются двумя отдельными значениями."
   },
   "exercise": {
     "language": "js",
     "instructions": {
       "en": "Write `uniqueTags(tags)` that returns the tags without duplicates, in their original order. Then write `hasDuplicates(items)` that returns `true` if any value appears more than once.",
-      "ka": "დაწერე `uniqueTags(tags)`, რომელიც აბრუნებს თეგებს დუბლიკატების გარეშე, საწყისი თანმიმდევრობით. შემდეგ დაწერე `hasDuplicates(items)`, რომელიც აბრუნებს `true`-ს, თუ რომელიმე მნიშვნელობა ერთზე მეტჯერ გვხვდება."
+      "ka": "დაწერე `uniqueTags(tags)`, რომელიც აბრუნებს თეგებს დუბლიკატების გარეშე, საწყისი თანმიმდევრობით. შემდეგ დაწერე `hasDuplicates(items)`, რომელიც აბრუნებს `true`-ს, თუ რომელიმე მნიშვნელობა ერთზე მეტჯერ გვხვდება.",
+      "es": "Escribe `uniqueTags(tags)` que devuelva las etiquetas sin duplicados, en su orden original. Luego escribe `hasDuplicates(items)` que devuelva `true` si algún valor aparece más de una vez.",
+      "ru": "Напиши `uniqueTags(tags)`, которая возвращает теги без повторов в исходном порядке. Затем напиши `hasDuplicates(items)`, которая возвращает `true`, если какое-то значение встречается больше одного раза."
     },
     "starterCode": "function uniqueTags(tags) {\n  // use a Set\n}\n\nfunction hasDuplicates(items) {\n  // compare sizes\n}\n",
     "solution": "function uniqueTags(tags) {\n  return [...new Set(tags)];\n}\n\nfunction hasDuplicates(items) {\n  return new Set(items).size !== items.length;\n}\n",
@@ -39,7 +45,9 @@
         ],
         "message": {
           "en": "`uniqueTags([\"css\", \"html\", \"css\"])` should return `[\"css\", \"html\"]`.",
-          "ka": "`uniqueTags([\"css\", \"html\", \"css\"])` უნდა აბრუნებდეს `[\"css\", \"html\"]`-ს."
+          "ka": "`uniqueTags([\"css\", \"html\", \"css\"])` უნდა აბრუნებდეს `[\"css\", \"html\"]`-ს.",
+          "es": "`uniqueTags([\"css\", \"html\", \"css\"])` debe devolver `[\"css\", \"html\"]`.",
+          "ru": "`uniqueTags([\"css\", \"html\", \"css\"])` должна возвращать `[\"css\", \"html\"]`."
         }
       },
       {
@@ -61,7 +69,9 @@
         ],
         "message": {
           "en": "`hasDuplicates([1, 2, 3, 2])` should be `true`, and `hasDuplicates([\"a\", \"b\"])` `false`.",
-          "ka": "`hasDuplicates([1, 2, 3, 2])` უნდა იყოს `true`, ხოლო `hasDuplicates([\"a\", \"b\"])` — `false`."
+          "ka": "`hasDuplicates([1, 2, 3, 2])` უნდა იყოს `true`, ხოლო `hasDuplicates([\"a\", \"b\"])` — `false`.",
+          "es": "`hasDuplicates([1, 2, 3, 2])` debe ser `true`, y `hasDuplicates([\"a\", \"b\"])`, `false`.",
+          "ru": "`hasDuplicates([1, 2, 3, 2])` должна быть `true`, а `hasDuplicates([\"a\", \"b\"])` — `false`."
         }
       }
     ]

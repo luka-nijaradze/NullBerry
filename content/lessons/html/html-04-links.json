@@ -5,17 +5,23 @@
   "xp": 10,
   "title": {
     "en": "Links",
-    "ka": "ბმულები"
+    "ka": "ბმულები",
+    "es": "Enlaces",
+    "ru": "Ссылки"
   },
   "body": {
     "en": "## The \"hyper\" in HyperText\n\nLinks are what make the web a *web*. A link is an `<a>` (anchor) tag with an `href` attribute that says where it goes:\n\n```html\n<a href=\"https://example.com\">Visit Example</a>\n```\n\nAn **attribute** is extra information written inside the opening tag, as `name=\"value\"`.\n\n### Kinds of `href`\n\n- **Absolute URL** — a full address: `https://developer.mozilla.org`\n- **Relative URL** — a page on the same site: `about.html` or `/pricing`\n- **Email** — `mailto:hello@example.com`\n- **Same page** — `#contact` jumps to the element with `id=\"contact\"`\n\n### Opening in a new tab\n\n```html\n<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Docs</a>\n```\n\n`target=\"_blank\"` opens a new tab. Add `rel=\"noopener\"` too: it stops the new page from controlling yours — a small but real security habit.\n\n### Write good link text\n\nThe text between the tags is what users (and screen readers) read. \"Read the pricing guide\" is clear on its own; \"click here\" is not.",
-    "ka": "## „ჰიპერ“ სიტყვაში HyperText\n\nბმულები აქცევს ვებს *ქსელად*. ბმული არის `<a>` (anchor) თეგი `href` ატრიბუტით, რომელიც მიუთითებს, სად მიდის ის:\n\n```html\n<a href=\"https://example.com\">ეწვიე Example-ს</a>\n```\n\n**ატრიბუტი** არის დამატებითი ინფორმაცია, რომელიც გამხსნელ თეგში იწერება ასე: `name=\"value\"`.\n\n### `href`-ის სახეები\n\n- **აბსოლუტური URL** — სრული მისამართი: `https://developer.mozilla.org`\n- **ფარდობითი URL** — გვერდი იმავე საიტზე: `about.html` ან `/pricing`\n- **ელფოსტა** — `mailto:hello@example.com`\n- **იმავე გვერდზე** — `#contact` გადაგიყვანს ელემენტთან, რომელსაც აქვს `id=\"contact\"`\n\n### ახალ ჩანართში გახსნა\n\n```html\n<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">დოკუმენტაცია</a>\n```\n\n`target=\"_blank\"` ხსნის ახალ ჩანართს. დაამატე `rel=\"noopener\"`-იც: ის ახალ გვერდს არ აძლევს შენი გვერდის მართვის საშუალებას — პატარა, მაგრამ რეალური უსაფრთხოების ჩვევა.\n\n### დაწერე კარგი ბმულის ტექსტი\n\nთეგებს შორის ტექსტს კითხულობენ მომხმარებლები (და ეკრანის წამკითხველები). „წაიკითხე ფასების გზამკვლევი“ თავისთავად გასაგებია; „დააჭირე აქ“ — არა."
+    "ka": "## „ჰიპერ“ სიტყვაში HyperText\n\nბმულები აქცევს ვებს *ქსელად*. ბმული არის `<a>` (anchor) თეგი `href` ატრიბუტით, რომელიც მიუთითებს, სად მიდის ის:\n\n```html\n<a href=\"https://example.com\">ეწვიე Example-ს</a>\n```\n\n**ატრიბუტი** არის დამატებითი ინფორმაცია, რომელიც გამხსნელ თეგში იწერება ასე: `name=\"value\"`.\n\n### `href`-ის სახეები\n\n- **აბსოლუტური URL** — სრული მისამართი: `https://developer.mozilla.org`\n- **ფარდობითი URL** — გვერდი იმავე საიტზე: `about.html` ან `/pricing`\n- **ელფოსტა** — `mailto:hello@example.com`\n- **იმავე გვერდზე** — `#contact` გადაგიყვანს ელემენტთან, რომელსაც აქვს `id=\"contact\"`\n\n### ახალ ჩანართში გახსნა\n\n```html\n<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">დოკუმენტაცია</a>\n```\n\n`target=\"_blank\"` ხსნის ახალ ჩანართს. დაამატე `rel=\"noopener\"`-იც: ის ახალ გვერდს არ აძლევს შენი გვერდის მართვის საშუალებას — პატარა, მაგრამ რეალური უსაფრთხოების ჩვევა.\n\n### დაწერე კარგი ბმულის ტექსტი\n\nთეგებს შორის ტექსტს კითხულობენ მომხმარებლები (და ეკრანის წამკითხველები). „წაიკითხე ფასების გზამკვლევი“ თავისთავად გასაგებია; „დააჭირე აქ“ — არა.",
+    "es": "## El \"hiper\" de HyperText\n\nLos enlaces son lo que convierte la web en una *red*. Un enlace es una etiqueta `<a>` (ancla) con un atributo `href` que indica adónde lleva:\n\n```html\n<a href=\"https://example.com\">Visita Example</a>\n```\n\nUn **atributo** es información extra escrita dentro de la etiqueta de apertura, como `nombre=\"valor\"`.\n\n### Tipos de `href`\n\n- **URL absoluta** — una dirección completa: `https://developer.mozilla.org`\n- **URL relativa** — una página del mismo sitio: `about.html` o `/pricing`\n- **Correo** — `mailto:hello@example.com`\n- **Misma página** — `#contact` salta al elemento con `id=\"contact\"`\n\n### Abrir en una pestaña nueva\n\n```html\n<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Docs</a>\n```\n\n`target=\"_blank\"` abre una pestaña nueva. Añade también `rel=\"noopener\"`: impide que la página nueva controle la tuya, un hábito de seguridad pequeño pero real.\n\n### Escribe buenos textos de enlace\n\nEl texto entre las etiquetas es lo que leen los usuarios (y los lectores de pantalla). \"Lee la guía de precios\" se entiende por sí solo; \"haz clic aquí\", no.",
+    "ru": "## «Гипер» в HyperText\n\nИменно ссылки делают веб *паутиной*. Ссылка — это тег `<a>` (anchor, якорь) с атрибутом `href`, который говорит, куда она ведёт:\n\n```html\n<a href=\"https://example.com\">Открыть Example</a>\n```\n\n**Атрибут** — это дополнительная информация внутри открывающего тега в виде `имя=\"значение\"`.\n\n### Виды `href`\n\n- **Абсолютный URL** — полный адрес: `https://developer.mozilla.org`\n- **Относительный URL** — страница того же сайта: `about.html` или `/pricing`\n- **Почта** — `mailto:hello@example.com`\n- **Та же страница** — `#contact` переходит к элементу с `id=\"contact\"`\n\n### Открытие в новой вкладке\n\n```html\n<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Docs</a>\n```\n\n`target=\"_blank\"` открывает новую вкладку. Добавь и `rel=\"noopener\"`: он не даёт новой странице управлять твоей — маленькая, но настоящая привычка безопасности.\n\n### Пиши понятный текст ссылки\n\nТекст между тегами — это то, что читают пользователи (и программы чтения с экрана). «Прочитать руководство по ценам» понятно само по себе, а «нажмите здесь» — нет."
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Create a link with the text **MDN Web Docs** that goes to `https://developer.mozilla.org` and opens in a **new tab** (`target=\"_blank\"`, with `rel=\"noopener\"`).",
-      "ka": "შექმენი ბმული ტექსტით **MDN Web Docs**, რომელიც მიდის `https://developer.mozilla.org`-ზე და იხსნება **ახალ ჩანართში** (`target=\"_blank\"`, `rel=\"noopener\"`-თან ერთად)."
+      "ka": "შექმენი ბმული ტექსტით **MDN Web Docs**, რომელიც მიდის `https://developer.mozilla.org`-ზე და იხსნება **ახალ ჩანართში** (`target=\"_blank\"`, `rel=\"noopener\"`-თან ერთად).",
+      "es": "Crea un enlace con el texto **MDN Web Docs** que lleve a `https://developer.mozilla.org` y se abra en una **pestaña nueva** (`target=\"_blank\"`, con `rel=\"noopener\"`).",
+      "ru": "Создай ссылку с текстом **MDN Web Docs**, которая ведёт на `https://developer.mozilla.org` и открывается в **новой вкладке** (`target=\"_blank\"` вместе с `rel=\"noopener\"`)."
     },
     "starterCode": "<p>The best free reference for web developers:</p>\n<!-- Your link goes here -->\n",
     "solution": "<p>The best free reference for web developers:</p>\n<a href=\"https://developer.mozilla.org\" target=\"_blank\" rel=\"noopener\">MDN Web Docs</a>\n",
@@ -26,7 +32,9 @@
         "text": "MDN Web Docs",
         "message": {
           "en": "Add an `<a>` with the text “MDN Web Docs”.",
-          "ka": "დაამატე `<a>` ტექსტით „MDN Web Docs“."
+          "ka": "დაამატე `<a>` ტექსტით „MDN Web Docs“.",
+          "es": "Añade un `<a>` con el texto “MDN Web Docs”.",
+          "ru": "Добавь `<a>` с текстом «MDN Web Docs»."
         }
       },
       {
@@ -36,7 +44,9 @@
         "value": "https://developer.mozilla.org",
         "message": {
           "en": "The link’s `href` should be `https://developer.mozilla.org`.",
-          "ka": "ბმულის `href` უნდა იყოს `https://developer.mozilla.org`."
+          "ka": "ბმულის `href` უნდა იყოს `https://developer.mozilla.org`.",
+          "es": "El `href` del enlace debe ser `https://developer.mozilla.org`.",
+          "ru": "`href` ссылки должен быть `https://developer.mozilla.org`."
         }
       },
       {
@@ -46,7 +56,9 @@
         "value": "_blank",
         "message": {
           "en": "Add `target=\"_blank\"` so the link opens in a new tab.",
-          "ka": "დაამატე `target=\"_blank\"`, რომ ბმული ახალ ჩანართში გაიხსნას."
+          "ka": "დაამატე `target=\"_blank\"`, რომ ბმული ახალ ჩანართში გაიხსნას.",
+          "es": "Añade `target=\"_blank\"` para que el enlace se abra en una pestaña nueva.",
+          "ru": "Добавь `target=\"_blank\"`, чтобы ссылка открывалась в новой вкладке."
         }
       },
       {
@@ -56,7 +68,9 @@
         "value": "noopener",
         "message": {
           "en": "Add `rel=\"noopener\"` for safety.",
-          "ka": "უსაფრთხოებისთვის დაამატე `rel=\"noopener\"`."
+          "ka": "უსაფრთხოებისთვის დაამატე `rel=\"noopener\"`.",
+          "es": "Añade `rel=\"noopener\"` por seguridad.",
+          "ru": "Добавь `rel=\"noopener\"` для безопасности."
         }
       }
     ]

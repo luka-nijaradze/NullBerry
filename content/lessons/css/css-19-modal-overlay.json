@@ -5,17 +5,23 @@
   "xp": 30,
   "title": {
     "en": "Modals and overlays",
-    "ka": "მოდალური ფანჯრები და ოვერლეები"
+    "ka": "მოდალური ფანჯრები და ოვერლეები",
+    "es": "Modales y capas superpuestas",
+    "ru": "Модальные окна и оверлеи"
   },
   "body": {
     "en": "## A dialog on top of everything\n\nCookie notices, \"Are you sure?\" confirmations, sign-up popups: a **modal** sits on top of the page, with a dark **overlay** dimming everything behind it.\n\n```css\n.overlay {\n  position: fixed;\n  inset: 0;                             /* top, right, bottom, left: 0 */\n  background-color: rgba(0, 0, 0, 0.5); /* 50% transparent black */\n  z-index: 100;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.modal {\n  background-color: white;\n  padding: 24px;\n  border-radius: 16px;\n  max-width: 400px;\n}\n```\n\n### How it works\n\n- `position: fixed` + `inset: 0` — the overlay covers the **whole viewport**, even when the page scrolls.\n- `rgba(0, 0, 0, 0.5)` — the 4th number is the **alpha** (opacity) of the color: 0 is invisible, 1 is solid. Only the background is transparent; the modal stays solid.\n- A high `z-index` — keeps it above headers and other positioned elements.\n- Flexbox centering — the modal sits perfectly in the middle.\n\n> For real projects, also look at the HTML `<dialog>` element. It handles focus and the Escape key for you — important for keyboard and screen-reader users.",
-    "ka": "## დიალოგი ყველაფრის თავზე\n\nCookie შეტყობინებები, „დარწმუნებული ხარ?“ დადასტურებები, რეგისტრაციის ფანჯრები: **მოდალური ფანჯარა** გვერდის თავზე დგას, მუქი **ოვერლეით**, რომელიც უკან ყველაფერს აბნელებს.\n\n```css\n.overlay {\n  position: fixed;\n  inset: 0;                             /* top, right, bottom, left: 0 */\n  background-color: rgba(0, 0, 0, 0.5); /* 50%-ით გამჭვირვალე შავი */\n  z-index: 100;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.modal {\n  background-color: white;\n  padding: 24px;\n  border-radius: 16px;\n  max-width: 400px;\n}\n```\n\n### როგორ მუშაობს\n\n- `position: fixed` + `inset: 0` — ოვერლეი ფარავს **მთელ ხედვის არეს**, გვერდის სქროლვისასაც კი.\n- `rgba(0, 0, 0, 0.5)` — მე-4 რიცხვი არის ფერის **ალფა** (გაუმჭვირვალობა): 0 უხილავია, 1 — სრული. გამჭვირვალეა მხოლოდ ფონი; მოდალური ფანჯარა სრული რჩება.\n- მაღალი `z-index` — ზემოთ ინახავს ჰედერებზე და სხვა პოზიციონირებულ ელემენტებზე.\n- Flexbox ცენტრირება — ფანჯარა ზუსტად შუაში დგას.\n\n> რეალური პროექტებისთვის HTML-ის `<dialog>` ელემენტიც ნახე. ის შენ ნაცვლად მართავს ფოკუსს და Escape ღილაკს — მნიშვნელოვანია კლავიატურისა და ეკრანის წამკითხველის მომხმარებლებისთვის."
+    "ka": "## დიალოგი ყველაფრის თავზე\n\nCookie შეტყობინებები, „დარწმუნებული ხარ?“ დადასტურებები, რეგისტრაციის ფანჯრები: **მოდალური ფანჯარა** გვერდის თავზე დგას, მუქი **ოვერლეით**, რომელიც უკან ყველაფერს აბნელებს.\n\n```css\n.overlay {\n  position: fixed;\n  inset: 0;                             /* top, right, bottom, left: 0 */\n  background-color: rgba(0, 0, 0, 0.5); /* 50%-ით გამჭვირვალე შავი */\n  z-index: 100;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.modal {\n  background-color: white;\n  padding: 24px;\n  border-radius: 16px;\n  max-width: 400px;\n}\n```\n\n### როგორ მუშაობს\n\n- `position: fixed` + `inset: 0` — ოვერლეი ფარავს **მთელ ხედვის არეს**, გვერდის სქროლვისასაც კი.\n- `rgba(0, 0, 0, 0.5)` — მე-4 რიცხვი არის ფერის **ალფა** (გაუმჭვირვალობა): 0 უხილავია, 1 — სრული. გამჭვირვალეა მხოლოდ ფონი; მოდალური ფანჯარა სრული რჩება.\n- მაღალი `z-index` — ზემოთ ინახავს ჰედერებზე და სხვა პოზიციონირებულ ელემენტებზე.\n- Flexbox ცენტრირება — ფანჯარა ზუსტად შუაში დგას.\n\n> რეალური პროექტებისთვის HTML-ის `<dialog>` ელემენტიც ნახე. ის შენ ნაცვლად მართავს ფოკუსს და Escape ღილაკს — მნიშვნელოვანია კლავიატურისა და ეკრანის წამკითხველის მომხმარებლებისთვის.",
+    "es": "## Un diálogo encima de todo\n\nAvisos de cookies, confirmaciones de \"¿Estás seguro?\", ventanas de registro: un **modal** se coloca encima de la página, con una **capa** oscura que atenúa todo lo de detrás.\n\n```css\n.overlay {\n  position: fixed;\n  inset: 0;                             /* top, right, bottom, left: 0 */\n  background-color: rgba(0, 0, 0, 0.5); /* negro 50% transparente */\n  z-index: 100;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.modal {\n  background-color: white;\n  padding: 24px;\n  border-radius: 16px;\n  max-width: 400px;\n}\n```\n\n### Cómo funciona\n\n- `position: fixed` + `inset: 0` — la capa cubre **toda la ventana**, aunque la página se desplace.\n- `rgba(0, 0, 0, 0.5)` — el 4.º número es el **alfa** (opacidad) del color: 0 es invisible, 1 es opaco. Solo el fondo es transparente; el modal sigue siendo opaco.\n- Un `z-index` alto — lo mantiene por encima de cabeceras y otros elementos posicionados.\n- Centrado con Flexbox — el modal queda perfectamente en el medio.\n\n> En proyectos reales, mira también el elemento HTML `<dialog>`. Gestiona por ti el foco y la tecla Escape, algo importante para quienes usan teclado y lectores de pantalla.",
+    "ru": "## Диалог поверх всего\n\nУведомления о cookie, подтверждения «Вы уверены?», всплывающие окна регистрации: **модальное окно** лежит поверх страницы, а тёмный **оверлей** затемняет всё позади.\n\n```css\n.overlay {\n  position: fixed;\n  inset: 0;                             /* top, right, bottom, left: 0 */\n  background-color: rgba(0, 0, 0, 0.5); /* чёрный, прозрачный на 50% */\n  z-index: 100;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.modal {\n  background-color: white;\n  padding: 24px;\n  border-radius: 16px;\n  max-width: 400px;\n}\n```\n\n### Как это работает\n\n- `position: fixed` + `inset: 0` — оверлей покрывает **всё окно**, даже при прокрутке страницы.\n- `rgba(0, 0, 0, 0.5)` — 4-е число — это **альфа** (непрозрачность) цвета: 0 — невидимый, 1 — сплошной. Прозрачен только фон, само окно остаётся сплошным.\n- Высокий `z-index` — держит его над шапками и другими позиционированными элементами.\n- Центрирование через Flexbox — окно стоит точно посередине.\n\n> В реальных проектах обрати внимание и на HTML-элемент `<dialog>`. Он сам управляет фокусом и клавишей Escape — это важно для пользователей клавиатуры и программ чтения с экрана."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Style `.overlay`: `position: fixed`, `inset: 0`, `background-color: rgba(0, 0, 0, 0.5)`, `z-index: 100`, and center its content with `display: flex`, `justify-content: center` and `align-items: center`.",
-      "ka": "გააფორმე `.overlay`: `position: fixed`, `inset: 0`, `background-color: rgba(0, 0, 0, 0.5)`, `z-index: 100`, და შინაარსი დააცენტრე `display: flex`-ით, `justify-content: center`-ით და `align-items: center`-ით."
+      "ka": "გააფორმე `.overlay`: `position: fixed`, `inset: 0`, `background-color: rgba(0, 0, 0, 0.5)`, `z-index: 100`, და შინაარსი დააცენტრე `display: flex`-ით, `justify-content: center`-ით და `align-items: center`-ით.",
+      "es": "Da estilo a `.overlay`: `position: fixed`, `inset: 0`, `background-color: rgba(0, 0, 0, 0.5)`, `z-index: 100`, y centra su contenido con `display: flex`, `justify-content: center` y `align-items: center`.",
+      "ru": "Оформи `.overlay`: `position: fixed`, `inset: 0`, `background-color: rgba(0, 0, 0, 0.5)`, `z-index: 100`, и отцентрируй содержимое через `display: flex`, `justify-content: center` и `align-items: center`."
     },
     "html": "<h1>Your dashboard</h1>\n<p>Some page content behind the modal.</p>\n<div class=\"overlay\">\n  <div class=\"modal\">\n    <h2>Keep your streak? 🔥</h2>\n    <p>You haven't finished a lesson today.</p>\n    <button>Start a lesson</button>\n  </div>\n</div>\n",
     "starterCode": ".overlay {\n\n}\n\n.modal {\n  background-color: white;\n  padding: 24px;\n  border-radius: 16px;\n  max-width: 400px;\n}\n",
@@ -28,7 +34,9 @@
         "value": "fixed",
         "message": {
           "en": "Give `.overlay` `position: fixed`.",
-          "ka": "`.overlay`-ს მიეცი `position: fixed`."
+          "ka": "`.overlay`-ს მიეცი `position: fixed`.",
+          "es": "Dale a `.overlay` `position: fixed`.",
+          "ru": "Дай `.overlay` `position: fixed`."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "rgba(0, 0, 0, 0.5)",
         "message": {
           "en": "Give `.overlay` `background-color: rgba(0, 0, 0, 0.5)`.",
-          "ka": "`.overlay`-ს მიეცი `background-color: rgba(0, 0, 0, 0.5)`."
+          "ka": "`.overlay`-ს მიეცი `background-color: rgba(0, 0, 0, 0.5)`.",
+          "es": "Dale a `.overlay` `background-color: rgba(0, 0, 0, 0.5)`.",
+          "ru": "Дай `.overlay` `background-color: rgba(0, 0, 0, 0.5)`."
         }
       },
       {
@@ -48,7 +58,9 @@
         "value": "100",
         "message": {
           "en": "Give `.overlay` `z-index: 100`.",
-          "ka": "`.overlay`-ს მიეცი `z-index: 100`."
+          "ka": "`.overlay`-ს მიეცი `z-index: 100`.",
+          "es": "Dale a `.overlay` `z-index: 100`.",
+          "ru": "Дай `.overlay` `z-index: 100`."
         }
       },
       {
@@ -58,7 +70,9 @@
         "value": "flex",
         "message": {
           "en": "Give `.overlay` `display: flex`.",
-          "ka": "`.overlay`-ს მიეცი `display: flex`."
+          "ka": "`.overlay`-ს მიეცი `display: flex`.",
+          "es": "Dale a `.overlay` `display: flex`.",
+          "ru": "Дай `.overlay` `display: flex`."
         }
       },
       {
@@ -68,7 +82,9 @@
         "value": "center",
         "message": {
           "en": "Center horizontally with `justify-content: center`.",
-          "ka": "ჰორიზონტალურად დააცენტრე `justify-content: center`-ით."
+          "ka": "ჰორიზონტალურად დააცენტრე `justify-content: center`-ით.",
+          "es": "Centra en horizontal con `justify-content: center`.",
+          "ru": "Отцентрируй по горизонтали через `justify-content: center`."
         }
       },
       {
@@ -78,7 +94,9 @@
         "value": "center",
         "message": {
           "en": "Center vertically with `align-items: center`.",
-          "ka": "ვერტიკალურად დააცენტრე `align-items: center`-ით."
+          "ka": "ვერტიკალურად დააცენტრე `align-items: center`-ით.",
+          "es": "Centra en vertical con `align-items: center`.",
+          "ru": "Отцентрируй по вертикали через `align-items: center`."
         }
       }
     ]

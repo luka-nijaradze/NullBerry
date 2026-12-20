@@ -5,17 +5,23 @@
   "xp": 30,
   "title": {
     "en": "Video and audio",
-    "ka": "ვიდეო და აუდიო"
+    "ka": "ვიდეო და აუდიო",
+    "es": "Vídeo y audio",
+    "ru": "Видео и аудио"
   },
   "body": {
     "en": "## Media without plugins\n\nModern browsers play video and audio natively:\n\n```html\n<video controls width=\"640\" poster=\"intro-poster.jpg\">\n  <source src=\"intro.webm\" type=\"video/webm\">\n  <source src=\"intro.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"intro-en.vtt\" srclang=\"en\" label=\"English\">\n  Your browser can't play this video. <a href=\"intro.mp4\">Download it</a>.\n</video>\n```\n\n- `controls` — shows play, pause, volume and fullscreen buttons. Without it, users can't control the video at all.\n- `poster` — the image shown before playback starts.\n- `<source>` — one or more files in different formats. The browser plays the **first** one it supports, so list the most efficient format first.\n- `type` — tells the browser the format **before** downloading anything.\n- `<track kind=\"captions\">` — subtitles in WebVTT format.\n- The text at the end — a fallback for very old browsers.\n\n`<audio>` works exactly the same way: `<audio controls><source src=\"podcast.mp3\" type=\"audio/mpeg\"></audio>`.\n\n### Respect your users\n\n- **Captions** help deaf users, people in noisy places, and the many viewers who watch on mute. On many platforms, captions are a legal requirement.\n- **Don't autoplay with sound.** Browsers block it anyway; if you must autoplay a background video, add `muted` and `playsinline`.",
-    "ka": "## მედია პლაგინების გარეშე\n\nთანამედროვე ბრაუზერები ვიდეოსა და აუდიოს თავად უკრავენ:\n\n```html\n<video controls width=\"640\" poster=\"intro-poster.jpg\">\n  <source src=\"intro.webm\" type=\"video/webm\">\n  <source src=\"intro.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"intro-en.vtt\" srclang=\"en\" label=\"English\">\n  შენს ბრაუზერს ამ ვიდეოს დაკვრა არ შეუძლია. <a href=\"intro.mp4\">ჩამოტვირთე</a>.\n</video>\n```\n\n- `controls` — აჩვენებს დაკვრის, პაუზის, ხმის და სრული ეკრანის ღილაკებს. მის გარეშე მომხმარებელი ვიდეოს ვერ მართავს.\n- `poster` — სურათი, რომელიც დაკვრის დაწყებამდე ჩანს.\n- `<source>` — ერთი ან მეტი ფაილი სხვადასხვა ფორმატში. ბრაუზერი უკრავს **პირველს**, რომელსაც უჭერს მხარს, ამიტომ ყველაზე ეფექტური ფორმატი პირველი ჩაწერე.\n- `type` — ბრაუზერს ფორმატს რაიმეს ჩამოტვირთვამდე **ეუბნება**.\n- `<track kind=\"captions\">` — სუბტიტრები WebVTT ფორმატში.\n- ტექსტი ბოლოში — სათადარიგო ვარიანტი ძალიან ძველი ბრაუზერებისთვის.\n\n`<audio>` ზუსტად ასევე მუშაობს: `<audio controls><source src=\"podcast.mp3\" type=\"audio/mpeg\"></audio>`.\n\n### პატივი ეცი მომხმარებლებს\n\n- **სუბტიტრები** ეხმარება ყრუ მომხმარებლებს, ხმაურიან ადგილას მყოფ ადამიანებს და ბევრ მაყურებელს, ვინც ხმის გარეშე უყურებს. ბევრ პლატფორმაზე სუბტიტრები კანონით სავალდებულოა.\n- **ნუ ჩართავ ავტომატურად ხმით.** ბრაუზერები მაინც ბლოკავენ; თუ ფონის ვიდეოს ავტომატური დაკვრა აუცილებელია, დაამატე `muted` და `playsinline`."
+    "ka": "## მედია პლაგინების გარეშე\n\nთანამედროვე ბრაუზერები ვიდეოსა და აუდიოს თავად უკრავენ:\n\n```html\n<video controls width=\"640\" poster=\"intro-poster.jpg\">\n  <source src=\"intro.webm\" type=\"video/webm\">\n  <source src=\"intro.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"intro-en.vtt\" srclang=\"en\" label=\"English\">\n  შენს ბრაუზერს ამ ვიდეოს დაკვრა არ შეუძლია. <a href=\"intro.mp4\">ჩამოტვირთე</a>.\n</video>\n```\n\n- `controls` — აჩვენებს დაკვრის, პაუზის, ხმის და სრული ეკრანის ღილაკებს. მის გარეშე მომხმარებელი ვიდეოს ვერ მართავს.\n- `poster` — სურათი, რომელიც დაკვრის დაწყებამდე ჩანს.\n- `<source>` — ერთი ან მეტი ფაილი სხვადასხვა ფორმატში. ბრაუზერი უკრავს **პირველს**, რომელსაც უჭერს მხარს, ამიტომ ყველაზე ეფექტური ფორმატი პირველი ჩაწერე.\n- `type` — ბრაუზერს ფორმატს რაიმეს ჩამოტვირთვამდე **ეუბნება**.\n- `<track kind=\"captions\">` — სუბტიტრები WebVTT ფორმატში.\n- ტექსტი ბოლოში — სათადარიგო ვარიანტი ძალიან ძველი ბრაუზერებისთვის.\n\n`<audio>` ზუსტად ასევე მუშაობს: `<audio controls><source src=\"podcast.mp3\" type=\"audio/mpeg\"></audio>`.\n\n### პატივი ეცი მომხმარებლებს\n\n- **სუბტიტრები** ეხმარება ყრუ მომხმარებლებს, ხმაურიან ადგილას მყოფ ადამიანებს და ბევრ მაყურებელს, ვინც ხმის გარეშე უყურებს. ბევრ პლატფორმაზე სუბტიტრები კანონით სავალდებულოა.\n- **ნუ ჩართავ ავტომატურად ხმით.** ბრაუზერები მაინც ბლოკავენ; თუ ფონის ვიდეოს ავტომატური დაკვრა აუცილებელია, დაამატე `muted` და `playsinline`.",
+    "es": "## Multimedia sin plugins\n\nLos navegadores modernos reproducen vídeo y audio de forma nativa:\n\n```html\n<video controls width=\"640\" poster=\"intro-poster.jpg\">\n  <source src=\"intro.webm\" type=\"video/webm\">\n  <source src=\"intro.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"intro-es.vtt\" srclang=\"es\" label=\"Español\">\n  Tu navegador no puede reproducir este vídeo. <a href=\"intro.mp4\">Descárgalo</a>.\n</video>\n```\n\n- `controls` — muestra los botones de reproducir, pausa, volumen y pantalla completa. Sin él, el usuario no puede controlar el vídeo.\n- `poster` — la imagen que se ve antes de empezar la reproducción.\n- `<source>` — uno o varios archivos en distintos formatos. El navegador reproduce el **primero** que admite, así que pon primero el formato más eficiente.\n- `type` — indica el formato al navegador **antes** de descargar nada.\n- `<track kind=\"captions\">` — subtítulos en formato WebVTT.\n- El texto del final — una alternativa para navegadores muy antiguos.\n\n`<audio>` funciona exactamente igual: `<audio controls><source src=\"podcast.mp3\" type=\"audio/mpeg\"></audio>`.\n\n### Respeta a tus usuarios\n\n- Los **subtítulos** ayudan a las personas sordas, a quien está en un lugar ruidoso y a los muchos espectadores que ven vídeos sin sonido. En muchas plataformas son un requisito legal.\n- **No reproduzcas automáticamente con sonido.** Los navegadores lo bloquean de todos modos; si necesitas un vídeo de fondo automático, añade `muted` y `playsinline`.",
+    "ru": "## Медиа без плагинов\n\nСовременные браузеры сами воспроизводят видео и аудио:\n\n```html\n<video controls width=\"640\" poster=\"intro-poster.jpg\">\n  <source src=\"intro.webm\" type=\"video/webm\">\n  <source src=\"intro.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"intro-ru.vtt\" srclang=\"ru\" label=\"Русский\">\n  Ваш браузер не может воспроизвести это видео. <a href=\"intro.mp4\">Скачайте его</a>.\n</video>\n```\n\n- `controls` — показывает кнопки воспроизведения, паузы, громкости и полного экрана. Без него пользователь вообще не может управлять видео.\n- `poster` — картинка, которая видна до начала воспроизведения.\n- `<source>` — один или несколько файлов в разных форматах. Браузер воспроизводит **первый** поддерживаемый, поэтому ставь самый эффективный формат первым.\n- `type` — сообщает браузеру формат **до** загрузки.\n- `<track kind=\"captions\">` — субтитры в формате WebVTT.\n- Текст в конце — запасной вариант для очень старых браузеров.\n\n`<audio>` работает точно так же: `<audio controls><source src=\"podcast.mp3\" type=\"audio/mpeg\"></audio>`.\n\n### Уважай пользователей\n\n- **Субтитры** помогают глухим людям, тем, кто в шумном месте, и многим зрителям, которые смотрят без звука. На многих платформах субтитры требуются по закону.\n- **Не включай автовоспроизведение со звуком.** Браузеры всё равно его блокируют; если нужно фоновое видео с автозапуском, добавь `muted` и `playsinline`."
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Add a `<video>` with `controls`, containing a `<source src=\"lesson.mp4\" type=\"video/mp4\">` and a `<track>` with `kind=\"captions\"`, `src=\"lesson-en.vtt\"`, `srclang=\"en\"` and `label=\"English\"`.",
-      "ka": "დაამატე `<video>` `controls`-ით, რომელშიც არის `<source src=\"lesson.mp4\" type=\"video/mp4\">` და `<track>` ატრიბუტებით `kind=\"captions\"`, `src=\"lesson-en.vtt\"`, `srclang=\"en\"` და `label=\"English\"`."
+      "ka": "დაამატე `<video>` `controls`-ით, რომელშიც არის `<source src=\"lesson.mp4\" type=\"video/mp4\">` და `<track>` ატრიბუტებით `kind=\"captions\"`, `src=\"lesson-en.vtt\"`, `srclang=\"en\"` და `label=\"English\"`.",
+      "es": "Añade un `<video>` con `controls` que contenga un `<source src=\"lesson.mp4\" type=\"video/mp4\">` y un `<track>` con `kind=\"captions\"`, `src=\"lesson-en.vtt\"`, `srclang=\"en\"` y `label=\"English\"`.",
+      "ru": "Добавь `<video>` с `controls`, внутри — `<source src=\"lesson.mp4\" type=\"video/mp4\">` и `<track>` с `kind=\"captions\"`, `src=\"lesson-en.vtt\"`, `srclang=\"en\"` и `label=\"English\"`."
     },
     "starterCode": "<h2>Lesson 1: Your first web page</h2>\n<!-- video goes here -->\n",
     "solution": "<h2>Lesson 1: Your first web page</h2>\n<video controls width=\"640\">\n  <source src=\"lesson.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"lesson-en.vtt\" srclang=\"en\" label=\"English\">\n  Your browser can't play this video.\n</video>\n",
@@ -25,7 +31,9 @@
         "selector": "video[controls]",
         "message": {
           "en": "Add a `<video>` with the `controls` attribute.",
-          "ka": "დაამატე `<video>` `controls` ატრიბუტით."
+          "ka": "დაამატე `<video>` `controls` ატრიბუტით.",
+          "es": "Añade un `<video>` con el atributo `controls`.",
+          "ru": "Добавь `<video>` с атрибутом `controls`."
         }
       },
       {
@@ -35,7 +43,9 @@
         "value": "lesson.mp4",
         "message": {
           "en": "Inside the video, add `<source src=\"lesson.mp4\">`.",
-          "ka": "ვიდეოში დაამატე `<source src=\"lesson.mp4\">`."
+          "ka": "ვიდეოში დაამატე `<source src=\"lesson.mp4\">`.",
+          "es": "Dentro del vídeo, añade `<source src=\"lesson.mp4\">`.",
+          "ru": "Внутрь видео добавь `<source src=\"lesson.mp4\">`."
         }
       },
       {
@@ -45,7 +55,9 @@
         "value": "video/mp4",
         "message": {
           "en": "Give the source `type=\"video/mp4\"`.",
-          "ka": "source-ს მიეცი `type=\"video/mp4\"`."
+          "ka": "source-ს მიეცი `type=\"video/mp4\"`.",
+          "es": "Dale a la fuente `type=\"video/mp4\"`.",
+          "ru": "Дай источнику `type=\"video/mp4\"`."
         }
       },
       {
@@ -55,7 +67,9 @@
         "value": "captions",
         "message": {
           "en": "Add a `<track kind=\"captions\">` inside the video.",
-          "ka": "ვიდეოში დაამატე `<track kind=\"captions\">`."
+          "ka": "ვიდეოში დაამატე `<track kind=\"captions\">`.",
+          "es": "Añade un `<track kind=\"captions\">` dentro del vídeo.",
+          "ru": "Добавь внутрь видео `<track kind=\"captions\">`."
         }
       },
       {
@@ -65,7 +79,9 @@
         "value": "en",
         "message": {
           "en": "Give the track `srclang=\"en\"`.",
-          "ka": "track-ს მიეცი `srclang=\"en\"`."
+          "ka": "track-ს მიეცი `srclang=\"en\"`.",
+          "es": "Dale a la pista `srclang=\"en\"`.",
+          "ru": "Дай дорожке `srclang=\"en\"`."
         }
       },
       {
@@ -75,7 +91,9 @@
         "value": "English",
         "message": {
           "en": "Give the track `label=\"English\"`.",
-          "ka": "track-ს მიეცი `label=\"English\"`."
+          "ka": "track-ს მიეცი `label=\"English\"`.",
+          "es": "Dale a la pista `label=\"English\"`.",
+          "ru": "Дай дорожке `label=\"English\"`."
         }
       }
     ]

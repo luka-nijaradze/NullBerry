@@ -13,7 +13,7 @@ export type Database = {
         Row: {
           id: string;
           display_name: string;
-          locale: "en" | "ka";
+          locale: "en" | "es" | "ru" | "ka";
           timezone: string;
           daily_goal_xp: number;
           total_xp: number;

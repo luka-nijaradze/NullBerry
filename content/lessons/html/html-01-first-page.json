@@ -3,16 +3,25 @@
   "section": "html",
   "order": 1,
   "xp": 10,
-  "title": { "en": "Your first web page", "ka": "შენი პირველი ვებგვერდი" },
+  "title": {
+    "en": "Your first web page",
+    "ka": "შენი პირველი ვებგვერდი",
+    "es": "Tu primera página web",
+    "ru": "Твоя первая веб-страница"
+  },
   "body": {
     "en": "## What is HTML?\n\nHTML (HyperText Markup Language) describes the **structure** of a web page. It's made of **tags** like `<h1>` and `<p>`.\n\n- `<h1>` — the main heading\n- `<p>` — a paragraph (a block of text)\n\nMost tags have an opening and a closing part, with content in between:\n\n```html\n<h1>This is a heading</h1>\n<p>And this is a paragraph.</p>\n```",
-    "ka": "## რა არის HTML?\n\nHTML (HyperText Markup Language) აღწერს ვებგვერდის **სტრუქტურას**. ის შედგება **თეგებისგან**, მაგალითად `<h1>` და `<p>`.\n\n- `<h1>` — მთავარი სათაური\n- `<p>` — აბზაცი (ტექსტის ბლოკი)\n\nთეგების უმეტესობას აქვს გამხსნელი და დამხურავი ნაწილი, შიგნით კი — შინაარსი:\n\n```html\n<h1>ეს სათაურია</h1>\n<p>ეს კი აბზაცია.</p>\n```"
+    "ka": "## რა არის HTML?\n\nHTML (HyperText Markup Language) აღწერს ვებგვერდის **სტრუქტურას**. ის შედგება **თეგებისგან**, მაგალითად `<h1>` და `<p>`.\n\n- `<h1>` — მთავარი სათაური\n- `<p>` — აბზაცი (ტექსტის ბლოკი)\n\nთეგების უმეტესობას აქვს გამხსნელი და დამხურავი ნაწილი, შიგნით კი — შინაარსი:\n\n```html\n<h1>ეს სათაურია</h1>\n<p>ეს კი აბზაცია.</p>\n```",
+    "es": "## ¿Qué es HTML?\n\nHTML (HyperText Markup Language) describe la **estructura** de una página web. Está hecho de **etiquetas** como `<h1>` y `<p>`.\n\n- `<h1>` — el encabezado principal\n- `<p>` — un párrafo (un bloque de texto)\n\nLa mayoría de las etiquetas tienen una parte de apertura y otra de cierre, con el contenido en medio:\n\n```html\n<h1>Esto es un encabezado</h1>\n<p>Y esto es un párrafo.</p>\n```",
+    "ru": "## Что такое HTML?\n\nHTML (HyperText Markup Language) описывает **структуру** веб-страницы. Он состоит из **тегов**, например `<h1>` и `<p>`.\n\n- `<h1>` — главный заголовок\n- `<p>` — абзац (блок текста)\n\nУ большинства тегов есть открывающая и закрывающая часть, а между ними — содержимое:\n\n```html\n<h1>Это заголовок</h1>\n<p>А это абзац.</p>\n```"
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Add an `<h1>` heading with the text **Hello, world!** and any `<p>` paragraph below it.",
-      "ka": "დაამატე `<h1>` სათაური ტექსტით **Hello, world!** და მის ქვემოთ ნებისმიერი `<p>` აბზაცი."
+      "ka": "დაამატე `<h1>` სათაური ტექსტით **Hello, world!** და მის ქვემოთ ნებისმიერი `<p>` აბზაცი.",
+      "es": "Añade un encabezado `<h1>` con el texto **Hello, world!** y cualquier párrafo `<p>` debajo.",
+      "ru": "Добавь заголовок `<h1>` с текстом **Hello, world!** и под ним любой абзац `<p>`."
     },
     "starterCode": "<!-- Write your HTML here -->\n",
     "solution": "<h1>Hello, world!</h1>\n<p>I am learning HTML.</p>\n",
@@ -22,7 +31,9 @@
         "selector": "h1",
         "message": {
           "en": "The page needs an `<h1>` heading.",
-          "ka": "გვერდზე უნდა იყოს `<h1>` სათაური."
+          "ka": "გვერდზე უნდა იყოს `<h1>` სათაური.",
+          "es": "La página necesita un encabezado `<h1>`.",
+          "ru": "На странице нужен заголовок `<h1>`."
         }
       },
       {
@@ -31,7 +42,9 @@
         "text": "Hello, world!",
         "message": {
           "en": "The `<h1>` text should be exactly “Hello, world!”.",
-          "ka": "`<h1>`-ის ტექსტი უნდა იყოს ზუსტად „Hello, world!“."
+          "ka": "`<h1>`-ის ტექსტი უნდა იყოს ზუსტად „Hello, world!“.",
+          "es": "El texto del `<h1>` debe ser exactamente “Hello, world!”.",
+          "ru": "Текст `<h1>` должен быть ровно «Hello, world!»."
         }
       },
       {
@@ -39,7 +52,9 @@
         "selector": "p",
         "message": {
           "en": "Add at least one `<p>` paragraph.",
-          "ka": "დაამატე მინიმუმ ერთი `<p>` აბზაცი."
+          "ka": "დაამატე მინიმუმ ერთი `<p>` აბზაცი.",
+          "es": "Añade al menos un párrafo `<p>`.",
+          "ru": "Добавь хотя бы один абзац `<p>`."
         }
       }
     ]

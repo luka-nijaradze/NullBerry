@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Textareas and built-in validation",
-    "ka": "ტექსტური არე და ჩაშენებული ვალიდაცია"
+    "ka": "ტექსტური არე და ჩაშენებული ვალიდაცია",
+    "es": "Áreas de texto y validación integrada",
+    "ru": "Многострочные поля и встроенная проверка"
   },
   "body": {
     "en": "## Longer text with `<textarea>`\n\nFor messages, comments and bios, a single-line input is too small. Use `<textarea>`:\n\n```html\n<label for=\"message\">Message</label>\n<textarea id=\"message\" name=\"message\" rows=\"5\"></textarea>\n```\n\nUnlike `<input>`, `<textarea>` has a closing tag. Any text between the tags becomes its starting value.\n\n## Free validation from the browser\n\nBefore a single line of JavaScript, HTML can already check the user's input:\n\n- `required` — the field can't be empty\n- `minlength=\"3\"` / `maxlength=\"200\"` — text length limits\n- `min=\"1\"` / `max=\"10\"` — limits for numbers and dates\n- `type=\"email\"`, `type=\"url\"` — must look like an email / web address\n\n```html\n<input type=\"text\" id=\"username\" name=\"username\" required minlength=\"3\">\n```\n\nIf the user submits a form with a problem, the browser stops it and shows a message next to the field.\n\n`required` is a **boolean attribute**: just writing it turns it on — no value needed.\n\n> Browser validation is great for user experience, but it's **not security**. Anyone can skip it, so a real server must always check the data again.",
-    "ka": "## გრძელი ტექსტი `<textarea>`-ით\n\nშეტყობინებებისთვის, კომენტარებისთვის და ბიოგრაფიებისთვის ერთხაზიანი ველი მცირეა. გამოიყენე `<textarea>`:\n\n```html\n<label for=\"message\">შეტყობინება</label>\n<textarea id=\"message\" name=\"message\" rows=\"5\"></textarea>\n```\n\n`<input>`-ისგან განსხვავებით, `<textarea>`-ს აქვს დამხურავი თეგი. თეგებს შორის ტექსტი ხდება საწყისი მნიშვნელობა.\n\n## უფასო ვალიდაცია ბრაუზერისგან\n\nJavaScript-ის ერთი ხაზის დაწერამდეც კი HTML-ს უკვე შეუძლია შეამოწმოს მომხმარებლის შეყვანილი მონაცემები:\n\n- `required` — ველი არ შეიძლება იყოს ცარიელი\n- `minlength=\"3\"` / `maxlength=\"200\"` — ტექსტის სიგრძის ლიმიტები\n- `min=\"1\"` / `max=\"10\"` — ლიმიტები რიცხვებისა და თარიღებისთვის\n- `type=\"email\"`, `type=\"url\"` — უნდა ჰგავდეს ელფოსტას / ვებმისამართს\n\n```html\n<input type=\"text\" id=\"username\" name=\"username\" required minlength=\"3\">\n```\n\nთუ მომხმარებელი ფორმას შეცდომით აგზავნის, ბრაუზერი აჩერებს მას და ველთან შეტყობინებას აჩვენებს.\n\n`required` არის **ბულის ატრიბუტი**: საკმარისია უბრალოდ დაწერო — მნიშვნელობა არ სჭირდება.\n\n> ბრაუზერის ვალიდაცია კარგია მომხმარებლის გამოცდილებისთვის, მაგრამ ის **უსაფრთხოება არ არის**. ნებისმიერს შეუძლია გვერდი აუაროს, ამიტომ სერვერმა მონაცემები ყოველთვის თავიდან უნდა შეამოწმოს."
+    "ka": "## გრძელი ტექსტი `<textarea>`-ით\n\nშეტყობინებებისთვის, კომენტარებისთვის და ბიოგრაფიებისთვის ერთხაზიანი ველი მცირეა. გამოიყენე `<textarea>`:\n\n```html\n<label for=\"message\">შეტყობინება</label>\n<textarea id=\"message\" name=\"message\" rows=\"5\"></textarea>\n```\n\n`<input>`-ისგან განსხვავებით, `<textarea>`-ს აქვს დამხურავი თეგი. თეგებს შორის ტექსტი ხდება საწყისი მნიშვნელობა.\n\n## უფასო ვალიდაცია ბრაუზერისგან\n\nJavaScript-ის ერთი ხაზის დაწერამდეც კი HTML-ს უკვე შეუძლია შეამოწმოს მომხმარებლის შეყვანილი მონაცემები:\n\n- `required` — ველი არ შეიძლება იყოს ცარიელი\n- `minlength=\"3\"` / `maxlength=\"200\"` — ტექსტის სიგრძის ლიმიტები\n- `min=\"1\"` / `max=\"10\"` — ლიმიტები რიცხვებისა და თარიღებისთვის\n- `type=\"email\"`, `type=\"url\"` — უნდა ჰგავდეს ელფოსტას / ვებმისამართს\n\n```html\n<input type=\"text\" id=\"username\" name=\"username\" required minlength=\"3\">\n```\n\nთუ მომხმარებელი ფორმას შეცდომით აგზავნის, ბრაუზერი აჩერებს მას და ველთან შეტყობინებას აჩვენებს.\n\n`required` არის **ბულის ატრიბუტი**: საკმარისია უბრალოდ დაწერო — მნიშვნელობა არ სჭირდება.\n\n> ბრაუზერის ვალიდაცია კარგია მომხმარებლის გამოცდილებისთვის, მაგრამ ის **უსაფრთხოება არ არის**. ნებისმიერს შეუძლია გვერდი აუაროს, ამიტომ სერვერმა მონაცემები ყოველთვის თავიდან უნდა შეამოწმოს.",
+    "es": "## Texto largo con `<textarea>`\n\nPara mensajes, comentarios y biografías, un campo de una línea se queda corto. Usa `<textarea>`:\n\n```html\n<label for=\"message\">Mensaje</label>\n<textarea id=\"message\" name=\"message\" rows=\"5\"></textarea>\n```\n\nA diferencia de `<input>`, `<textarea>` tiene etiqueta de cierre. El texto entre las etiquetas se convierte en su valor inicial.\n\n## Validación gratis del navegador\n\nAntes de escribir una sola línea de JavaScript, HTML ya puede comprobar lo que escribe el usuario:\n\n- `required` — el campo no puede estar vacío\n- `minlength=\"3\"` / `maxlength=\"200\"` — límites de longitud del texto\n- `min=\"1\"` / `max=\"10\"` — límites para números y fechas\n- `type=\"email\"`, `type=\"url\"` — debe parecer un correo / una dirección web\n\n```html\n<input type=\"text\" id=\"username\" name=\"username\" required minlength=\"3\">\n```\n\nSi el usuario envía un formulario con un problema, el navegador lo detiene y muestra un mensaje junto al campo.\n\n`required` es un **atributo booleano**: basta con escribirlo para activarlo, sin valor.\n\n> La validación del navegador es genial para la experiencia del usuario, pero **no es seguridad**. Cualquiera puede saltársela, así que un servidor real siempre debe volver a comprobar los datos.",
+    "ru": "## Длинный текст в `<textarea>`\n\nДля сообщений, комментариев и описаний однострочного поля мало. Используй `<textarea>`:\n\n```html\n<label for=\"message\">Сообщение</label>\n<textarea id=\"message\" name=\"message\" rows=\"5\"></textarea>\n```\n\nВ отличие от `<input>`, у `<textarea>` есть закрывающий тег. Текст между тегами становится его начальным значением.\n\n## Бесплатная проверка от браузера\n\nЕщё до первой строки JavaScript HTML уже умеет проверять ввод пользователя:\n\n- `required` — поле не может быть пустым\n- `minlength=\"3\"` / `maxlength=\"200\"` — ограничения длины текста\n- `min=\"1\"` / `max=\"10\"` — ограничения для чисел и дат\n- `type=\"email\"`, `type=\"url\"` — должно быть похоже на почту / веб-адрес\n\n```html\n<input type=\"text\" id=\"username\" name=\"username\" required minlength=\"3\">\n```\n\nЕсли пользователь отправляет форму с ошибкой, браузер останавливает отправку и показывает сообщение рядом с полем.\n\n`required` — это **логический атрибут**: достаточно его написать, значение не нужно.\n\n> Проверка в браузере отлично улучшает удобство, но это **не защита**. Её может обойти кто угодно, поэтому настоящий сервер всегда должен проверять данные ещё раз."
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Make the `username` input **required** with `minlength=\"3\"`, and add a **required** `<textarea id=\"message\">` after its label.",
-      "ka": "`username` ველი გახადე **სავალდებულო** (`required`) `minlength=\"3\"`-ით, და მის ლეიბლის შემდეგ დაამატე **სავალდებულო** `<textarea id=\"message\">`."
+      "ka": "`username` ველი გახადე **სავალდებულო** (`required`) `minlength=\"3\"`-ით, და მის ლეიბლის შემდეგ დაამატე **სავალდებულო** `<textarea id=\"message\">`.",
+      "es": "Haz que el campo `username` sea **obligatorio** (`required`) con `minlength=\"3\"`, y añade un `<textarea id=\"message\">` **obligatorio** después de su etiqueta.",
+      "ru": "Сделай поле `username` **обязательным** (`required`) с `minlength=\"3\"` и добавь после его подписи **обязательный** `<textarea id=\"message\">`."
     },
     "starterCode": "<form>\n  <label for=\"username\">Username</label>\n  <input type=\"text\" id=\"username\" name=\"username\">\n\n  <label for=\"message\">Message</label>\n  <!-- textarea goes here -->\n\n  <button type=\"submit\">Send</button>\n</form>\n",
     "solution": "<form>\n  <label for=\"username\">Username</label>\n  <input type=\"text\" id=\"username\" name=\"username\" required minlength=\"3\">\n\n  <label for=\"message\">Message</label>\n  <textarea id=\"message\" name=\"message\" rows=\"5\" required></textarea>\n\n  <button type=\"submit\">Send</button>\n</form>\n",
@@ -25,7 +31,9 @@
         "selector": "input#username[required]",
         "message": {
           "en": "Add `required` to the username input.",
-          "ka": "username ველს დაუმატე `required`."
+          "ka": "username ველს დაუმატე `required`.",
+          "es": "Añade `required` al campo de nombre de usuario.",
+          "ru": "Добавь `required` к полю имени пользователя."
         }
       },
       {
@@ -35,7 +43,9 @@
         "value": "3",
         "message": {
           "en": "Add `minlength=\"3\"` to the username input.",
-          "ka": "username ველს დაუმატე `minlength=\"3\"`."
+          "ka": "username ველს დაუმატე `minlength=\"3\"`.",
+          "es": "Añade `minlength=\"3\"` al campo de nombre de usuario.",
+          "ru": "Добавь `minlength=\"3\"` к полю имени пользователя."
         }
       },
       {
@@ -43,7 +53,9 @@
         "selector": "textarea#message[required]",
         "message": {
           "en": "Add a `<textarea id=\"message\" required>`.",
-          "ka": "დაამატე `<textarea id=\"message\" required>`."
+          "ka": "დაამატე `<textarea id=\"message\" required>`.",
+          "es": "Añade un `<textarea id=\"message\" required>`.",
+          "ru": "Добавь `<textarea id=\"message\" required>`."
         }
       }
     ]

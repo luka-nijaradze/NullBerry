@@ -5,17 +5,23 @@
   "xp": 10,
   "title": {
     "en": "Images and alt text",
-    "ka": "სურათები და alt ტექსტი"
+    "ka": "სურათები და alt ტექსტი",
+    "es": "Imágenes y texto alternativo",
+    "ru": "Изображения и alt-текст"
   },
   "body": {
     "en": "## Adding images\n\nImages use the `<img>` tag. It's an **empty element** — it has no closing tag, because all its information lives in attributes:\n\n```html\n<img src=\"team.jpg\" alt=\"Our five-person team smiling in the office\" width=\"400\">\n```\n\n- `src` — where the image file is (a URL or a path)\n- `alt` — a text description of the image\n- `width` / `height` — the size in pixels (helps the page avoid \"jumping\" while it loads)\n\n### Alt text is not optional\n\n`alt` is read aloud by screen readers, shown when the image fails to load, and used by search engines. A good `alt` describes **what matters** in the image, in one short sentence:\n\n- ✅ `alt=\"A ginger cat sleeping on a blue sofa\"`\n- ❌ `alt=\"image\"` or `alt=\"cat.jpg\"`\n\nIf an image is purely decorative (a background swirl, for example), use an **empty** `alt=\"\"` so screen readers skip it.\n\n> In this preview, images from other sites are blocked for safety — so you'll see your alt text instead. That's exactly what users on a slow connection see too!",
-    "ka": "## სურათების დამატება\n\nსურათებისთვის გამოიყენება `<img>` თეგი. ის **ცარიელი ელემენტია** — დამხურავი თეგი არ აქვს, რადგან მთელი ინფორმაცია ატრიბუტებშია:\n\n```html\n<img src=\"team.jpg\" alt=\"ჩვენი ხუთკაციანი გუნდი ოფისში იღიმის\" width=\"400\">\n```\n\n- `src` — სად არის სურათის ფაილი (URL ან გზა)\n- `alt` — სურათის ტექსტური აღწერა\n- `width` / `height` — ზომა პიქსელებში (ეხმარება გვერდს, ჩატვირთვისას არ „ახტეს“)\n\n### alt ტექსტი სავალდებულოა\n\n`alt`-ს ხმამაღლა კითხულობს ეკრანის წამკითხველი, ის ჩანს, როცა სურათი ვერ იტვირთება, და მას იყენებს საძიებო სისტემები. კარგი `alt` ერთ მოკლე წინადადებაში აღწერს, **რა არის მნიშვნელოვანი** სურათზე:\n\n- ✅ `alt=\"წითური კატა ლურჯ დივანზე სძინავს\"`\n- ❌ `alt=\"სურათი\"` ან `alt=\"cat.jpg\"`\n\nთუ სურათი მხოლოდ დეკორატიულია (მაგალითად ფონის ორნამენტი), გამოიყენე **ცარიელი** `alt=\"\"`, რომ ეკრანის წამკითხველმა გამოტოვოს.\n\n> ამ პრევიუში სხვა საიტების სურათები უსაფრთხოებისთვის დაბლოკილია — ამიტომ alt ტექსტს დაინახავ. ზუსტად ამას ხედავენ ნელი ინტერნეტის მქონე მომხმარებლებიც!"
+    "ka": "## სურათების დამატება\n\nსურათებისთვის გამოიყენება `<img>` თეგი. ის **ცარიელი ელემენტია** — დამხურავი თეგი არ აქვს, რადგან მთელი ინფორმაცია ატრიბუტებშია:\n\n```html\n<img src=\"team.jpg\" alt=\"ჩვენი ხუთკაციანი გუნდი ოფისში იღიმის\" width=\"400\">\n```\n\n- `src` — სად არის სურათის ფაილი (URL ან გზა)\n- `alt` — სურათის ტექსტური აღწერა\n- `width` / `height` — ზომა პიქსელებში (ეხმარება გვერდს, ჩატვირთვისას არ „ახტეს“)\n\n### alt ტექსტი სავალდებულოა\n\n`alt`-ს ხმამაღლა კითხულობს ეკრანის წამკითხველი, ის ჩანს, როცა სურათი ვერ იტვირთება, და მას იყენებს საძიებო სისტემები. კარგი `alt` ერთ მოკლე წინადადებაში აღწერს, **რა არის მნიშვნელოვანი** სურათზე:\n\n- ✅ `alt=\"წითური კატა ლურჯ დივანზე სძინავს\"`\n- ❌ `alt=\"სურათი\"` ან `alt=\"cat.jpg\"`\n\nთუ სურათი მხოლოდ დეკორატიულია (მაგალითად ფონის ორნამენტი), გამოიყენე **ცარიელი** `alt=\"\"`, რომ ეკრანის წამკითხველმა გამოტოვოს.\n\n> ამ პრევიუში სხვა საიტების სურათები უსაფრთხოებისთვის დაბლოკილია — ამიტომ alt ტექსტს დაინახავ. ზუსტად ამას ხედავენ ნელი ინტერნეტის მქონე მომხმარებლებიც!",
+    "es": "## Añadir imágenes\n\nLas imágenes usan la etiqueta `<img>`. Es un **elemento vacío**: no tiene etiqueta de cierre, porque toda su información está en los atributos:\n\n```html\n<img src=\"team.jpg\" alt=\"Nuestro equipo de cinco personas sonriendo en la oficina\" width=\"400\">\n```\n\n- `src` — dónde está el archivo de imagen (una URL o una ruta)\n- `alt` — una descripción en texto de la imagen\n- `width` / `height` — el tamaño en píxeles (ayuda a que la página no \"salte\" mientras carga)\n\n### El texto alternativo no es opcional\n\nLos lectores de pantalla leen el `alt` en voz alta, se muestra cuando la imagen no carga y lo usan los buscadores. Un buen `alt` describe **lo importante** de la imagen en una frase corta:\n\n- ✅ `alt=\"Un gato pelirrojo durmiendo en un sofá azul\"`\n- ❌ `alt=\"imagen\"` o `alt=\"cat.jpg\"`\n\nSi una imagen es puramente decorativa (un adorno de fondo, por ejemplo), usa un `alt=\"\"` **vacío** para que los lectores de pantalla la ignoren.\n\n> En esta vista previa, las imágenes de otros sitios están bloqueadas por seguridad, así que verás tu texto alternativo. ¡Es justo lo que ven también los usuarios con una conexión lenta!",
+    "ru": "## Добавляем изображения\n\nДля изображений используется тег `<img>`. Это **пустой элемент**: у него нет закрывающего тега, потому что вся информация хранится в атрибутах:\n\n```html\n<img src=\"team.jpg\" alt=\"Наша команда из пяти человек улыбается в офисе\" width=\"400\">\n```\n\n- `src` — где лежит файл изображения (URL или путь)\n- `alt` — текстовое описание изображения\n- `width` / `height` — размер в пикселях (помогает странице не «прыгать» во время загрузки)\n\n### Alt-текст обязателен\n\n`alt` зачитывают программы чтения с экрана, его показывают, если картинка не загрузилась, и его используют поисковики. Хороший `alt` описывает **главное** на изображении одним коротким предложением:\n\n- ✅ `alt=\"Рыжий кот спит на синем диване\"`\n- ❌ `alt=\"картинка\"` или `alt=\"cat.jpg\"`\n\nЕсли изображение чисто декоративное (например, узор на фоне), используй **пустой** `alt=\"\"`, чтобы программы чтения с экрана его пропускали.\n\n> В этом превью изображения с других сайтов заблокированы ради безопасности, поэтому ты увидишь свой alt-текст. Именно это видят и пользователи с медленным интернетом!"
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Add an `<img>` with `src=\"cat.jpg\"`, the alt text **A ginger cat sleeping on a sofa**, and `width=\"300\"`.",
-      "ka": "დაამატე `<img>` ატრიბუტებით `src=\"cat.jpg\"`, alt ტექსტით **A ginger cat sleeping on a sofa** და `width=\"300\"`."
+      "ka": "დაამატე `<img>` ატრიბუტებით `src=\"cat.jpg\"`, alt ტექსტით **A ginger cat sleeping on a sofa** და `width=\"300\"`.",
+      "es": "Añade un `<img>` con `src=\"cat.jpg\"`, el texto alternativo **A ginger cat sleeping on a sofa** y `width=\"300\"`.",
+      "ru": "Добавь `<img>` с `src=\"cat.jpg\"`, alt-текстом **A ginger cat sleeping on a sofa** и `width=\"300\"`."
     },
     "starterCode": "<h1>My cat, Pixel</h1>\n<!-- Add the image here -->\n",
     "solution": "<h1>My cat, Pixel</h1>\n<img src=\"cat.jpg\" alt=\"A ginger cat sleeping on a sofa\" width=\"300\">\n",
@@ -27,7 +33,9 @@
         "value": "cat.jpg",
         "message": {
           "en": "Add an `<img>` with `src=\"cat.jpg\"`.",
-          "ka": "დაამატე `<img>` ატრიბუტით `src=\"cat.jpg\"`."
+          "ka": "დაამატე `<img>` ატრიბუტით `src=\"cat.jpg\"`.",
+          "es": "Añade un `<img>` con `src=\"cat.jpg\"`.",
+          "ru": "Добавь `<img>` с `src=\"cat.jpg\"`."
         }
       },
       {
@@ -37,7 +45,9 @@
         "value": "A ginger cat sleeping on a sofa",
         "message": {
           "en": "The `alt` should be “A ginger cat sleeping on a sofa”.",
-          "ka": "`alt` უნდა იყოს „A ginger cat sleeping on a sofa“."
+          "ka": "`alt` უნდა იყოს „A ginger cat sleeping on a sofa“.",
+          "es": "El `alt` debe ser “A ginger cat sleeping on a sofa”.",
+          "ru": "`alt` должен быть «A ginger cat sleeping on a sofa»."
         }
       },
       {
@@ -47,7 +57,9 @@
         "value": "300",
         "message": {
           "en": "Set `width=\"300\"`.",
-          "ka": "მიუთითე `width=\"300\"`."
+          "ka": "მიუთითე `width=\"300\"`.",
+          "es": "Pon `width=\"300\"`.",
+          "ru": "Укажи `width=\"300\"`."
         }
       }
     ]

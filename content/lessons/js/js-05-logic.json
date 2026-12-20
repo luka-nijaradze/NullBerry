@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Booleans and logical operators",
-    "ka": "ბულის მნიშვნელობები და ლოგიკური ოპერატორები"
+    "ka": "ბულის მნიშვნელობები და ლოგიკური ოპერატორები",
+    "es": "Booleanos y operadores lógicos",
+    "ru": "Логические значения и операторы"
   },
   "body": {
     "en": "## True or false\n\nA **boolean** is either `true` or `false`. Every comparison produces one:\n\n```js\nconst isAdult = age >= 18;     // true or false\n```\n\n### Combining conditions\n\n- `&&` (**and**) — true only if **both** sides are true\n- `||` (**or**) — true if **at least one** side is true\n- `!` (**not**) — flips true ↔ false\n\n```js\nconst canCheckout = cartHasItems && isLoggedIn;\nconst getsDiscount = isStudent || isTeacher;\nconst showBanner = !hasDismissed;\n```\n\nYou can return a boolean expression directly — no `if` needed:\n\n```js\nfunction canVote(age, isCitizen) {\n  return age >= 18 && isCitizen;\n}\n```\n\nWriting `if (x) { return true; } else { return false; }` is a classic beginner pattern — returning `x` directly is cleaner.\n\n### Always use `===`\n\n`==` tries to convert types before comparing, which gives surprises: `0 == \"\"` is `true`! `===` compares value **and** type, so `0 === \"\"` is `false`. Professional code uses `===` and `!==` everywhere.",
-    "ka": "## ჭეშმარიტი თუ მცდარი\n\n**ბულის** მნიშვნელობა არის ან `true`, ან `false`. ყოველი შედარება ერთ-ერთს აბრუნებს:\n\n```js\nconst isAdult = age >= 18;     // true ან false\n```\n\n### პირობების გაერთიანება\n\n- `&&` (**და**) — ჭეშმარიტია მხოლოდ მაშინ, თუ **ორივე** მხარე ჭეშმარიტია\n- `||` (**ან**) — ჭეშმარიტია, თუ **ერთი მაინც** მხარე ჭეშმარიტია\n- `!` (**არა**) — აბრუნებს true ↔ false\n\n```js\nconst canCheckout = cartHasItems && isLoggedIn;\nconst getsDiscount = isStudent || isTeacher;\nconst showBanner = !hasDismissed;\n```\n\nბულის გამოსახულება შეგიძლია პირდაპირ დააბრუნო — `if` არ გჭირდება:\n\n```js\nfunction canVote(age, isCitizen) {\n  return age >= 18 && isCitizen;\n}\n```\n\n`if (x) { return true; } else { return false; }`-ის წერა დამწყებთა კლასიკური ნიმუშია — `x`-ის პირდაპირ დაბრუნება უფრო სუფთაა.\n\n### ყოველთვის გამოიყენე `===`\n\n`==` შედარებამდე ტიპების გარდაქმნას ცდილობს, რაც მოულოდნელობებს იწვევს: `0 == \"\"` არის `true`! `===` ადარებს მნიშვნელობას **და** ტიპს, ამიტომ `0 === \"\"` არის `false`. პროფესიონალური კოდი ყველგან `===`-ს და `!==`-ს იყენებს."
+    "ka": "## ჭეშმარიტი თუ მცდარი\n\n**ბულის** მნიშვნელობა არის ან `true`, ან `false`. ყოველი შედარება ერთ-ერთს აბრუნებს:\n\n```js\nconst isAdult = age >= 18;     // true ან false\n```\n\n### პირობების გაერთიანება\n\n- `&&` (**და**) — ჭეშმარიტია მხოლოდ მაშინ, თუ **ორივე** მხარე ჭეშმარიტია\n- `||` (**ან**) — ჭეშმარიტია, თუ **ერთი მაინც** მხარე ჭეშმარიტია\n- `!` (**არა**) — აბრუნებს true ↔ false\n\n```js\nconst canCheckout = cartHasItems && isLoggedIn;\nconst getsDiscount = isStudent || isTeacher;\nconst showBanner = !hasDismissed;\n```\n\nბულის გამოსახულება შეგიძლია პირდაპირ დააბრუნო — `if` არ გჭირდება:\n\n```js\nfunction canVote(age, isCitizen) {\n  return age >= 18 && isCitizen;\n}\n```\n\n`if (x) { return true; } else { return false; }`-ის წერა დამწყებთა კლასიკური ნიმუშია — `x`-ის პირდაპირ დაბრუნება უფრო სუფთაა.\n\n### ყოველთვის გამოიყენე `===`\n\n`==` შედარებამდე ტიპების გარდაქმნას ცდილობს, რაც მოულოდნელობებს იწვევს: `0 == \"\"` არის `true`! `===` ადარებს მნიშვნელობას **და** ტიპს, ამიტომ `0 === \"\"` არის `false`. პროფესიონალური კოდი ყველგან `===`-ს და `!==`-ს იყენებს.",
+    "es": "## Verdadero o falso\n\nUn **booleano** es `true` o `false`. Cada comparación produce uno:\n\n```js\nconst isAdult = age >= 18;     // true o false\n```\n\n### Combinar condiciones\n\n- `&&` (**y**) — verdadero solo si **ambos** lados son verdaderos\n- `||` (**o**) — verdadero si **al menos uno** de los lados es verdadero\n- `!` (**no**) — invierte true ↔ false\n\n```js\nconst canCheckout = cartHasItems && isLoggedIn;\nconst getsDiscount = isStudent || isTeacher;\nconst showBanner = !hasDismissed;\n```\n\nPuedes devolver directamente una expresión booleana, sin necesidad de `if`:\n\n```js\nfunction canVote(age, isCitizen) {\n  return age >= 18 && isCitizen;\n}\n```\n\nEscribir `if (x) { return true; } else { return false; }` es un patrón típico de principiante: devolver `x` directamente es más limpio.\n\n### Usa siempre `===`\n\n`==` intenta convertir los tipos antes de comparar, lo que da sorpresas: ¡`0 == \"\"` es `true`! `===` compara el valor **y** el tipo, así que `0 === \"\"` es `false`. El código profesional usa `===` y `!==` en todas partes.",
+    "ru": "## Истина или ложь\n\n**Логическое значение** (boolean) — это либо `true`, либо `false`. Любое сравнение даёт такое значение:\n\n```js\nconst isAdult = age >= 18;     // true или false\n```\n\n### Объединяем условия\n\n- `&&` (**и**) — истина, только если **обе** стороны истинны\n- `||` (**или**) — истина, если **хотя бы одна** сторона истинна\n- `!` (**не**) — переворачивает true ↔ false\n\n```js\nconst canCheckout = cartHasItems && isLoggedIn;\nconst getsDiscount = isStudent || isTeacher;\nconst showBanner = !hasDismissed;\n```\n\nЛогическое выражение можно вернуть напрямую — `if` не нужен:\n\n```js\nfunction canVote(age, isCitizen) {\n  return age >= 18 && isCitizen;\n}\n```\n\nНаписать `if (x) { return true; } else { return false; }` — классическая ошибка новичка; вернуть `x` напрямую чище.\n\n### Всегда используй `===`\n\n`==` пытается привести типы перед сравнением, и это даёт сюрпризы: `0 == \"\"` — это `true`! `===` сравнивает значение **и** тип, поэтому `0 === \"\"` — `false`. В профессиональном коде везде используют `===` и `!==`."
   },
   "exercise": {
     "language": "js",
     "instructions": {
       "en": "Write `canRentCar(age, hasLicense)` that returns `true` only if the person is **21 or older** AND has a license. Then write `isWeekend(day)` that returns `true` if `day` is `\"Saturday\"` OR `\"Sunday\"`.",
-      "ka": "დაწერე `canRentCar(age, hasLicense)`, რომელიც აბრუნებს `true`-ს მხოლოდ მაშინ, თუ ადამიანი **21 წლის ან მეტისაა** და აქვს მართვის მოწმობა. შემდეგ დაწერე `isWeekend(day)`, რომელიც აბრუნებს `true`-ს, თუ `day` არის `\"Saturday\"` ან `\"Sunday\"`."
+      "ka": "დაწერე `canRentCar(age, hasLicense)`, რომელიც აბრუნებს `true`-ს მხოლოდ მაშინ, თუ ადამიანი **21 წლის ან მეტისაა** და აქვს მართვის მოწმობა. შემდეგ დაწერე `isWeekend(day)`, რომელიც აბრუნებს `true`-ს, თუ `day` არის `\"Saturday\"` ან `\"Sunday\"`.",
+      "es": "Escribe `canRentCar(age, hasLicense)` que devuelva `true` solo si la persona tiene **21 años o más** Y tiene carné. Luego escribe `isWeekend(day)` que devuelva `true` si `day` es `\"Saturday\"` O `\"Sunday\"`.",
+      "ru": "Напиши `canRentCar(age, hasLicense)`, которая возвращает `true`, только если человеку **21 год или больше** И у него есть права. Затем напиши `isWeekend(day)`, которая возвращает `true`, если `day` — это `\"Saturday\"` ИЛИ `\"Sunday\"`."
     },
     "starterCode": "function canRentCar(age, hasLicense) {\n  // use &&\n}\n\nfunction isWeekend(day) {\n  // use ||\n}\n",
     "solution": "function canRentCar(age, hasLicense) {\n  return age >= 21 && hasLicense;\n}\n\nfunction isWeekend(day) {\n  return day === \"Saturday\" || day === \"Sunday\";\n}\n",
@@ -43,7 +49,9 @@
         ],
         "message": {
           "en": "`canRentCar` should be `true` only when age ≥ 21 **and** hasLicense is `true`.",
-          "ka": "`canRentCar` უნდა იყოს `true` მხოლოდ მაშინ, როცა ასაკი ≥ 21 **და** hasLicense არის `true`."
+          "ka": "`canRentCar` უნდა იყოს `true` მხოლოდ მაშინ, როცა ასაკი ≥ 21 **და** hasLicense არის `true`.",
+          "es": "`canRentCar` debe ser `true` solo cuando age ≥ 21 **y** hasLicense es `true`.",
+          "ru": "`canRentCar` должна быть `true` только при age ≥ 21 **и** hasLicense равном `true`."
         }
       },
       {
@@ -69,7 +77,9 @@
         ],
         "message": {
           "en": "`isWeekend` should be `true` for \"Saturday\" or \"Sunday\", and `false` otherwise.",
-          "ka": "`isWeekend` უნდა იყოს `true` \"Saturday\"-სთვის ან \"Sunday\"-სთვის, სხვა შემთხვევაში — `false`."
+          "ka": "`isWeekend` უნდა იყოს `true` \"Saturday\"-სთვის ან \"Sunday\"-სთვის, სხვა შემთხვევაში — `false`.",
+          "es": "`isWeekend` debe ser `true` para \"Saturday\" o \"Sunday\", y `false` en cualquier otro caso.",
+          "ru": "`isWeekend` должна быть `true` для \"Saturday\" или \"Sunday\" и `false` для остального."
         }
       }
     ]

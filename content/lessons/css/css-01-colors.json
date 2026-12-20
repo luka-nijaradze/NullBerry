@@ -3,16 +3,25 @@
   "section": "css",
   "order": 1,
   "xp": 20,
-  "title": { "en": "Colors", "ka": "ფერები" },
+  "title": {
+    "en": "Colors",
+    "ka": "ფერები",
+    "es": "Colores",
+    "ru": "Цвета"
+  },
   "body": {
     "en": "## Colors in CSS\n\nCSS (Cascading Style Sheets) controls how a page **looks**. A CSS rule has a **selector** (which elements to style) and **properties** (what to change):\n\n```css\nh1 {\n  color: green;\n}\n```\n\n- `color` changes the text color\n- `background-color` changes the background\n\nYou can write a color as a name (`red`), a hex code (`#ff0000`) or `rgb(255, 0, 0)`.",
-    "ka": "## ფერები CSS-ში\n\nCSS (Cascading Style Sheets) განსაზღვრავს, როგორ **გამოიყურება** გვერდი. CSS წესი შედგება **სელექტორისგან** (რომელ ელემენტებს ვასტილებთ) და **თვისებებისგან** (რას ვცვლით):\n\n```css\nh1 {\n  color: green;\n}\n```\n\n- `color` ცვლის ტექსტის ფერს\n- `background-color` ცვლის ფონის ფერს\n\nფერი შეგიძლია ჩაწერო სახელით (`red`), hex კოდით (`#ff0000`) ან `rgb(255, 0, 0)`-ით."
+    "ka": "## ფერები CSS-ში\n\nCSS (Cascading Style Sheets) განსაზღვრავს, როგორ **გამოიყურება** გვერდი. CSS წესი შედგება **სელექტორისგან** (რომელ ელემენტებს ვასტილებთ) და **თვისებებისგან** (რას ვცვლით):\n\n```css\nh1 {\n  color: green;\n}\n```\n\n- `color` ცვლის ტექსტის ფერს\n- `background-color` ცვლის ფონის ფერს\n\nფერი შეგიძლია ჩაწერო სახელით (`red`), hex კოდით (`#ff0000`) ან `rgb(255, 0, 0)`-ით.",
+    "es": "## Colores en CSS\n\nCSS (Cascading Style Sheets) controla el **aspecto** de una página. Una regla CSS tiene un **selector** (a qué elementos se aplica) y **propiedades** (qué cambiar):\n\n```css\nh1 {\n  color: green;\n}\n```\n\n- `color` cambia el color del texto\n- `background-color` cambia el fondo\n\nPuedes escribir un color como nombre (`red`), como código hexadecimal (`#ff0000`) o como `rgb(255, 0, 0)`.",
+    "ru": "## Цвета в CSS\n\nCSS (Cascading Style Sheets) управляет тем, как страница **выглядит**. У CSS-правила есть **селектор** (какие элементы оформлять) и **свойства** (что менять):\n\n```css\nh1 {\n  color: green;\n}\n```\n\n- `color` меняет цвет текста\n- `background-color` меняет фон\n\nЦвет можно записать названием (`red`), hex-кодом (`#ff0000`) или как `rgb(255, 0, 0)`."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Make the `h1` text **red** and give the `p` a **yellow** background.",
-      "ka": "გახადე `h1`-ის ტექსტი **წითელი** (`red`), ხოლო `p`-ს მიეცი **ყვითელი** ფონი (`yellow`)."
+      "ka": "გახადე `h1`-ის ტექსტი **წითელი** (`red`), ხოლო `p`-ს მიეცი **ყვითელი** ფონი (`yellow`).",
+      "es": "Pon el texto del `h1` en **rojo** (red) y dale al `p` un fondo **amarillo** (yellow).",
+      "ru": "Сделай текст `h1` **красным** (red), а фон `p` — **жёлтым** (yellow)."
     },
     "html": "<h1>Nullberry</h1>\n<p>One lesson a day keeps the bugs away.</p>\n",
     "starterCode": "h1 {\n  \n}\n\np {\n  \n}\n",
@@ -25,7 +34,9 @@
         "value": "rgb(255, 0, 0)",
         "message": {
           "en": "The `h1` text should be red.",
-          "ka": "`h1`-ის ტექსტი უნდა იყოს წითელი."
+          "ka": "`h1`-ის ტექსტი უნდა იყოს წითელი.",
+          "es": "El texto del `h1` debe ser rojo.",
+          "ru": "Текст `h1` должен быть красным."
         }
       },
       {
@@ -35,7 +46,9 @@
         "value": "rgb(255, 255, 0)",
         "message": {
           "en": "The `p` background should be yellow.",
-          "ka": "`p`-ის ფონი უნდა იყოს ყვითელი."
+          "ka": "`p`-ის ფონი უნდა იყოს ყვითელი.",
+          "es": "El fondo del `p` debe ser amarillo.",
+          "ru": "Фон `p` должен быть жёлтым."
         }
       }
     ]

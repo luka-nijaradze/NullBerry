@@ -5,17 +5,23 @@
   "xp": 30,
   "title": {
     "en": "Sorting and searching arrays",
-    "ka": "მასივების დალაგება და ძებნა"
+    "ka": "მასივების დალაგება და ძებნა",
+    "es": "Ordenar y buscar en arrays",
+    "ru": "Сортировка и поиск в массивах"
   },
   "body": {
     "en": "## Finding things\n\n```js\nconst users = [\n  { name: \"Ana\", xp: 340 },\n  { name: \"Luka\", xp: 980 },\n  { name: \"Nino\", xp: 610 },\n];\n\nusers.find((u) => u.xp > 500);        // { name: \"Luka\", xp: 980 } — the FIRST match\nusers.findIndex((u) => u.name === \"Nino\"); // 2\nusers.some((u) => u.xp > 900);        // true  — at least one matches\nusers.every((u) => u.xp > 100);       // true  — all of them match\n```\n\n`find` returns the item itself (or `undefined`), which is often exactly what you need — no loop required.\n\n## Sorting\n\n`sort` takes a **compare function** `(a, b) => number`:\n\n- negative → `a` comes first\n- positive → `b` comes first\n\n```js\nnumbers.sort((a, b) => a - b);          // ascending: 1, 2, 10\nusers.sort((a, b) => b.xp - a.xp);      // highest XP first\nnames.sort((a, b) => a.localeCompare(b)); // alphabetical, language-aware\n```\n\n### Two classic traps\n\n1. **Without a compare function, `sort` compares as text**: `[10, 2, 1].sort()` gives `[1, 10, 2]`! Always pass one for numbers.\n2. **`sort` changes the original array.** If the caller didn't expect that, it's a nasty bug. Copy first: `[...users].sort(...)` — or use the newer `users.toSorted(...)`.",
-    "ka": "## რაიმეს პოვნა\n\n```js\nconst users = [\n  { name: \"Ana\", xp: 340 },\n  { name: \"Luka\", xp: 980 },\n  { name: \"Nino\", xp: 610 },\n];\n\nusers.find((u) => u.xp > 500);        // { name: \"Luka\", xp: 980 } — პირველი დამთხვევა\nusers.findIndex((u) => u.name === \"Nino\"); // 2\nusers.some((u) => u.xp > 900);        // true  — ერთი მაინც ემთხვევა\nusers.every((u) => u.xp > 100);       // true  — ყველა ემთხვევა\n```\n\n`find` აბრუნებს თავად ელემენტს (ან `undefined`-ს), რაც ხშირად ზუსტად ის არის, რაც გჭირდება — ციკლის გარეშე.\n\n## დალაგება\n\n`sort` იღებს **შედარების ფუნქციას** `(a, b) => number`:\n\n- უარყოფითი → `a` წინ მოდის\n- დადებითი → `b` წინ მოდის\n\n```js\nnumbers.sort((a, b) => a - b);          // ზრდადობით: 1, 2, 10\nusers.sort((a, b) => b.xp - a.xp);      // ყველაზე მეტი XP პირველი\nnames.sort((a, b) => a.localeCompare(b)); // ანბანურად, ენის გათვალისწინებით\n```\n\n### ორი კლასიკური ხაფანგი\n\n1. **შედარების ფუნქციის გარეშე `sort` ტექსტად ადარებს**: `[10, 2, 1].sort()` იძლევა `[1, 10, 2]`-ს! რიცხვებისთვის ყოველთვის გადაეცი.\n2. **`sort` ორიგინალ მასივს ცვლის.** თუ გამომძახებელი ამას არ ელოდა, ეს საზიზღარი შეცდომაა. ჯერ დააკოპირე: `[...users].sort(...)` — ან გამოიყენე უფრო ახალი `users.toSorted(...)`."
+    "ka": "## რაიმეს პოვნა\n\n```js\nconst users = [\n  { name: \"Ana\", xp: 340 },\n  { name: \"Luka\", xp: 980 },\n  { name: \"Nino\", xp: 610 },\n];\n\nusers.find((u) => u.xp > 500);        // { name: \"Luka\", xp: 980 } — პირველი დამთხვევა\nusers.findIndex((u) => u.name === \"Nino\"); // 2\nusers.some((u) => u.xp > 900);        // true  — ერთი მაინც ემთხვევა\nusers.every((u) => u.xp > 100);       // true  — ყველა ემთხვევა\n```\n\n`find` აბრუნებს თავად ელემენტს (ან `undefined`-ს), რაც ხშირად ზუსტად ის არის, რაც გჭირდება — ციკლის გარეშე.\n\n## დალაგება\n\n`sort` იღებს **შედარების ფუნქციას** `(a, b) => number`:\n\n- უარყოფითი → `a` წინ მოდის\n- დადებითი → `b` წინ მოდის\n\n```js\nnumbers.sort((a, b) => a - b);          // ზრდადობით: 1, 2, 10\nusers.sort((a, b) => b.xp - a.xp);      // ყველაზე მეტი XP პირველი\nnames.sort((a, b) => a.localeCompare(b)); // ანბანურად, ენის გათვალისწინებით\n```\n\n### ორი კლასიკური ხაფანგი\n\n1. **შედარების ფუნქციის გარეშე `sort` ტექსტად ადარებს**: `[10, 2, 1].sort()` იძლევა `[1, 10, 2]`-ს! რიცხვებისთვის ყოველთვის გადაეცი.\n2. **`sort` ორიგინალ მასივს ცვლის.** თუ გამომძახებელი ამას არ ელოდა, ეს საზიზღარი შეცდომაა. ჯერ დააკოპირე: `[...users].sort(...)` — ან გამოიყენე უფრო ახალი `users.toSorted(...)`.",
+    "es": "## Encontrar cosas\n\n```js\nconst users = [\n  { name: \"Ana\", xp: 340 },\n  { name: \"Luka\", xp: 980 },\n  { name: \"Nino\", xp: 610 },\n];\n\nusers.find((u) => u.xp > 500);        // { name: \"Luka\", xp: 980 } — la PRIMERA coincidencia\nusers.findIndex((u) => u.name === \"Nino\"); // 2\nusers.some((u) => u.xp > 900);        // true  — al menos uno coincide\nusers.every((u) => u.xp > 100);       // true  — todos coinciden\n```\n\n`find` devuelve el propio elemento (o `undefined`), que a menudo es justo lo que necesitas, sin bucle.\n\n## Ordenar\n\n`sort` recibe una **función de comparación** `(a, b) => número`:\n\n- negativo → `a` va primero\n- positivo → `b` va primero\n\n```js\nnumbers.sort((a, b) => a - b);          // ascendente: 1, 2, 10\nusers.sort((a, b) => b.xp - a.xp);      // primero el de más XP\nnames.sort((a, b) => a.localeCompare(b)); // alfabético, según el idioma\n```\n\n### Dos trampas clásicas\n\n1. **Sin función de comparación, `sort` compara como texto**: ¡`[10, 2, 1].sort()` da `[1, 10, 2]`! Pásale siempre una para números.\n2. **`sort` cambia el array original.** Si quien llama no se lo esperaba, es un error muy feo. Copia primero: `[...users].sort(...)`, o usa el más reciente `users.toSorted(...)`.",
+    "ru": "## Находим нужное\n\n```js\nconst users = [\n  { name: \"Ana\", xp: 340 },\n  { name: \"Luka\", xp: 980 },\n  { name: \"Nino\", xp: 610 },\n];\n\nusers.find((u) => u.xp > 500);        // { name: \"Luka\", xp: 980 } — ПЕРВОЕ совпадение\nusers.findIndex((u) => u.name === \"Nino\"); // 2\nusers.some((u) => u.xp > 900);        // true  — подходит хотя бы один\nusers.every((u) => u.xp > 100);       // true  — подходят все\n```\n\n`find` возвращает сам элемент (или `undefined`) — часто это именно то, что нужно, и без всякого цикла.\n\n## Сортировка\n\n`sort` принимает **функцию сравнения** `(a, b) => число`:\n\n- отрицательное → `a` идёт первым\n- положительное → `b` идёт первым\n\n```js\nnumbers.sort((a, b) => a - b);          // по возрастанию: 1, 2, 10\nusers.sort((a, b) => b.xp - a.xp);      // сначала с наибольшим XP\nnames.sort((a, b) => a.localeCompare(b)); // по алфавиту с учётом языка\n```\n\n### Две классические ловушки\n\n1. **Без функции сравнения `sort` сравнивает как текст**: `[10, 2, 1].sort()` даёт `[1, 10, 2]`! Для чисел всегда передавай её.\n2. **`sort` меняет исходный массив.** Если вызывающий код этого не ждал, получится неприятный баг. Сначала скопируй: `[...users].sort(...)` — или используй более новый `users.toSorted(...)`."
   },
   "exercise": {
     "language": "js",
     "instructions": {
       "en": "Write `topPlayers(players, n)` that returns the **names** of the `n` players with the most `xp`, highest first, **without changing** the original array. Also write `findPlayer(players, name)` that returns the matching player object, or `null` if there isn't one.",
-      "ka": "დაწერე `topPlayers(players, n)`, რომელიც აბრუნებს ყველაზე მეტი `xp`-ის მქონე `n` მოთამაშის **სახელებს**, უდიდესიდან დაწყებული, ორიგინალი მასივის **შეცვლის გარეშე**. ასევე დაწერე `findPlayer(players, name)`, რომელიც აბრუნებს შესაბამის მოთამაშის ობიექტს, ან `null`-ს, თუ ასეთი არ არის."
+      "ka": "დაწერე `topPlayers(players, n)`, რომელიც აბრუნებს ყველაზე მეტი `xp`-ის მქონე `n` მოთამაშის **სახელებს**, უდიდესიდან დაწყებული, ორიგინალი მასივის **შეცვლის გარეშე**. ასევე დაწერე `findPlayer(players, name)`, რომელიც აბრუნებს შესაბამის მოთამაშის ობიექტს, ან `null`-ს, თუ ასეთი არ არის.",
+      "es": "Escribe `topPlayers(players, n)` que devuelva los **nombres** de los `n` jugadores con más `xp`, de mayor a menor, **sin cambiar** el array original. Escribe también `findPlayer(players, name)` que devuelva el objeto del jugador que coincida, o `null` si no existe.",
+      "ru": "Напиши `topPlayers(players, n)`, которая возвращает **имена** `n` игроков с наибольшим `xp`, от большего к меньшему, **не меняя** исходный массив. Также напиши `findPlayer(players, name)`, которая возвращает подходящий объект игрока или `null`, если такого нет."
     },
     "starterCode": "function topPlayers(players, n) {\n  // copy, sort by xp (highest first), take n, return names\n}\n\nfunction findPlayer(players, name) {\n  // use find; return null when nobody matches\n}\n",
     "solution": "function topPlayers(players, n) {\n  return [...players]\n    .sort((a, b) => b.xp - a.xp)\n    .slice(0, n)\n    .map((player) => player.name);\n}\n\nfunction findPlayer(players, name) {\n  return players.find((player) => player.name === name) ?? null;\n}\n",
@@ -71,7 +77,9 @@
         ],
         "message": {
           "en": "`topPlayers` should return the top `n` names by xp, highest first.",
-          "ka": "`topPlayers` უნდა აბრუნებდეს xp-ით საუკეთესო `n` სახელს, უდიდესიდან დაწყებული."
+          "ka": "`topPlayers` უნდა აბრუნებდეს xp-ით საუკეთესო `n` სახელს, უდიდესიდან დაწყებული.",
+          "es": "`topPlayers` debe devolver los `n` mejores nombres por xp, de mayor a menor.",
+          "ru": "`topPlayers` должна возвращать `n` лучших имён по xp, от большего к меньшему."
         }
       },
       {
@@ -112,7 +120,9 @@
         ],
         "message": {
           "en": "`findPlayer` should return the matching object, or `null`.",
-          "ka": "`findPlayer` უნდა აბრუნებდეს შესაბამის ობიექტს, ან `null`-ს."
+          "ka": "`findPlayer` უნდა აბრუნებდეს შესაბამის ობიექტს, ან `null`-ს.",
+          "es": "`findPlayer` debe devolver el objeto que coincida, o `null`.",
+          "ru": "`findPlayer` должна возвращать подходящий объект или `null`."
         }
       }
     ]

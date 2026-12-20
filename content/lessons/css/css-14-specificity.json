@@ -5,17 +5,23 @@
   "xp": 30,
   "title": {
     "en": "The cascade and specificity",
-    "ka": "კასკადი და სპეციფიკურობა"
+    "ka": "კასკადი და სპეციფიკურობა",
+    "es": "La cascada y la especificidad",
+    "ru": "Каскад и специфичность"
   },
   "body": {
     "en": "## When two rules disagree\n\nWhat happens when two rules set the same property on the same element? CSS decides in this order:\n\n1. **Specificity** — the more specific selector wins.\n2. **Source order** — if specificity is equal, the rule that comes **later** wins.\n\nThat's the \"Cascading\" in Cascading Style Sheets.\n\n### Calculating specificity\n\nCount the selector's parts in three columns — **(ids, classes, types)** — and compare from left to right:\n\n```css\np               /* (0, 0, 1) */\n.note           /* (0, 1, 0) */\n.card .note     /* (0, 2, 0) */\n#intro p        /* (1, 0, 1) */\n#intro .note    /* (1, 1, 0) */\n```\n\nClasses, attribute selectors (`[type=\"email\"]`) and pseudo-classes (`:hover`) all count in the middle column. One id beats **any** number of classes — which is why ids make styles hard to override.\n\n### Inline styles and `!important`\n\n`style=\"...\"` in the HTML beats any selector, and `!important` beats even that. Both are escape hatches: they make CSS hard to maintain, so professionals use them rarely and on purpose.\n\n### Debugging tip\n\nIn DevTools, overridden declarations are shown crossed out. When \"my CSS isn't working\", check there first — it's usually specificity.",
-    "ka": "## როცა ორი წესი ეწინააღმდეგება ერთმანეთს\n\nრა ხდება, როცა ორი წესი ერთსა და იმავე ელემენტზე ერთსა და იმავე თვისებას აყენებს? CSS ასე წყვეტს:\n\n1. **სპეციფიკურობა** — უფრო სპეციფიკური სელექტორი იმარჯვებს.\n2. **წყაროს თანმიმდევრობა** — თუ სპეციფიკურობა თანაბარია, იმარჯვებს წესი, რომელიც **მოგვიანებით** მოდის.\n\nეს არის „კასკადი“ სახელში Cascading Style Sheets.\n\n### სპეციფიკურობის გამოთვლა\n\nდაითვალე სელექტორის ნაწილები სამ სვეტად — **(id-ები, კლასები, ტიპები)** — და შეადარე მარცხნიდან მარჯვნივ:\n\n```css\np               /* (0, 0, 1) */\n.note           /* (0, 1, 0) */\n.card .note     /* (0, 2, 0) */\n#intro p        /* (1, 0, 1) */\n#intro .note    /* (1, 1, 0) */\n```\n\nკლასები, ატრიბუტის სელექტორები (`[type=\"email\"]`) და ფსევდოკლასები (`:hover`) შუა სვეტში ითვლება. ერთი id **ნებისმიერი** რაოდენობის კლასს ჯობნის — ამიტომ ართულებს id-ები სტილების გადაფარვას.\n\n### inline სტილები და `!important`\n\nHTML-ში `style=\"...\"` ნებისმიერ სელექტორს ჯობნის, `!important` კი — მასაც. ორივე საგანგებო გამოსავალია: ისინი CSS-ს ართულებს, ამიტომ პროფესიონალები მათ იშვიათად და განზრახ იყენებენ.\n\n### გამართვის რჩევა\n\nDevTools-ში გადაფარული დეკლარაციები გადახაზულია. როცა „ჩემი CSS არ მუშაობს“, ჯერ იქ შეამოწმე — ჩვეულებრივ, მიზეზი სპეციფიკურობაა."
+    "ka": "## როცა ორი წესი ეწინააღმდეგება ერთმანეთს\n\nრა ხდება, როცა ორი წესი ერთსა და იმავე ელემენტზე ერთსა და იმავე თვისებას აყენებს? CSS ასე წყვეტს:\n\n1. **სპეციფიკურობა** — უფრო სპეციფიკური სელექტორი იმარჯვებს.\n2. **წყაროს თანმიმდევრობა** — თუ სპეციფიკურობა თანაბარია, იმარჯვებს წესი, რომელიც **მოგვიანებით** მოდის.\n\nეს არის „კასკადი“ სახელში Cascading Style Sheets.\n\n### სპეციფიკურობის გამოთვლა\n\nდაითვალე სელექტორის ნაწილები სამ სვეტად — **(id-ები, კლასები, ტიპები)** — და შეადარე მარცხნიდან მარჯვნივ:\n\n```css\np               /* (0, 0, 1) */\n.note           /* (0, 1, 0) */\n.card .note     /* (0, 2, 0) */\n#intro p        /* (1, 0, 1) */\n#intro .note    /* (1, 1, 0) */\n```\n\nკლასები, ატრიბუტის სელექტორები (`[type=\"email\"]`) და ფსევდოკლასები (`:hover`) შუა სვეტში ითვლება. ერთი id **ნებისმიერი** რაოდენობის კლასს ჯობნის — ამიტომ ართულებს id-ები სტილების გადაფარვას.\n\n### inline სტილები და `!important`\n\nHTML-ში `style=\"...\"` ნებისმიერ სელექტორს ჯობნის, `!important` კი — მასაც. ორივე საგანგებო გამოსავალია: ისინი CSS-ს ართულებს, ამიტომ პროფესიონალები მათ იშვიათად და განზრახ იყენებენ.\n\n### გამართვის რჩევა\n\nDevTools-ში გადაფარული დეკლარაციები გადახაზულია. როცა „ჩემი CSS არ მუშაობს“, ჯერ იქ შეამოწმე — ჩვეულებრივ, მიზეზი სპეციფიკურობაა.",
+    "es": "## Cuando dos reglas no están de acuerdo\n\n¿Qué pasa cuando dos reglas fijan la misma propiedad en el mismo elemento? CSS decide en este orden:\n\n1. **Especificidad**: gana el selector más específico.\n2. **Orden en el código**: si la especificidad es igual, gana la regla que aparece **después**.\n\nEsa es la \"cascada\" de Cascading Style Sheets.\n\n### Calcular la especificidad\n\nCuenta las partes del selector en tres columnas, **(ids, clases, tipos)**, y compara de izquierda a derecha:\n\n```css\np               /* (0, 0, 1) */\n.note           /* (0, 1, 0) */\n.card .note     /* (0, 2, 0) */\n#intro p        /* (1, 0, 1) */\n#intro .note    /* (1, 1, 0) */\n```\n\nLas clases, los selectores de atributo (`[type=\"email\"]`) y las pseudoclases (`:hover`) cuentan en la columna del medio. Un id gana a **cualquier** número de clases: por eso los ids hacen que los estilos sean difíciles de sobrescribir.\n\n### Estilos en línea y `!important`\n\n`style=\"...\"` en el HTML gana a cualquier selector, y `!important` gana incluso a eso. Ambos son vías de escape: hacen el CSS difícil de mantener, así que los profesionales los usan poco y a propósito.\n\n### Consejo de depuración\n\nEn las DevTools, las declaraciones sobrescritas aparecen tachadas. Cuando \"mi CSS no funciona\", mira ahí primero: casi siempre es la especificidad.",
+    "ru": "## Когда два правила спорят\n\nЧто происходит, когда два правила задают одно и то же свойство одному элементу? CSS решает в таком порядке:\n\n1. **Специфичность** — побеждает более специфичный селектор.\n2. **Порядок в коде** — если специфичность равна, побеждает правило, которое идёт **позже**.\n\nЭто и есть «каскад» в Cascading Style Sheets.\n\n### Считаем специфичность\n\nПосчитай части селектора в трёх колонках — **(id, классы, теги)** — и сравнивай слева направо:\n\n```css\np               /* (0, 0, 1) */\n.note           /* (0, 1, 0) */\n.card .note     /* (0, 2, 0) */\n#intro p        /* (1, 0, 1) */\n#intro .note    /* (1, 1, 0) */\n```\n\nКлассы, селекторы атрибутов (`[type=\"email\"]`) и псевдоклассы (`:hover`) считаются в средней колонке. Один id побеждает **любое** количество классов — поэтому стили с id так трудно переопределить.\n\n### Встроенные стили и `!important`\n\n`style=\"...\"` в HTML побеждает любой селектор, а `!important` побеждает даже его. Оба — аварийные выходы: они усложняют поддержку CSS, поэтому профессионалы используют их редко и осознанно.\n\n### Совет по отладке\n\nВ DevTools переопределённые объявления показаны зачёркнутыми. Когда «мой CSS не работает», сначала смотри туда — обычно дело в специфичности."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "The `.highlight` paragraph should be **orange**, but `#intro p` is more specific and keeps it gray. Without editing the first rule or using `!important`, write a selector that wins (hint: `#intro .highlight`).",
-      "ka": "`.highlight` აბზაცი უნდა იყოს **ნარინჯისფერი** (`orange`), მაგრამ `#intro p` უფრო სპეციფიკურია და მას ნაცრისფრად ტოვებს. პირველი წესის შეცვლისა და `!important`-ის გარეშე დაწერე სელექტორი, რომელიც გაიმარჯვებს (მინიშნება: `#intro .highlight`)."
+      "ka": "`.highlight` აბზაცი უნდა იყოს **ნარინჯისფერი** (`orange`), მაგრამ `#intro p` უფრო სპეციფიკურია და მას ნაცრისფრად ტოვებს. პირველი წესის შეცვლისა და `!important`-ის გარეშე დაწერე სელექტორი, რომელიც გაიმარჯვებს (მინიშნება: `#intro .highlight`).",
+      "es": "El párrafo `.highlight` debería ser **naranja** (orange), pero `#intro p` es más específico y lo deja gris. Sin editar la primera regla ni usar `!important`, escribe un selector que gane (pista: `#intro .highlight`).",
+      "ru": "Абзац `.highlight` должен быть **оранжевым** (orange), но `#intro p` специфичнее и оставляет его серым. Не меняя первое правило и без `!important`, напиши селектор, который победит (подсказка: `#intro .highlight`)."
     },
     "html": "<section id=\"intro\">\n  <p>Welcome to the course.</p>\n  <p class=\"highlight\">Your first lesson is free!</p>\n</section>\n",
     "starterCode": "#intro p {\n  color: gray;\n}\n\n.highlight {\n  color: orange;\n}\n",
@@ -28,7 +34,9 @@
         "value": "rgb(255, 165, 0)",
         "message": {
           "en": "`.highlight` should be orange — its selector must be more specific than `#intro p`.",
-          "ka": "`.highlight` უნდა იყოს ნარინჯისფერი — მისი სელექტორი უფრო სპეციფიკური უნდა იყოს, ვიდრე `#intro p`."
+          "ka": "`.highlight` უნდა იყოს ნარინჯისფერი — მისი სელექტორი უფრო სპეციფიკური უნდა იყოს, ვიდრე `#intro p`.",
+          "es": "`.highlight` debe ser naranja: su selector debe ser más específico que `#intro p`.",
+          "ru": "`.highlight` должен быть оранжевым — его селектор должен быть специфичнее, чем `#intro p`."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "rgb(128, 128, 128)",
         "message": {
           "en": "The first paragraph should stay gray — keep the `#intro p` rule.",
-          "ka": "პირველი აბზაცი ნაცრისფერი უნდა დარჩეს — შეინარჩუნე `#intro p` წესი."
+          "ka": "პირველი აბზაცი ნაცრისფერი უნდა დარჩეს — შეინარჩუნე `#intro p` წესი.",
+          "es": "El primer párrafo debe seguir gris: mantén la regla `#intro p`.",
+          "ru": "Первый абзац должен остаться серым — сохрани правило `#intro p`."
         }
       }
     ]

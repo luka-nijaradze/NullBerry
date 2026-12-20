@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Objects",
-    "ka": "ობიექტები"
+    "ka": "ობიექტები",
+    "es": "Objetos",
+    "ru": "Объекты"
   },
   "body": {
     "en": "## Grouping related data\n\nAn array is a list; an **object** is a thing with named properties. Almost all real data — users, products, orders — is stored as objects.\n\n```js\nconst user = {\n  name: \"Nino\",\n  xp: 340,\n  isPro: false,\n};\n```\n\nEach entry is a **key: value** pair, separated by commas.\n\n### Reading and writing\n\n```js\nuser.name          // \"Nino\"   — dot notation\nuser[\"xp\"]         // 340      — bracket notation\nuser.xp = 360;     // change a value\nuser.city = \"Batumi\"; // add a new property\n```\n\nUse **bracket notation** when the key is stored in a variable:\n\n```js\nconst field = \"name\";\nuser[field];       // \"Nino\"\n```\n\n### Shorthand\n\nIf a variable has the same name as the key, you can write it once:\n\n```js\nconst name = \"Luka\";\nconst age = 22;\nconst person = { name, age };   // { name: \"Luka\", age: 22 }\n```\n\n### Arrays of objects\n\nThis is the shape of most API data you'll ever work with:\n\n```js\nconst products = [\n  { title: \"Pro plan\", price: 9 },\n  { title: \"Team plan\", price: 29 },\n];\nproducts[1].price;   // 29\n```",
-    "ka": "## დაკავშირებული მონაცემების დაჯგუფება\n\nმასივი არის სია; **ობიექტი** არის რაღაც სახელიანი თვისებებით. თითქმის ყველა რეალური მონაცემი — მომხმარებლები, პროდუქტები, შეკვეთები — ობიექტებად ინახება.\n\n```js\nconst user = {\n  name: \"Nino\",\n  xp: 340,\n  isPro: false,\n};\n```\n\nთითოეული ჩანაწერი არის **გასაღები: მნიშვნელობა** წყვილი, მძიმეებით გამოყოფილი.\n\n### წაკითხვა და ჩაწერა\n\n```js\nuser.name          // \"Nino\"   — წერტილის ნოტაცია\nuser[\"xp\"]         // 340      — ფრჩხილების ნოტაცია\nuser.xp = 360;     // მნიშვნელობის შეცვლა\nuser.city = \"Batumi\"; // ახალი თვისების დამატება\n```\n\nგამოიყენე **ფრჩხილების ნოტაცია**, როცა გასაღები ცვლადშია შენახული:\n\n```js\nconst field = \"name\";\nuser[field];       // \"Nino\"\n```\n\n### შემოკლება\n\nთუ ცვლადს გასაღების იგივე სახელი აქვს, შეგიძლია ერთხელ დაწერო:\n\n```js\nconst name = \"Luka\";\nconst age = 22;\nconst person = { name, age };   // { name: \"Luka\", age: 22 }\n```\n\n### ობიექტების მასივები\n\nეს არის API მონაცემების უმეტესობის ფორმა, რომელთანაც ოდესმე იმუშავებ:\n\n```js\nconst products = [\n  { title: \"Pro plan\", price: 9 },\n  { title: \"Team plan\", price: 29 },\n];\nproducts[1].price;   // 29\n```"
+    "ka": "## დაკავშირებული მონაცემების დაჯგუფება\n\nმასივი არის სია; **ობიექტი** არის რაღაც სახელიანი თვისებებით. თითქმის ყველა რეალური მონაცემი — მომხმარებლები, პროდუქტები, შეკვეთები — ობიექტებად ინახება.\n\n```js\nconst user = {\n  name: \"Nino\",\n  xp: 340,\n  isPro: false,\n};\n```\n\nთითოეული ჩანაწერი არის **გასაღები: მნიშვნელობა** წყვილი, მძიმეებით გამოყოფილი.\n\n### წაკითხვა და ჩაწერა\n\n```js\nuser.name          // \"Nino\"   — წერტილის ნოტაცია\nuser[\"xp\"]         // 340      — ფრჩხილების ნოტაცია\nuser.xp = 360;     // მნიშვნელობის შეცვლა\nuser.city = \"Batumi\"; // ახალი თვისების დამატება\n```\n\nგამოიყენე **ფრჩხილების ნოტაცია**, როცა გასაღები ცვლადშია შენახული:\n\n```js\nconst field = \"name\";\nuser[field];       // \"Nino\"\n```\n\n### შემოკლება\n\nთუ ცვლადს გასაღების იგივე სახელი აქვს, შეგიძლია ერთხელ დაწერო:\n\n```js\nconst name = \"Luka\";\nconst age = 22;\nconst person = { name, age };   // { name: \"Luka\", age: 22 }\n```\n\n### ობიექტების მასივები\n\nეს არის API მონაცემების უმეტესობის ფორმა, რომელთანაც ოდესმე იმუშავებ:\n\n```js\nconst products = [\n  { title: \"Pro plan\", price: 9 },\n  { title: \"Team plan\", price: 29 },\n];\nproducts[1].price;   // 29\n```",
+    "es": "## Agrupar datos relacionados\n\nUn array es una lista; un **objeto** es una cosa con propiedades con nombre. Casi todos los datos reales (usuarios, productos, pedidos) se guardan como objetos.\n\n```js\nconst user = {\n  name: \"Nino\",\n  xp: 340,\n  isPro: false,\n};\n```\n\nCada entrada es un par **clave: valor**, separado por comas.\n\n### Leer y escribir\n\n```js\nuser.name          // \"Nino\"   — notación de punto\nuser[\"xp\"]         // 340      — notación de corchetes\nuser.xp = 360;     // cambiar un valor\nuser.city = \"Batumi\"; // añadir una propiedad nueva\n```\n\nUsa la **notación de corchetes** cuando la clave está guardada en una variable:\n\n```js\nconst field = \"name\";\nuser[field];       // \"Nino\"\n```\n\n### Forma abreviada\n\nSi una variable se llama igual que la clave, puedes escribirla una sola vez:\n\n```js\nconst name = \"Luka\";\nconst age = 22;\nconst person = { name, age };   // { name: \"Luka\", age: 22 }\n```\n\n### Arrays de objetos\n\nEsta es la forma de casi todos los datos de API con los que trabajarás:\n\n```js\nconst products = [\n  { title: \"Plan Pro\", price: 9 },\n  { title: \"Plan Team\", price: 29 },\n];\nproducts[1].price;   // 29\n```",
+    "ru": "## Группируем связанные данные\n\nМассив — это список, а **объект** — это сущность с именованными свойствами. Почти все реальные данные — пользователи, товары, заказы — хранятся как объекты.\n\n```js\nconst user = {\n  name: \"Nino\",\n  xp: 340,\n  isPro: false,\n};\n```\n\nКаждая запись — пара **ключ: значение**, записи разделяются запятыми.\n\n### Чтение и запись\n\n```js\nuser.name          // \"Nino\"   — через точку\nuser[\"xp\"]         // 340      — через квадратные скобки\nuser.xp = 360;     // изменить значение\nuser.city = \"Batumi\"; // добавить новое свойство\n```\n\nИспользуй **квадратные скобки**, когда ключ хранится в переменной:\n\n```js\nconst field = \"name\";\nuser[field];       // \"Nino\"\n```\n\n### Сокращённая запись\n\nЕсли переменная называется так же, как ключ, её можно написать один раз:\n\n```js\nconst name = \"Luka\";\nconst age = 22;\nconst person = { name, age };   // { name: \"Luka\", age: 22 }\n```\n\n### Массивы объектов\n\nИменно так выглядит большинство данных из API, с которыми ты будешь работать:\n\n```js\nconst products = [\n  { title: \"Тариф Pro\", price: 9 },\n  { title: \"Тариф Team\", price: 29 },\n];\nproducts[1].price;   // 29\n```"
   },
   "exercise": {
     "language": "js",
     "instructions": {
       "en": "Write `createUser(name, age)` that returns an object with three properties: `name`, `age`, and `isAdult` (`true` if age is 18 or more). Then write `getNames(users)` that returns an array of just the users' names.",
-      "ka": "დაწერე `createUser(name, age)`, რომელიც აბრუნებს ობიექტს სამი თვისებით: `name`, `age` და `isAdult` (`true`, თუ ასაკი 18 ან მეტია). შემდეგ დაწერე `getNames(users)`, რომელიც აბრუნებს მხოლოდ მომხმარებლების სახელების მასივს."
+      "ka": "დაწერე `createUser(name, age)`, რომელიც აბრუნებს ობიექტს სამი თვისებით: `name`, `age` და `isAdult` (`true`, თუ ასაკი 18 ან მეტია). შემდეგ დაწერე `getNames(users)`, რომელიც აბრუნებს მხოლოდ მომხმარებლების სახელების მასივს.",
+      "es": "Escribe `createUser(name, age)` que devuelva un objeto con tres propiedades: `name`, `age` e `isAdult` (`true` si la edad es 18 o más). Luego escribe `getNames(users)` que devuelva un array solo con los nombres de los usuarios.",
+      "ru": "Напиши `createUser(name, age)`, которая возвращает объект с тремя свойствами: `name`, `age` и `isAdult` (`true`, если возраст 18 или больше). Затем напиши `getNames(users)`, которая возвращает массив только из имён пользователей."
     },
     "starterCode": "function createUser(name, age) {\n  // return { ... }\n}\n\nfunction getNames(users) {\n  // return an array of names\n}\n",
     "solution": "function createUser(name, age) {\n  return { name, age, isAdult: age >= 18 };\n}\n\nfunction getNames(users) {\n  return users.map((user) => user.name);\n}\n",
@@ -51,7 +57,9 @@
         ],
         "message": {
           "en": "`createUser(\"Nino\", 25)` should return `{ name: \"Nino\", age: 25, isAdult: true }`.",
-          "ka": "`createUser(\"Nino\", 25)` უნდა აბრუნებდეს `{ name: \"Nino\", age: 25, isAdult: true }`-ს."
+          "ka": "`createUser(\"Nino\", 25)` უნდა აბრუნებდეს `{ name: \"Nino\", age: 25, isAdult: true }`-ს.",
+          "es": "`createUser(\"Nino\", 25)` debe devolver `{ name: \"Nino\", age: 25, isAdult: true }`.",
+          "ru": "`createUser(\"Nino\", 25)` должна возвращать `{ name: \"Nino\", age: 25, isAdult: true }`."
         }
       },
       {
@@ -80,7 +88,9 @@
         ],
         "message": {
           "en": "`getNames` should return an array of names, e.g. `[\"Nino\", \"Luka\"]`.",
-          "ka": "`getNames` უნდა აბრუნებდეს სახელების მასივს, მაგ. `[\"Nino\", \"Luka\"]`."
+          "ka": "`getNames` უნდა აბრუნებდეს სახელების მასივს, მაგ. `[\"Nino\", \"Luka\"]`.",
+          "es": "`getNames` debe devolver un array de nombres, p. ej. `[\"Nino\", \"Luka\"]`.",
+          "ru": "`getNames` должна возвращать массив имён, например `[\"Nino\", \"Luka\"]`."
         }
       }
     ]

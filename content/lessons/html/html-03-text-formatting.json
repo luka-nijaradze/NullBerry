@@ -5,17 +5,23 @@
   "xp": 10,
   "title": {
     "en": "Emphasis and strong importance",
-    "ka": "ხაზგასმა და მნიშვნელოვანი ტექსტი"
+    "ka": "ხაზგასმა და მნიშვნელოვანი ტექსტი",
+    "es": "Énfasis e importancia",
+    "ru": "Выделение и важность"
   },
   "body": {
     "en": "## Giving words meaning\n\nInside a paragraph you'll often want certain words to stand out. HTML gives you tags that describe **why** a word stands out:\n\n- `<strong>` — **strong importance**: warnings, key facts. Browsers show it in bold.\n- `<em>` — **emphasis**: the stress you'd put on a word when speaking. Browsers show it in italics.\n- `<br>` — a line break inside the same paragraph (it has no closing tag).\n\n```html\n<p>Please <strong>do not</strong> unplug the server.</p>\n<p>I <em>really</em> like this course.</p>\n<p>Nullberry Inc.<br>12 Rustaveli Ave</p>\n```\n\n### Why not `<b>` and `<i>`?\n\n`<b>` and `<i>` still exist, but they only change the look. A screen reader can change its voice for `<strong>` and `<em>` because they carry **meaning**. Use `<strong>`/`<em>` for meaning and CSS for pure decoration.\n\n### Don't use `<br>` for spacing\n\n`<br>` is for line breaks that are part of the content, like an address or a poem. To add space between blocks, use separate paragraphs and CSS margins.",
-    "ka": "## სიტყვებისთვის მნიშვნელობის მინიჭება\n\nაბზაცში ხშირად გინდა, რომ რამდენიმე სიტყვა გამოირჩეოდეს. HTML-ს აქვს თეგები, რომლებიც აღწერს, **რატომ** გამოირჩევა სიტყვა:\n\n- `<strong>` — **დიდი მნიშვნელობა**: გაფრთხილებები, მთავარი ფაქტები. ბრაუზერი მას მსხვილად აჩვენებს.\n- `<em>` — **ხაზგასმა**: მახვილი, რომელსაც სიტყვას ლაპარაკისას დაუსვამდი. ბრაუზერი მას დახრილად აჩვენებს.\n- `<br>` — ხაზის გადატანა იმავე აბზაცში (დამხურავი თეგი არ აქვს).\n\n```html\n<p>გთხოვ, <strong>არ</strong> გამორთო სერვერი.</p>\n<p>ეს კურსი <em>ძალიან</em> მომწონს.</p>\n<p>Nullberry Inc.<br>რუსთაველის გამზ. 12</p>\n```\n\n### რატომ არა `<b>` და `<i>`?\n\n`<b>` და `<i>` ჯერ კიდევ არსებობს, მაგრამ მხოლოდ იერსახეს ცვლის. ეკრანის წამკითხველს შეუძლია ხმა შეცვალოს `<strong>`-ისა და `<em>`-ისთვის, რადგან მათ **მნიშვნელობა** აქვთ. მნიშვნელობისთვის გამოიყენე `<strong>`/`<em>`, ხოლო მხოლოდ დიზაინისთვის — CSS.\n\n### ნუ გამოიყენებ `<br>`-ს დაშორებისთვის\n\n`<br>` განკუთვნილია ისეთი გადატანებისთვის, რომლებიც შინაარსის ნაწილია, მაგალითად მისამართი ან ლექსი. ბლოკებს შორის დაშორებისთვის გამოიყენე ცალკე აბზაცები და CSS-ის margin."
+    "ka": "## სიტყვებისთვის მნიშვნელობის მინიჭება\n\nაბზაცში ხშირად გინდა, რომ რამდენიმე სიტყვა გამოირჩეოდეს. HTML-ს აქვს თეგები, რომლებიც აღწერს, **რატომ** გამოირჩევა სიტყვა:\n\n- `<strong>` — **დიდი მნიშვნელობა**: გაფრთხილებები, მთავარი ფაქტები. ბრაუზერი მას მსხვილად აჩვენებს.\n- `<em>` — **ხაზგასმა**: მახვილი, რომელსაც სიტყვას ლაპარაკისას დაუსვამდი. ბრაუზერი მას დახრილად აჩვენებს.\n- `<br>` — ხაზის გადატანა იმავე აბზაცში (დამხურავი თეგი არ აქვს).\n\n```html\n<p>გთხოვ, <strong>არ</strong> გამორთო სერვერი.</p>\n<p>ეს კურსი <em>ძალიან</em> მომწონს.</p>\n<p>Nullberry Inc.<br>რუსთაველის გამზ. 12</p>\n```\n\n### რატომ არა `<b>` და `<i>`?\n\n`<b>` და `<i>` ჯერ კიდევ არსებობს, მაგრამ მხოლოდ იერსახეს ცვლის. ეკრანის წამკითხველს შეუძლია ხმა შეცვალოს `<strong>`-ისა და `<em>`-ისთვის, რადგან მათ **მნიშვნელობა** აქვთ. მნიშვნელობისთვის გამოიყენე `<strong>`/`<em>`, ხოლო მხოლოდ დიზაინისთვის — CSS.\n\n### ნუ გამოიყენებ `<br>`-ს დაშორებისთვის\n\n`<br>` განკუთვნილია ისეთი გადატანებისთვის, რომლებიც შინაარსის ნაწილია, მაგალითად მისამართი ან ლექსი. ბლოკებს შორის დაშორებისთვის გამოიყენე ცალკე აბზაცები და CSS-ის margin.",
+    "es": "## Dar significado a las palabras\n\nDentro de un párrafo a menudo querrás que ciertas palabras destaquen. HTML te da etiquetas que describen **por qué** destaca una palabra:\n\n- `<strong>` — **mucha importancia**: advertencias, datos clave. Los navegadores la muestran en negrita.\n- `<em>` — **énfasis**: la fuerza que pondrías en una palabra al hablar. Los navegadores lo muestran en cursiva.\n- `<br>` — un salto de línea dentro del mismo párrafo (no tiene etiqueta de cierre).\n\n```html\n<p>Por favor, <strong>no</strong> desconectes el servidor.</p>\n<p>Este curso me gusta <em>de verdad</em>.</p>\n<p>Nullberry Inc.<br>12 Rustaveli Ave</p>\n```\n\n### ¿Por qué no `<b>` e `<i>`?\n\n`<b>` e `<i>` todavía existen, pero solo cambian la apariencia. Un lector de pantalla puede cambiar su voz con `<strong>` y `<em>` porque tienen **significado**. Usa `<strong>`/`<em>` para el significado y CSS para la pura decoración.\n\n### No uses `<br>` para dar espacio\n\n`<br>` es para saltos de línea que forman parte del contenido, como una dirección o un poema. Para separar bloques, usa párrafos distintos y márgenes de CSS.",
+    "ru": "## Придаём словам смысл\n\nВнутри абзаца часто нужно выделить какие-то слова. В HTML есть теги, которые описывают, **почему** слово выделено:\n\n- `<strong>` — **особая важность**: предупреждения, ключевые факты. Браузеры показывают его жирным.\n- `<em>` — **акцент**: ударение, которое ты сделал бы на слове в речи. Браузеры показывают его курсивом.\n- `<br>` — перенос строки внутри того же абзаца (у него нет закрывающего тега).\n\n```html\n<p>Пожалуйста, <strong>не</strong> отключай сервер.</p>\n<p>Мне <em>очень</em> нравится этот курс.</p>\n<p>Nullberry Inc.<br>12 Rustaveli Ave</p>\n```\n\n### Почему не `<b>` и `<i>`?\n\n`<b>` и `<i>` всё ещё существуют, но они меняют только внешний вид. Программа чтения с экрана может менять интонацию для `<strong>` и `<em>`, потому что они несут **смысл**. Используй `<strong>`/`<em>` для смысла, а CSS — для чистого оформления.\n\n### Не используй `<br>` для отступов\n\n`<br>` нужен для переносов, которые являются частью содержимого, например в адресе или стихотворении. Чтобы добавить расстояние между блоками, используй отдельные абзацы и отступы в CSS."
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "In the paragraph, wrap the word **never** in `<strong>` and the word **always** in `<em>`.",
-      "ka": "აბზაცში სიტყვა **never** მოაქციე `<strong>`-ში, ხოლო სიტყვა **always** — `<em>`-ში."
+      "ka": "აბზაცში სიტყვა **never** მოაქციე `<strong>`-ში, ხოლო სიტყვა **always** — `<em>`-ში.",
+      "es": "En el párrafo, envuelve la palabra **never** en `<strong>` y la palabra **always** en `<em>`.",
+      "ru": "В абзаце оберни слово **never** в `<strong>`, а слово **always** — в `<em>`."
     },
     "starterCode": "<p>You should never share your password, and always use a password manager.</p>\n",
     "solution": "<p>You should <strong>never</strong> share your password, and <em>always</em> use a password manager.</p>\n",
@@ -26,7 +32,9 @@
         "text": "never",
         "message": {
           "en": "Wrap the word “never” in `<strong>`.",
-          "ka": "სიტყვა „never“ მოაქციე `<strong>`-ში."
+          "ka": "სიტყვა „never“ მოაქციე `<strong>`-ში.",
+          "es": "Envuelve la palabra “never” en `<strong>`.",
+          "ru": "Оберни слово «never» в `<strong>`."
         }
       },
       {
@@ -35,7 +43,9 @@
         "text": "always",
         "message": {
           "en": "Wrap the word “always” in `<em>`.",
-          "ka": "სიტყვა „always“ მოაქციე `<em>`-ში."
+          "ka": "სიტყვა „always“ მოაქციე `<em>`-ში.",
+          "es": "Envuelve la palabra “always” en `<em>`.",
+          "ru": "Оберни слово «always» в `<em>`."
         }
       }
     ]

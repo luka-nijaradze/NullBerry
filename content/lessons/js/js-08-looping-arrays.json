@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Looping over arrays",
-    "ka": "მასივებზე ციკლი"
+    "ka": "მასივებზე ციკლი",
+    "es": "Recorrer arrays",
+    "ru": "Перебор массивов"
   },
   "body": {
     "en": "## Visiting every item\n\nTo do something with every item in an array, use `for...of`:\n\n```js\nconst scores = [72, 95, 88];\n\nfor (const score of scores) {\n  console.log(score);\n}\n```\n\nIt's cleaner than a counting `for` loop when you don't need the index — no `i`, no `.length`, no off-by-one mistakes.\n\n### Classic patterns\n\n**Count** items that match a rule:\n\n```js\nlet passed = 0;\nfor (const score of scores) {\n  if (score >= 80) passed++;\n}\n```\n\n**Find the biggest** (or smallest) value — start with the first item, then compare:\n\n```js\nlet best = scores[0];\nfor (const score of scores) {\n  if (score > best) best = score;\n}\n```\n\nWhy start with `scores[0]` and not `0`? Because if all the numbers were negative, `0` would wrongly \"win\". Starting from a real item is always correct.\n\n> You'll also see `Math.max(...scores)` — a great shortcut. But knowing how to write the loop yourself is exactly what technical interviews test.",
-    "ka": "## ყველა ელემენტის მონახულება\n\nმასივის ყველა ელემენტთან რაიმეს გასაკეთებლად გამოიყენე `for...of`:\n\n```js\nconst scores = [72, 95, 88];\n\nfor (const score of scores) {\n  console.log(score);\n}\n```\n\nის უფრო სუფთაა, ვიდრე მთვლელი `for` ციკლი, როცა ინდექსი არ გჭირდება — არც `i`, არც `.length`, არც ერთით აცდენის შეცდომები.\n\n### კლასიკური ნიმუშები\n\n**დაითვალე** ელემენტები, რომლებიც წესს აკმაყოფილებს:\n\n```js\nlet passed = 0;\nfor (const score of scores) {\n  if (score >= 80) passed++;\n}\n```\n\n**იპოვე უდიდესი** (ან უმცირესი) მნიშვნელობა — დაიწყე პირველი ელემენტით, მერე შეადარე:\n\n```js\nlet best = scores[0];\nfor (const score of scores) {\n  if (score > best) best = score;\n}\n```\n\nრატომ ვიწყებთ `scores[0]`-ით და არა `0`-ით? იმიტომ, რომ ყველა რიცხვი უარყოფითი რომ ყოფილიყო, `0` არასწორად „გაიმარჯვებდა“. ნამდვილი ელემენტიდან დაწყება ყოველთვის სწორია.\n\n> ასევე ნახავ `Math.max(...scores)`-ს — შესანიშნავი შემოკლებაა. მაგრამ ციკლის თავად დაწერის ცოდნა სწორედ ის არის, რასაც ტექნიკური გასაუბრებები ამოწმებს."
+    "ka": "## ყველა ელემენტის მონახულება\n\nმასივის ყველა ელემენტთან რაიმეს გასაკეთებლად გამოიყენე `for...of`:\n\n```js\nconst scores = [72, 95, 88];\n\nfor (const score of scores) {\n  console.log(score);\n}\n```\n\nის უფრო სუფთაა, ვიდრე მთვლელი `for` ციკლი, როცა ინდექსი არ გჭირდება — არც `i`, არც `.length`, არც ერთით აცდენის შეცდომები.\n\n### კლასიკური ნიმუშები\n\n**დაითვალე** ელემენტები, რომლებიც წესს აკმაყოფილებს:\n\n```js\nlet passed = 0;\nfor (const score of scores) {\n  if (score >= 80) passed++;\n}\n```\n\n**იპოვე უდიდესი** (ან უმცირესი) მნიშვნელობა — დაიწყე პირველი ელემენტით, მერე შეადარე:\n\n```js\nlet best = scores[0];\nfor (const score of scores) {\n  if (score > best) best = score;\n}\n```\n\nრატომ ვიწყებთ `scores[0]`-ით და არა `0`-ით? იმიტომ, რომ ყველა რიცხვი უარყოფითი რომ ყოფილიყო, `0` არასწორად „გაიმარჯვებდა“. ნამდვილი ელემენტიდან დაწყება ყოველთვის სწორია.\n\n> ასევე ნახავ `Math.max(...scores)`-ს — შესანიშნავი შემოკლებაა. მაგრამ ციკლის თავად დაწერის ცოდნა სწორედ ის არის, რასაც ტექნიკური გასაუბრებები ამოწმებს.",
+    "es": "## Visitar cada elemento\n\nPara hacer algo con cada elemento de un array, usa `for...of`:\n\n```js\nconst scores = [72, 95, 88];\n\nfor (const score of scores) {\n  console.log(score);\n}\n```\n\nEs más limpio que un bucle `for` con contador cuando no necesitas el índice: sin `i`, sin `.length`, sin errores de uno de más o de menos.\n\n### Patrones clásicos\n\n**Contar** los elementos que cumplen una regla:\n\n```js\nlet passed = 0;\nfor (const score of scores) {\n  if (score >= 80) passed++;\n}\n```\n\n**Encontrar el mayor** (o el menor) valor: empieza con el primer elemento y compara:\n\n```js\nlet best = scores[0];\nfor (const score of scores) {\n  if (score > best) best = score;\n}\n```\n\n¿Por qué empezar con `scores[0]` y no con `0`? Porque si todos los números fueran negativos, `0` \"ganaría\" por error. Empezar con un elemento real siempre es correcto.\n\n> También verás `Math.max(...scores)`, un atajo genial. Pero saber escribir el bucle tú mismo es justo lo que se evalúa en las entrevistas técnicas.",
+    "ru": "## Обходим каждый элемент\n\nЧтобы сделать что-то с каждым элементом массива, используй `for...of`:\n\n```js\nconst scores = [72, 95, 88];\n\nfor (const score of scores) {\n  console.log(score);\n}\n```\n\nЭто чище, чем `for` со счётчиком, когда индекс не нужен: ни `i`, ни `.length`, ни ошибок на единицу.\n\n### Классические шаблоны\n\n**Посчитать** элементы, подходящие под правило:\n\n```js\nlet passed = 0;\nfor (const score of scores) {\n  if (score >= 80) passed++;\n}\n```\n\n**Найти наибольшее** (или наименьшее) значение — начни с первого элемента и сравнивай:\n\n```js\nlet best = scores[0];\nfor (const score of scores) {\n  if (score > best) best = score;\n}\n```\n\nПочему начинать с `scores[0]`, а не с `0`? Потому что если все числа отрицательные, `0` ошибочно «победит». Начинать с настоящего элемента всегда правильно.\n\n> Ещё встречается `Math.max(...scores)` — отличное сокращение. Но умение написать цикл самому — именно то, что проверяют на технических собеседованиях."
   },
   "exercise": {
     "language": "js",
     "instructions": {
       "en": "Write `findMax(numbers)` that returns the largest number in the array, using a `for...of` loop. Also write `countAbove(numbers, limit)` that returns how many numbers are **greater than** `limit`.",
-      "ka": "დაწერე `findMax(numbers)`, რომელიც `for...of` ციკლით აბრუნებს მასივის უდიდეს რიცხვს. ასევე დაწერე `countAbove(numbers, limit)`, რომელიც აბრუნებს, რამდენი რიცხვია `limit`-ზე **მეტი**."
+      "ka": "დაწერე `findMax(numbers)`, რომელიც `for...of` ციკლით აბრუნებს მასივის უდიდეს რიცხვს. ასევე დაწერე `countAbove(numbers, limit)`, რომელიც აბრუნებს, რამდენი რიცხვია `limit`-ზე **მეტი**.",
+      "es": "Escribe `findMax(numbers)` que devuelva el número más grande del array usando un bucle `for...of`. Escribe también `countAbove(numbers, limit)` que devuelva cuántos números son **mayores que** `limit`.",
+      "ru": "Напиши `findMax(numbers)`, которая с помощью цикла `for...of` возвращает наибольшее число в массиве. Также напиши `countAbove(numbers, limit)`, которая возвращает, сколько чисел **больше** `limit`."
     },
     "starterCode": "function findMax(numbers) {\n  // start with the first item, then compare\n}\n\nfunction countAbove(numbers, limit) {\n  // count with a for...of loop\n}\n",
     "solution": "function findMax(numbers) {\n  let max = numbers[0];\n  for (const n of numbers) {\n    if (n > max) max = n;\n  }\n  return max;\n}\n\nfunction countAbove(numbers, limit) {\n  let count = 0;\n  for (const n of numbers) {\n    if (n > limit) count++;\n  }\n  return count;\n}\n",
@@ -39,7 +45,9 @@
         ],
         "message": {
           "en": "`findMax([3, 9, 2])` should return `9` — and it must work with negative numbers too.",
-          "ka": "`findMax([3, 9, 2])` უნდა აბრუნებდეს `9`-ს — და უარყოფით რიცხვებზეც უნდა მუშაობდეს."
+          "ka": "`findMax([3, 9, 2])` უნდა აბრუნებდეს `9`-ს — და უარყოფით რიცხვებზეც უნდა მუშაობდეს.",
+          "es": "`findMax([3, 9, 2])` debe devolver `9`, y también debe funcionar con números negativos.",
+          "ru": "`findMax([3, 9, 2])` должна возвращать `9` — и работать с отрицательными числами тоже."
         }
       },
       {
@@ -61,7 +69,9 @@
         ],
         "message": {
           "en": "`countAbove([72, 95, 88, 60], 80)` should return `2`.",
-          "ka": "`countAbove([72, 95, 88, 60], 80)` უნდა აბრუნებდეს `2`-ს."
+          "ka": "`countAbove([72, 95, 88, 60], 80)` უნდა აბრუნებდეს `2`-ს.",
+          "es": "`countAbove([72, 95, 88, 60], 80)` debe devolver `2`.",
+          "ru": "`countAbove([72, 95, 88, 60], 80)` должна возвращать `2`."
         }
       }
     ]

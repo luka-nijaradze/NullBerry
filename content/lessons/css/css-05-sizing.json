@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Width, max-width and box-sizing",
-    "ka": "სიგანე, max-width და box-sizing"
+    "ka": "სიგანე, max-width და box-sizing",
+    "es": "Width, max-width y box-sizing",
+    "ru": "Width, max-width и box-sizing"
   },
   "body": {
     "en": "## Controlling size\n\n```css\n.container {\n  max-width: 600px;\n  margin: 0 auto;\n}\n```\n\n- `width` / `height` — a fixed size, e.g. `width: 300px`.\n- `max-width` — \"be as wide as you can, but **never wider than** this\". This is how almost every website keeps text readable on big screens while still shrinking on phones.\n- `margin: 0 auto` — on a block with a width, `auto` left and right margins **center** it horizontally.\n\nPrefer `max-width` over `width` for containers: a fixed `width: 600px` overflows on a 375px-wide phone.\n\n## The box-sizing surprise\n\nBy default, `width` sets only the **content** width. Padding and border are added *on top*:\n\n```css\n.box { width: 300px; padding: 20px; border: 5px solid; }\n/* actual width on screen: 300 + 40 + 10 = 350px 😬 */\n```\n\n`box-sizing: border-box` makes `width` include padding and border — 300px means 300px:\n\n```css\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n```\n\nAlmost every professional codebase starts with this exact rule. Use it in yours.",
-    "ka": "## ზომის მართვა\n\n```css\n.container {\n  max-width: 600px;\n  margin: 0 auto;\n}\n```\n\n- `width` / `height` — ფიქსირებული ზომა, მაგ. `width: 300px`.\n- `max-width` — „იყავი რაც შეიძლება ფართო, მაგრამ **არასდროს ამაზე ფართო**“. ასე ინარჩუნებს თითქმის ყველა ვებსაიტი ტექსტის წაკითხვადობას დიდ ეკრანებზე და მაინც პატარავდება ტელეფონებზე.\n- `margin: 0 auto` — სიგანის მქონე ბლოკზე `auto` მარცხენა და მარჯვენა margin მას ჰორიზონტალურად **ცენტრში** სვამს.\n\nკონტეინერებისთვის `width`-ს `max-width` ამჯობინე: ფიქსირებული `width: 600px` 375px სიგანის ტელეფონზე ეკრანს გასცდება.\n\n## box-sizing-ის სიურპრიზი\n\nნაგულისხმევად `width` აყენებს მხოლოდ **შინაარსის** სიგანეს. padding და border *ზემოდან* ემატება:\n\n```css\n.box { width: 300px; padding: 20px; border: 5px solid; }\n/* რეალური სიგანე ეკრანზე: 300 + 40 + 10 = 350px 😬 */\n```\n\n`box-sizing: border-box` აიძულებს `width`-ს, padding და border ჩათვალოს — 300px ნიშნავს 300px-ს:\n\n```css\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n```\n\nთითქმის ყველა პროფესიონალური პროექტი ზუსტად ამ წესით იწყება. შენც გამოიყენე."
+    "ka": "## ზომის მართვა\n\n```css\n.container {\n  max-width: 600px;\n  margin: 0 auto;\n}\n```\n\n- `width` / `height` — ფიქსირებული ზომა, მაგ. `width: 300px`.\n- `max-width` — „იყავი რაც შეიძლება ფართო, მაგრამ **არასდროს ამაზე ფართო**“. ასე ინარჩუნებს თითქმის ყველა ვებსაიტი ტექსტის წაკითხვადობას დიდ ეკრანებზე და მაინც პატარავდება ტელეფონებზე.\n- `margin: 0 auto` — სიგანის მქონე ბლოკზე `auto` მარცხენა და მარჯვენა margin მას ჰორიზონტალურად **ცენტრში** სვამს.\n\nკონტეინერებისთვის `width`-ს `max-width` ამჯობინე: ფიქსირებული `width: 600px` 375px სიგანის ტელეფონზე ეკრანს გასცდება.\n\n## box-sizing-ის სიურპრიზი\n\nნაგულისხმევად `width` აყენებს მხოლოდ **შინაარსის** სიგანეს. padding და border *ზემოდან* ემატება:\n\n```css\n.box { width: 300px; padding: 20px; border: 5px solid; }\n/* რეალური სიგანე ეკრანზე: 300 + 40 + 10 = 350px 😬 */\n```\n\n`box-sizing: border-box` აიძულებს `width`-ს, padding და border ჩათვალოს — 300px ნიშნავს 300px-ს:\n\n```css\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n```\n\nთითქმის ყველა პროფესიონალური პროექტი ზუსტად ამ წესით იწყება. შენც გამოიყენე.",
+    "es": "## Controlar el tamaño\n\n```css\n.container {\n  max-width: 600px;\n  margin: 0 auto;\n}\n```\n\n- `width` / `height` — un tamaño fijo, p. ej. `width: 300px`.\n- `max-width` — \"sé tan ancho como puedas, pero **nunca más ancho que** esto\". Así es como casi todos los sitios mantienen el texto legible en pantallas grandes y a la vez se encogen en el móvil.\n- `margin: 0 auto` — en un bloque con ancho, los márgenes `auto` a izquierda y derecha lo **centran** horizontalmente.\n\nPrefiere `max-width` a `width` para los contenedores: un `width: 600px` fijo se desborda en un móvil de 375px de ancho.\n\n## La sorpresa de box-sizing\n\nPor defecto, `width` fija solo el ancho del **contenido**. El padding y el borde se suman *encima*:\n\n```css\n.box { width: 300px; padding: 20px; border: 5px solid; }\n/* ancho real en pantalla: 300 + 40 + 10 = 350px 😬 */\n```\n\n`box-sizing: border-box` hace que `width` incluya el padding y el borde: 300px significa 300px:\n\n```css\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n```\n\nCasi todos los proyectos profesionales empiezan con esta misma regla. Úsala en el tuyo.",
+    "ru": "## Управляем размером\n\n```css\n.container {\n  max-width: 600px;\n  margin: 0 auto;\n}\n```\n\n- `width` / `height` — фиксированный размер, например `width: 300px`.\n- `max-width` — «будь настолько широким, насколько можешь, но **не шире** этого». Так почти каждый сайт сохраняет читаемость текста на больших экранах и при этом сжимается на телефонах.\n- `margin: 0 auto` — у блока с шириной внешние отступы `auto` слева и справа **центрируют** его по горизонтали.\n\nДля контейнеров предпочитай `max-width`, а не `width`: фиксированный `width: 600px` вылезет за край телефона шириной 375px.\n\n## Сюрприз с box-sizing\n\nПо умолчанию `width` задаёт только ширину **содержимого**. Padding и рамка добавляются *сверху*:\n\n```css\n.box { width: 300px; padding: 20px; border: 5px solid; }\n/* реальная ширина на экране: 300 + 40 + 10 = 350px 😬 */\n```\n\n`box-sizing: border-box` заставляет `width` включать padding и рамку — 300px значит 300px:\n\n```css\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n```\n\nПочти каждый профессиональный проект начинается именно с этого правила. Используй его и ты."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Add the universal rule `* { box-sizing: border-box; }`, then give `.container` `max-width: 600px` and `margin: 0 auto`.",
-      "ka": "დაამატე უნივერსალური წესი `* { box-sizing: border-box; }`, შემდეგ `.container`-ს მიეცი `max-width: 600px` და `margin: 0 auto`."
+      "ka": "დაამატე უნივერსალური წესი `* { box-sizing: border-box; }`, შემდეგ `.container`-ს მიეცი `max-width: 600px` და `margin: 0 auto`.",
+      "es": "Añade la regla universal `* { box-sizing: border-box; }` y luego dale a `.container` `max-width: 600px` y `margin: 0 auto`.",
+      "ru": "Добавь универсальное правило `* { box-sizing: border-box; }`, затем дай `.container` `max-width: 600px` и `margin: 0 auto`."
     },
     "html": "<div class=\"container\">\n  <h1>About Nullberry</h1>\n  <p>We believe anyone can learn to code with ten focused minutes a day. Our lessons are short, practical and checked instantly, so you always know you're on the right track.</p>\n</div>\n",
     "starterCode": "/* box-sizing for everything */\n\n\n.container {\n\n}\n",
@@ -28,7 +34,9 @@
         "value": "border-box",
         "message": {
           "en": "Use `* { box-sizing: border-box; }` so every element uses border-box.",
-          "ka": "გამოიყენე `* { box-sizing: border-box; }`, რომ ყველა ელემენტმა border-box გამოიყენოს."
+          "ka": "გამოიყენე `* { box-sizing: border-box; }`, რომ ყველა ელემენტმა border-box გამოიყენოს.",
+          "es": "Usa `* { box-sizing: border-box; }` para que todos los elementos usen border-box.",
+          "ru": "Используй `* { box-sizing: border-box; }`, чтобы все элементы были border-box."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "600px",
         "message": {
           "en": "Give `.container` `max-width: 600px`.",
-          "ka": "`.container`-ს მიეცი `max-width: 600px`."
+          "ka": "`.container`-ს მიეცი `max-width: 600px`.",
+          "es": "Dale a `.container` `max-width: 600px`.",
+          "ru": "Дай `.container` `max-width: 600px`."
         }
       }
     ]

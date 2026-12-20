@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Pseudo-classes",
-    "ka": "ფსევდოკლასები"
+    "ka": "ფსევდოკლასები",
+    "es": "Pseudoclases",
+    "ru": "Псевдоклассы"
   },
   "body": {
     "en": "## Styling by state and position\n\nA **pseudo-class** is a keyword after a colon that selects elements in a special state or position — no extra classes in the HTML needed.\n\n### State\n\n```css\na:hover { text-decoration: underline; }  /* mouse is over it */\nbutton:focus-visible { outline: 3px solid #6c5ce7; } /* focused with the keyboard */\ninput:disabled { opacity: 0.5; }\ninput:invalid { border-color: red; }\n```\n\n> Never remove focus outlines without replacing them. Keyboard users need to see where they are.\n\n### Position among siblings\n\n```css\nli:first-child { }         /* the first item */\nli:last-child { }          /* the last item */\nli:nth-child(3) { }        /* the third item */\nli:nth-child(even) { }     /* 2nd, 4th, 6th… */\nli:nth-child(odd) { }      /* 1st, 3rd, 5th… */\n```\n\n**Zebra stripes** with `:nth-child(even)` make long lists and tables far easier to scan. And `:last-child` is perfect for removing a border or margin from the final item in a list.",
-    "ka": "## სტილი მდგომარეობისა და პოზიციის მიხედვით\n\n**ფსევდოკლასი** არის საკვანძო სიტყვა ორწერტილის შემდეგ, რომელიც ირჩევს ელემენტებს განსაკუთრებულ მდგომარეობაში ან პოზიციაზე — HTML-ში დამატებითი კლასების გარეშე.\n\n### მდგომარეობა\n\n```css\na:hover { text-decoration: underline; }  /* მაუსი მასზეა */\nbutton:focus-visible { outline: 3px solid #6c5ce7; } /* კლავიატურით არის ფოკუსირებული */\ninput:disabled { opacity: 0.5; }\ninput:invalid { border-color: red; }\n```\n\n> ფოკუსის ჩარჩო არასდროს მოაშორო ჩანაცვლების გარეშე. კლავიატურის მომხმარებლებმა უნდა დაინახონ, სად არიან.\n\n### პოზიცია მეზობლებს შორის\n\n```css\nli:first-child { }         /* პირველი ელემენტი */\nli:last-child { }          /* ბოლო ელემენტი */\nli:nth-child(3) { }        /* მესამე ელემენტი */\nli:nth-child(even) { }     /* მე-2, მე-4, მე-6… */\nli:nth-child(odd) { }      /* 1-ლი, მე-3, მე-5… */\n```\n\n**ზებრის ზოლები** `:nth-child(even)`-ით გრძელ სიებსა და ცხრილებს ბევრად უფრო ადვილად აღსაქმელს ხდის. ხოლო `:last-child` იდეალურია სიის ბოლო ელემენტიდან ჩარჩოს ან margin-ის მოსაშორებლად."
+    "ka": "## სტილი მდგომარეობისა და პოზიციის მიხედვით\n\n**ფსევდოკლასი** არის საკვანძო სიტყვა ორწერტილის შემდეგ, რომელიც ირჩევს ელემენტებს განსაკუთრებულ მდგომარეობაში ან პოზიციაზე — HTML-ში დამატებითი კლასების გარეშე.\n\n### მდგომარეობა\n\n```css\na:hover { text-decoration: underline; }  /* მაუსი მასზეა */\nbutton:focus-visible { outline: 3px solid #6c5ce7; } /* კლავიატურით არის ფოკუსირებული */\ninput:disabled { opacity: 0.5; }\ninput:invalid { border-color: red; }\n```\n\n> ფოკუსის ჩარჩო არასდროს მოაშორო ჩანაცვლების გარეშე. კლავიატურის მომხმარებლებმა უნდა დაინახონ, სად არიან.\n\n### პოზიცია მეზობლებს შორის\n\n```css\nli:first-child { }         /* პირველი ელემენტი */\nli:last-child { }          /* ბოლო ელემენტი */\nli:nth-child(3) { }        /* მესამე ელემენტი */\nli:nth-child(even) { }     /* მე-2, მე-4, მე-6… */\nli:nth-child(odd) { }      /* 1-ლი, მე-3, მე-5… */\n```\n\n**ზებრის ზოლები** `:nth-child(even)`-ით გრძელ სიებსა და ცხრილებს ბევრად უფრო ადვილად აღსაქმელს ხდის. ხოლო `:last-child` იდეალურია სიის ბოლო ელემენტიდან ჩარჩოს ან margin-ის მოსაშორებლად.",
+    "es": "## Estilos según el estado y la posición\n\nUna **pseudoclase** es una palabra clave tras dos puntos que selecciona elementos en un estado o posición especial, sin necesidad de clases extra en el HTML.\n\n### Estado\n\n```css\na:hover { text-decoration: underline; }  /* el ratón está encima */\nbutton:focus-visible { outline: 3px solid #6c5ce7; } /* enfocado con el teclado */\ninput:disabled { opacity: 0.5; }\ninput:invalid { border-color: red; }\n```\n\n> Nunca quites el contorno de foco sin sustituirlo. Quien usa el teclado necesita ver dónde está.\n\n### Posición entre hermanos\n\n```css\nli:first-child { }         /* el primer elemento */\nli:last-child { }          /* el último elemento */\nli:nth-child(3) { }        /* el tercer elemento */\nli:nth-child(even) { }     /* 2.º, 4.º, 6.º… */\nli:nth-child(odd) { }      /* 1.º, 3.º, 5.º… */\n```\n\nLas **filas alternas** con `:nth-child(even)` hacen que las listas y tablas largas se lean mucho más fácil. Y `:last-child` es perfecto para quitar un borde o margen al último elemento de una lista.",
+    "ru": "## Стили по состоянию и положению\n\n**Псевдокласс** — ключевое слово после двоеточия, которое выбирает элементы в особом состоянии или положении, без лишних классов в HTML.\n\n### Состояние\n\n```css\na:hover { text-decoration: underline; }  /* мышь над элементом */\nbutton:focus-visible { outline: 3px solid #6c5ce7; } /* фокус с клавиатуры */\ninput:disabled { opacity: 0.5; }\ninput:invalid { border-color: red; }\n```\n\n> Никогда не убирай обводку фокуса, не заменив её. Пользователям клавиатуры нужно видеть, где они находятся.\n\n### Положение среди соседей\n\n```css\nli:first-child { }         /* первый пункт */\nli:last-child { }          /* последний пункт */\nli:nth-child(3) { }        /* третий пункт */\nli:nth-child(even) { }     /* 2-й, 4-й, 6-й… */\nli:nth-child(odd) { }      /* 1-й, 3-й, 5-й… */\n```\n\n**Зебра** через `:nth-child(even)` делает длинные списки и таблицы гораздо удобнее для чтения. А `:last-child` идеален, чтобы убрать рамку или отступ у последнего пункта списка."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Give every **even** `li` a `#f3f0ff` background with `:nth-child(even)`, and make the **first** `li` `font-weight: 700` with `:first-child`.",
-      "ka": "ყველა **ლუწ** `li`-ს მიეცი `#f3f0ff` ფონი `:nth-child(even)`-ით, ხოლო **პირველი** `li` გახადე `font-weight: 700` `:first-child`-ით."
+      "ka": "ყველა **ლუწ** `li`-ს მიეცი `#f3f0ff` ფონი `:nth-child(even)`-ით, ხოლო **პირველი** `li` გახადე `font-weight: 700` `:first-child`-ით.",
+      "es": "Dale a cada `li` **par** un fondo `#f3f0ff` con `:nth-child(even)`, y pon el **primer** `li` en `font-weight: 700` con `:first-child`.",
+      "ru": "Дай каждому **чётному** `li` фон `#f3f0ff` через `:nth-child(even)`, а **первому** `li` — `font-weight: 700` через `:first-child`."
     },
     "html": "<h3>Leaderboard</h3>\n<ul class=\"board\">\n  <li>Ana — 1,240 XP</li>\n  <li>Giorgi — 1,180 XP</li>\n  <li>Mariam — 990 XP</li>\n  <li>Luka — 870 XP</li>\n  <li>Salome — 760 XP</li>\n</ul>\n",
     "starterCode": ".board li {\n  padding: 8px;\n}\n\n/* even rows */\n\n\n/* first row */\n",
@@ -28,7 +34,9 @@
         "value": "rgb(243, 240, 255)",
         "message": {
           "en": "Even rows (2nd, 4th…) should have a `#f3f0ff` background.",
-          "ka": "ლუწ სტრიქონებს (მე-2, მე-4…) უნდა ჰქონდეს `#f3f0ff` ფონი."
+          "ka": "ლუწ სტრიქონებს (მე-2, მე-4…) უნდა ჰქონდეს `#f3f0ff` ფონი.",
+          "es": "Las filas pares (2.ª, 4.ª…) deben tener fondo `#f3f0ff`.",
+          "ru": "Чётные строки (2-я, 4-я…) должны иметь фон `#f3f0ff`."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "rgb(243, 240, 255)",
         "message": {
           "en": "The 4th row should be striped too — use `:nth-child(even)`.",
-          "ka": "მე-4 სტრიქონიც ზოლიანი უნდა იყოს — გამოიყენე `:nth-child(even)`."
+          "ka": "მე-4 სტრიქონიც ზოლიანი უნდა იყოს — გამოიყენე `:nth-child(even)`.",
+          "es": "La 4.ª fila también debe tener fondo: usa `:nth-child(even)`.",
+          "ru": "4-я строка тоже должна быть с фоном — используй `:nth-child(even)`."
         }
       },
       {
@@ -48,7 +58,9 @@
         "value": "700",
         "message": {
           "en": "The first `li` should have `font-weight: 700`.",
-          "ka": "პირველ `li`-ს უნდა ჰქონდეს `font-weight: 700`."
+          "ka": "პირველ `li`-ს უნდა ჰქონდეს `font-weight: 700`.",
+          "es": "El primer `li` debe tener `font-weight: 700`.",
+          "ru": "У первого `li` должен быть `font-weight: 700`."
         }
       }
     ]

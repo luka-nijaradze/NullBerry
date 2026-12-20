@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Overflow and long text",
-    "ka": "overflow და გრძელი ტექსტი"
+    "ka": "overflow და გრძელი ტექსტი",
+    "es": "Desbordamiento y textos largos",
+    "ru": "Переполнение и длинный текст"
   },
   "body": {
     "en": "## When content doesn't fit\n\nReal content is messy: long names, huge numbers, endless chat histories. **Overflow** is what happens when content is bigger than its box, and handling it is a sign of a polished interface.\n\n### `overflow`\n\n```css\n.box { overflow: visible; }  /* default: content spills out */\n.box { overflow: hidden; }   /* cut off what doesn't fit */\n.box { overflow: auto; }     /* add a scrollbar only when needed */\n```\n\nUse `overflow-x` / `overflow-y` to control one direction. A chat window is a classic example:\n\n```css\n.messages {\n  max-height: 300px;\n  overflow-y: auto;\n}\n```\n\n### The \"…\" truncation recipe\n\nTo cut a long title to a single line ending in \"…\", you need **all three** properties:\n\n```css\n.title {\n  white-space: nowrap;      /* keep it on one line */\n  overflow: hidden;         /* hide the rest */\n  text-overflow: ellipsis;  /* show … where it's cut */\n}\n```\n\nMissing any one of them, and it silently doesn't work — a very common bug.\n\n> Truncating hides information. Make sure the full text is available somewhere, for example on the detail page or in a `title` attribute.",
-    "ka": "## როცა შინაარსი არ ეტევა\n\nრეალური შინაარსი არეულია: გრძელი სახელები, უზარმაზარი რიცხვები, დაუსრულებელი ჩატის ისტორიები. **Overflow** არის ის, რაც ხდება, როცა შინაარსი თავის ყუთზე დიდია, და მისი დამუშავება დახვეწილი ინტერფეისის ნიშანია.\n\n### `overflow`\n\n```css\n.box { overflow: visible; }  /* ნაგულისხმევი: შინაარსი გადმოდის */\n.box { overflow: hidden; }   /* მოჭრა იმისა, რაც არ ეტევა */\n.box { overflow: auto; }     /* სქროლის ზოლი მხოლოდ საჭიროებისას */\n```\n\nერთი მიმართულების სამართავად გამოიყენე `overflow-x` / `overflow-y`. ჩატის ფანჯარა კლასიკური მაგალითია:\n\n```css\n.messages {\n  max-height: 300px;\n  overflow-y: auto;\n}\n```\n\n### „…“ მოჭრის რეცეპტი\n\nგრძელი სათაურის ერთ ხაზად, „…“-ით დასრულებულად მოსაჭრელად **სამივე** თვისება გჭირდება:\n\n```css\n.title {\n  white-space: nowrap;      /* ერთ ხაზზე დატოვება */\n  overflow: hidden;         /* დანარჩენის დამალვა */\n  text-overflow: ellipsis;  /* … მოჭრის ადგილას */\n}\n```\n\nთუ ერთ-ერთი აკლია, ჩუმად არ მუშაობს — ძალიან გავრცელებული შეცდომა.\n\n> მოჭრა ინფორმაციას მალავს. დარწმუნდი, რომ სრული ტექსტი სადმე ხელმისაწვდომია, მაგალითად დეტალების გვერდზე ან `title` ატრიბუტში."
+    "ka": "## როცა შინაარსი არ ეტევა\n\nრეალური შინაარსი არეულია: გრძელი სახელები, უზარმაზარი რიცხვები, დაუსრულებელი ჩატის ისტორიები. **Overflow** არის ის, რაც ხდება, როცა შინაარსი თავის ყუთზე დიდია, და მისი დამუშავება დახვეწილი ინტერფეისის ნიშანია.\n\n### `overflow`\n\n```css\n.box { overflow: visible; }  /* ნაგულისხმევი: შინაარსი გადმოდის */\n.box { overflow: hidden; }   /* მოჭრა იმისა, რაც არ ეტევა */\n.box { overflow: auto; }     /* სქროლის ზოლი მხოლოდ საჭიროებისას */\n```\n\nერთი მიმართულების სამართავად გამოიყენე `overflow-x` / `overflow-y`. ჩატის ფანჯარა კლასიკური მაგალითია:\n\n```css\n.messages {\n  max-height: 300px;\n  overflow-y: auto;\n}\n```\n\n### „…“ მოჭრის რეცეპტი\n\nგრძელი სათაურის ერთ ხაზად, „…“-ით დასრულებულად მოსაჭრელად **სამივე** თვისება გჭირდება:\n\n```css\n.title {\n  white-space: nowrap;      /* ერთ ხაზზე დატოვება */\n  overflow: hidden;         /* დანარჩენის დამალვა */\n  text-overflow: ellipsis;  /* … მოჭრის ადგილას */\n}\n```\n\nთუ ერთ-ერთი აკლია, ჩუმად არ მუშაობს — ძალიან გავრცელებული შეცდომა.\n\n> მოჭრა ინფორმაციას მალავს. დარწმუნდი, რომ სრული ტექსტი სადმე ხელმისაწვდომია, მაგალითად დეტალების გვერდზე ან `title` ატრიბუტში.",
+    "es": "## Cuando el contenido no cabe\n\nEl contenido real es desordenado: nombres largos, números enormes, historiales de chat interminables. El **desbordamiento** (overflow) ocurre cuando el contenido es más grande que su caja, y saber manejarlo es señal de una interfaz cuidada.\n\n### `overflow`\n\n```css\n.box { overflow: visible; }  /* por defecto: el contenido se sale */\n.box { overflow: hidden; }   /* recorta lo que no cabe */\n.box { overflow: auto; }     /* añade barra de desplazamiento solo si hace falta */\n```\n\nUsa `overflow-x` / `overflow-y` para controlar una sola dirección. Una ventana de chat es un ejemplo clásico:\n\n```css\n.messages {\n  max-height: 300px;\n  overflow-y: auto;\n}\n```\n\n### La receta de los \"…\"\n\nPara cortar un título largo a una sola línea que termine en \"…\", necesitas **las tres** propiedades:\n\n```css\n.title {\n  white-space: nowrap;      /* mantenerlo en una línea */\n  overflow: hidden;         /* ocultar el resto */\n  text-overflow: ellipsis;  /* mostrar … donde se corta */\n}\n```\n\nSi falta cualquiera de ellas, simplemente no funciona y no avisa: un error muy común.\n\n> Recortar oculta información. Asegúrate de que el texto completo esté disponible en algún sitio, por ejemplo en la página de detalle o en un atributo `title`.",
+    "ru": "## Когда содержимое не помещается\n\nНастоящее содержимое неаккуратно: длинные имена, огромные числа, бесконечные истории чатов. **Переполнение** (overflow) — это когда содержимое больше своей коробки, и умение с ним справляться — признак продуманного интерфейса.\n\n### `overflow`\n\n```css\n.box { overflow: visible; }  /* по умолчанию: содержимое вылезает */\n.box { overflow: hidden; }   /* обрезать то, что не влезло */\n.box { overflow: auto; }     /* полоса прокрутки только при необходимости */\n```\n\n`overflow-x` / `overflow-y` управляют одним направлением. Классический пример — окно чата:\n\n```css\n.messages {\n  max-height: 300px;\n  overflow-y: auto;\n}\n```\n\n### Рецепт обрезки с «…»\n\nЧтобы обрезать длинный заголовок до одной строки с «…» на конце, нужны **все три** свойства:\n\n```css\n.title {\n  white-space: nowrap;      /* держать в одну строку */\n  overflow: hidden;         /* спрятать остальное */\n  text-overflow: ellipsis;  /* показать … в месте обрезки */\n}\n```\n\nНе хватает хотя бы одного — и всё молча не работает. Очень частая ошибка.\n\n> Обрезка скрывает информацию. Позаботься, чтобы полный текст был где-то доступен, например на странице подробностей или в атрибуте `title`."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Truncate `.title` to one line with an ellipsis (`white-space: nowrap`, `overflow: hidden`, `text-overflow: ellipsis`). Make `.messages` scroll with `max-height: 120px` and `overflow-y: auto`.",
-      "ka": "`.title` მოჭერი ერთ ხაზად „…“-ით (`white-space: nowrap`, `overflow: hidden`, `text-overflow: ellipsis`). `.messages` გახადე სქროლვადი `max-height: 120px`-ით და `overflow-y: auto`-თი."
+      "ka": "`.title` მოჭერი ერთ ხაზად „…“-ით (`white-space: nowrap`, `overflow: hidden`, `text-overflow: ellipsis`). `.messages` გახადე სქროლვადი `max-height: 120px`-ით და `overflow-y: auto`-თი.",
+      "es": "Recorta `.title` a una línea con puntos suspensivos (`white-space: nowrap`, `overflow: hidden`, `text-overflow: ellipsis`). Haz que `.messages` tenga scroll con `max-height: 120px` y `overflow-y: auto`.",
+      "ru": "Обрежь `.title` до одной строки с многоточием (`white-space: nowrap`, `overflow: hidden`, `text-overflow: ellipsis`). Сделай прокрутку у `.messages` с `max-height: 120px` и `overflow-y: auto`."
     },
     "html": "<div class=\"card\">\n  <h3 class=\"title\">The Complete Beginner's Guide to Building Responsive Websites With Modern CSS</h3>\n  <div class=\"messages\">\n    <p>Ana: Did you finish the Flexbox lesson?</p>\n    <p>Luka: Yes! The header finally lines up.</p>\n    <p>Ana: Grid next?</p>\n    <p>Luka: Tomorrow. Gotta keep the streak 🔥</p>\n    <p>Ana: Same. See you there!</p>\n    <p>Luka: 👋</p>\n  </div>\n</div>\n",
     "starterCode": ".card {\n  max-width: 320px;\n  padding: 16px;\n  border: 1px solid #ddd;\n}\n\n.title {\n\n}\n\n.messages {\n\n}\n",
@@ -28,7 +34,9 @@
         "value": "nowrap",
         "message": {
           "en": "Give `.title` `white-space: nowrap`.",
-          "ka": "`.title`-ს მიეცი `white-space: nowrap`."
+          "ka": "`.title`-ს მიეცი `white-space: nowrap`.",
+          "es": "Dale a `.title` `white-space: nowrap`.",
+          "ru": "Дай `.title` `white-space: nowrap`."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "hidden",
         "message": {
           "en": "Give `.title` `overflow: hidden`.",
-          "ka": "`.title`-ს მიეცი `overflow: hidden`."
+          "ka": "`.title`-ს მიეცი `overflow: hidden`.",
+          "es": "Dale a `.title` `overflow: hidden`.",
+          "ru": "Дай `.title` `overflow: hidden`."
         }
       },
       {
@@ -48,7 +58,9 @@
         "value": "ellipsis",
         "message": {
           "en": "Give `.title` `text-overflow: ellipsis`.",
-          "ka": "`.title`-ს მიეცი `text-overflow: ellipsis`."
+          "ka": "`.title`-ს მიეცი `text-overflow: ellipsis`.",
+          "es": "Dale a `.title` `text-overflow: ellipsis`.",
+          "ru": "Дай `.title` `text-overflow: ellipsis`."
         }
       },
       {
@@ -58,7 +70,9 @@
         "value": "120px",
         "message": {
           "en": "Give `.messages` `max-height: 120px`.",
-          "ka": "`.messages`-ს მიეცი `max-height: 120px`."
+          "ka": "`.messages`-ს მიეცი `max-height: 120px`.",
+          "es": "Dale a `.messages` `max-height: 120px`.",
+          "ru": "Дай `.messages` `max-height: 120px`."
         }
       },
       {
@@ -68,7 +82,9 @@
         "value": "auto",
         "message": {
           "en": "Give `.messages` `overflow-y: auto`.",
-          "ka": "`.messages`-ს მიეცი `overflow-y: auto`."
+          "ka": "`.messages`-ს მიეცი `overflow-y: auto`.",
+          "es": "Dale a `.messages` `overflow-y: auto`.",
+          "ru": "Дай `.messages` `overflow-y: auto`."
         }
       }
     ]

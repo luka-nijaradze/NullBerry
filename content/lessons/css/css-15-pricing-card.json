@@ -5,17 +5,23 @@
   "xp": 30,
   "title": {
     "en": "Project: a pricing card",
-    "ka": "პროექტი: ფასების ბარათი"
+    "ka": "პროექტი: ფასების ბარათი",
+    "es": "Proyecto: una tarjeta de precios",
+    "ru": "Проект: карточка тарифа"
   },
   "body": {
     "en": "## Putting it all together\n\nTime to build a real component — the kind you'd find on any SaaS landing page. You'll combine what you've learned:\n\n- **CSS variables** for the brand color\n- the **box model** for spacing and borders\n- **`border-radius`** for rounded corners\n- **Flexbox** to stack the content with even spacing\n- **typography** to make the price stand out\n\n### Rounded corners\n\n```css\n.card {\n  border-radius: 16px;\n}\n```\n\n`border-radius` rounds the corners. `8px`–`16px` feels modern; `999px` turns a short element into a \"pill\"; `50%` turns a square into a circle.\n\n### Stacking with Flexbox\n\n```css\n.card {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n```\n\nA column flex container with `gap` is the cleanest way to space out a card's contents — no margins to fight with.\n\n### Workflow tip\n\nProfessionals build components from the **outside in**: first the container (size, padding, border, radius), then the layout (flex), then the details (type, colors).",
-    "ka": "## ყველაფრის გაერთიანება\n\nდროა ააწყო რეალური კომპონენტი — ისეთი, როგორსაც ნებისმიერ SaaS ლენდინგ გვერდზე ნახავ. გააერთიანებ ნასწავლს:\n\n- **CSS ცვლადები** ბრენდის ფერისთვის\n- **ბოქს მოდელი** დაშორებებისა და ჩარჩოებისთვის\n- **`border-radius`** მომრგვალებული კუთხეებისთვის\n- **Flexbox** შინაარსის თანაბარი დაშორებით დასალაგებლად\n- **ტიპოგრაფია** ფასის გამოსარჩევად\n\n### მომრგვალებული კუთხეები\n\n```css\n.card {\n  border-radius: 16px;\n}\n```\n\n`border-radius` კუთხეებს ამრგვალებს. `8px`–`16px` თანამედროვედ გამოიყურება; `999px` მოკლე ელემენტს „აბად“ აქცევს; `50%` კვადრატს წრედ აქცევს.\n\n### Flexbox-ით დალაგება\n\n```css\n.card {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n```\n\nსვეტური flex კონტეინერი `gap`-ით ბარათის შინაარსის დაშორების ყველაზე სუფთა გზაა — margin-ებთან ბრძოლის გარეშე.\n\n### სამუშაო რჩევა\n\nპროფესიონალები კომპონენტებს **გარედან შიგნით** აწყობენ: ჯერ კონტეინერი (ზომა, padding, ჩარჩო, მომრგვალება), მერე განლაგება (flex), მერე დეტალები (ტექსტი, ფერები)."
+    "ka": "## ყველაფრის გაერთიანება\n\nდროა ააწყო რეალური კომპონენტი — ისეთი, როგორსაც ნებისმიერ SaaS ლენდინგ გვერდზე ნახავ. გააერთიანებ ნასწავლს:\n\n- **CSS ცვლადები** ბრენდის ფერისთვის\n- **ბოქს მოდელი** დაშორებებისა და ჩარჩოებისთვის\n- **`border-radius`** მომრგვალებული კუთხეებისთვის\n- **Flexbox** შინაარსის თანაბარი დაშორებით დასალაგებლად\n- **ტიპოგრაფია** ფასის გამოსარჩევად\n\n### მომრგვალებული კუთხეები\n\n```css\n.card {\n  border-radius: 16px;\n}\n```\n\n`border-radius` კუთხეებს ამრგვალებს. `8px`–`16px` თანამედროვედ გამოიყურება; `999px` მოკლე ელემენტს „აბად“ აქცევს; `50%` კვადრატს წრედ აქცევს.\n\n### Flexbox-ით დალაგება\n\n```css\n.card {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n```\n\nსვეტური flex კონტეინერი `gap`-ით ბარათის შინაარსის დაშორების ყველაზე სუფთა გზაა — margin-ებთან ბრძოლის გარეშე.\n\n### სამუშაო რჩევა\n\nპროფესიონალები კომპონენტებს **გარედან შიგნით** აწყობენ: ჯერ კონტეინერი (ზომა, padding, ჩარჩო, მომრგვალება), მერე განლაგება (flex), მერე დეტალები (ტექსტი, ფერები).",
+    "es": "## Juntarlo todo\n\nEs hora de construir un componente real, del tipo que encontrarías en cualquier página de un producto SaaS. Combinarás lo que has aprendido:\n\n- **variables CSS** para el color de la marca\n- el **modelo de caja** para espaciados y bordes\n- **`border-radius`** para las esquinas redondeadas\n- **Flexbox** para apilar el contenido con espacios uniformes\n- **tipografía** para que el precio destaque\n\n### Esquinas redondeadas\n\n```css\n.card {\n  border-radius: 16px;\n}\n```\n\n`border-radius` redondea las esquinas. Entre `8px` y `16px` se ve moderno; `999px` convierte un elemento bajo en una \"píldora\"; `50%` convierte un cuadrado en un círculo.\n\n### Apilar con Flexbox\n\n```css\n.card {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n```\n\nUn contenedor flex en columna con `gap` es la forma más limpia de espaciar el contenido de una tarjeta, sin pelearte con los márgenes.\n\n### Consejo de flujo de trabajo\n\nLos profesionales construyen los componentes **de fuera hacia dentro**: primero el contenedor (tamaño, padding, borde, radio), luego la disposición (flex) y después los detalles (tipografía, colores).",
+    "ru": "## Собираем всё вместе\n\nПора сделать настоящий компонент — такой встречается на лендинге любого SaaS-продукта. Ты объединишь всё изученное:\n\n- **CSS-переменные** для фирменного цвета\n- **блочную модель** для отступов и рамок\n- **`border-radius`** для скруглённых углов\n- **Flexbox**, чтобы выстроить содержимое столбиком с ровными промежутками\n- **типографику**, чтобы выделить цену\n\n### Скруглённые углы\n\n```css\n.card {\n  border-radius: 16px;\n}\n```\n\n`border-radius` скругляет углы. `8px`–`16px` выглядит современно; `999px` превращает невысокий элемент в «таблетку»; `50%` превращает квадрат в круг.\n\n### Столбик на Flexbox\n\n```css\n.card {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n```\n\nFlex-контейнер в столбик с `gap` — самый чистый способ расставить содержимое карточки, без борьбы с margin.\n\n### Совет по рабочему процессу\n\nПрофессионалы строят компоненты **снаружи внутрь**: сначала контейнер (размер, padding, рамка, скругление), потом раскладка (flex), потом детали (шрифты, цвета)."
   },
   "exercise": {
     "language": "css",
     "instructions": {
       "en": "Style `.card`: `max-width: 320px`, `padding: 24px`, a `2px solid` border in `var(--brand)`, `border-radius: 16px`, and `display: flex` with `flex-direction: column` and `gap: 12px`. Make `.price` `font-size: 40px` and `font-weight: 700`.",
-      "ka": "გააფორმე `.card`: `max-width: 320px`, `padding: 24px`, `2px solid` ჩარჩო `var(--brand)` ფერით, `border-radius: 16px`, და `display: flex` `flex-direction: column`-ით და `gap: 12px`-ით. `.price`-ს მიეცი `font-size: 40px` და `font-weight: 700`."
+      "ka": "გააფორმე `.card`: `max-width: 320px`, `padding: 24px`, `2px solid` ჩარჩო `var(--brand)` ფერით, `border-radius: 16px`, და `display: flex` `flex-direction: column`-ით და `gap: 12px`-ით. `.price`-ს მიეცი `font-size: 40px` და `font-weight: 700`.",
+      "es": "Da estilo a `.card`: `max-width: 320px`, `padding: 24px`, un borde `2px solid` en `var(--brand)`, `border-radius: 16px`, y `display: flex` con `flex-direction: column` y `gap: 12px`. Pon `.price` en `font-size: 40px` y `font-weight: 700`.",
+      "ru": "Оформи `.card`: `max-width: 320px`, `padding: 24px`, рамка `2px solid` цвета `var(--brand)`, `border-radius: 16px`, а также `display: flex` с `flex-direction: column` и `gap: 12px`. Для `.price` задай `font-size: 40px` и `font-weight: 700`."
     },
     "html": "<div class=\"card\">\n  <h3 class=\"plan\">Pro</h3>\n  <p class=\"price\">$9</p>\n  <ul>\n    <li>Unlimited lessons</li>\n    <li>Streak freeze</li>\n    <li>Certificate of completion</li>\n  </ul>\n  <a class=\"button\" href=\"#\">Start free trial</a>\n</div>\n",
     "starterCode": ":root {\n  --brand: #6c5ce7;\n}\n\n.card {\n\n}\n\n.price {\n\n}\n\n.button {\n  padding: 12px;\n  text-align: center;\n  color: white;\n  background-color: var(--brand);\n}\n",
@@ -28,7 +34,9 @@
         "value": "320px",
         "message": {
           "en": "Give `.card` `max-width: 320px`.",
-          "ka": "`.card`-ს მიეცი `max-width: 320px`."
+          "ka": "`.card`-ს მიეცი `max-width: 320px`.",
+          "es": "Dale a `.card` `max-width: 320px`.",
+          "ru": "Дай `.card` `max-width: 320px`."
         }
       },
       {
@@ -38,7 +46,9 @@
         "value": "24px",
         "message": {
           "en": "Give `.card` `padding: 24px`.",
-          "ka": "`.card`-ს მიეცი `padding: 24px`."
+          "ka": "`.card`-ს მიეცი `padding: 24px`.",
+          "es": "Dale a `.card` `padding: 24px`.",
+          "ru": "Дай `.card` `padding: 24px`."
         }
       },
       {
@@ -48,7 +58,9 @@
         "value": "rgb(108, 92, 231)",
         "message": {
           "en": "Give `.card` a `2px solid var(--brand)` border.",
-          "ka": "`.card`-ს მიეცი `2px solid var(--brand)` ჩარჩო."
+          "ka": "`.card`-ს მიეცი `2px solid var(--brand)` ჩარჩო.",
+          "es": "Dale a `.card` un borde `2px solid var(--brand)`.",
+          "ru": "Дай `.card` рамку `2px solid var(--brand)`."
         }
       },
       {
@@ -58,7 +70,9 @@
         "value": "16px",
         "message": {
           "en": "Give `.card` `border-radius: 16px`.",
-          "ka": "`.card`-ს მიეცი `border-radius: 16px`."
+          "ka": "`.card`-ს მიეცი `border-radius: 16px`.",
+          "es": "Dale a `.card` `border-radius: 16px`.",
+          "ru": "Дай `.card` `border-radius: 16px`."
         }
       },
       {
@@ -68,7 +82,9 @@
         "value": "column",
         "message": {
           "en": "Make `.card` a column: `display: flex; flex-direction: column`.",
-          "ka": "`.card` გახადე სვეტი: `display: flex; flex-direction: column`."
+          "ka": "`.card` გახადე სვეტი: `display: flex; flex-direction: column`.",
+          "es": "Convierte `.card` en una columna: `display: flex; flex-direction: column`.",
+          "ru": "Сделай `.card` столбиком: `display: flex; flex-direction: column`."
         }
       },
       {
@@ -78,7 +94,9 @@
         "value": "12px",
         "message": {
           "en": "Give `.card` `gap: 12px`.",
-          "ka": "`.card`-ს მიეცი `gap: 12px`."
+          "ka": "`.card`-ს მიეცი `gap: 12px`.",
+          "es": "Dale a `.card` `gap: 12px`.",
+          "ru": "Дай `.card` `gap: 12px`."
         }
       },
       {
@@ -88,7 +106,9 @@
         "value": "40px",
         "message": {
           "en": "Give `.price` `font-size: 40px`.",
-          "ka": "`.price`-ს მიეცი `font-size: 40px`."
+          "ka": "`.price`-ს მიეცი `font-size: 40px`.",
+          "es": "Dale a `.price` `font-size: 40px`.",
+          "ru": "Дай `.price` `font-size: 40px`."
         }
       },
       {
@@ -98,7 +118,9 @@
         "value": "700",
         "message": {
           "en": "Give `.price` `font-weight: 700`.",
-          "ka": "`.price`-ს მიეცი `font-weight: 700`."
+          "ka": "`.price`-ს მიეცი `font-weight: 700`.",
+          "es": "Dale a `.price` `font-weight: 700`.",
+          "ru": "Дай `.price` `font-weight: 700`."
         }
       }
     ]

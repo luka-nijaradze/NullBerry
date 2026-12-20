@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Locale } from "@/i18n/locales";
 
 /**
  * The shape of a lesson JSON file. Zod checks the data when it's loaded, so a typo in a
@@ -10,12 +11,19 @@ export const SECTIONS = ["html", "css", "js"] as const;
 export const SectionSchema = z.enum(SECTIONS);
 export type Section = z.infer<typeof SectionSchema>;
 
-/** Text in every supported language. Both are required, so no lesson can be half-translated. */
+/** Text in every supported language. All are required, so no lesson can be half-translated. */
 export const LocalizedTextSchema = z.object({
   en: z.string().trim().min(1),
+  es: z.string().trim().min(1),
+  ru: z.string().trim().min(1),
   ka: z.string().trim().min(1),
 });
 export type LocalizedText = z.infer<typeof LocalizedTextSchema>;
+
+/** Picks the right language out of localized text. */
+export function localize(text: LocalizedText, locale: Locale): string {
+  return text[locale];
+}
 
 const selector = z.string().trim().min(1);
 /** Shown to the learner when this check fails, e.g. "The h1 should be red." */

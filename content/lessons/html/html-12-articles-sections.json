@@ -5,17 +5,23 @@
   "xp": 20,
   "title": {
     "en": "Articles, sections and asides",
-    "ka": "article, section და aside"
+    "ka": "article, section და aside",
+    "es": "Artículos, secciones y contenido lateral",
+    "ru": "Статьи, разделы и боковые блоки"
   },
   "body": {
     "en": "## Structuring the main content\n\nInside `<main>`, three more tags help you organize content:\n\n- `<article>` — a **self-contained** piece that would make sense on its own: a blog post, a product card, a news story, a comment.\n- `<section>` — a **themed group** of content inside a page or article, usually with its own heading.\n- `<aside>` — content that's **related but secondary**: a sidebar, tips, \"related posts\".\n\n```html\n<main>\n  <article>\n    <h2>Why streaks work</h2>\n    <section>\n      <h3>The science</h3>\n      <p>Small daily habits...</p>\n    </section>\n    <section>\n      <h3>How to start</h3>\n      <p>Pick a time of day...</p>\n    </section>\n  </article>\n\n  <aside>\n    <h3>Related</h3>\n    <p>How to stay motivated</p>\n  </aside>\n</main>\n```\n\n### A simple test\n\n- Could you send it to a friend as-is and it still makes sense? → `<article>`\n- Is it a chapter of something bigger, with a heading? → `<section>`\n- Could you remove it and the main content still works? → `<aside>`\n- None of these — just need a box for styling? → `<div>` (next lesson)",
-    "ka": "## მთავარი შინაარსის სტრუქტურა\n\n`<main>`-ის შიგნით კიდევ სამი თეგი გეხმარება შინაარსის ორგანიზებაში:\n\n- `<article>` — **დამოუკიდებელი** ნაწილი, რომელსაც ცალკეც ექნებოდა აზრი: ბლოგის პოსტი, პროდუქტის ბარათი, სიახლე, კომენტარი.\n- `<section>` — შინაარსის **თემატური ჯგუფი** გვერდის ან სტატიის შიგნით, ჩვეულებრივ საკუთარი სათაურით.\n- `<aside>` — **დაკავშირებული, მაგრამ მეორეხარისხოვანი** შინაარსი: გვერდითი პანელი, რჩევები, „მსგავსი პოსტები“.\n\n```html\n<main>\n  <article>\n    <h2>რატომ მუშაობს სერიები</h2>\n    <section>\n      <h3>მეცნიერება</h3>\n      <p>პატარა ყოველდღიური ჩვევები...</p>\n    </section>\n    <section>\n      <h3>როგორ დავიწყოთ</h3>\n      <p>აირჩიე დღის დრო...</p>\n    </section>\n  </article>\n\n  <aside>\n    <h3>მსგავსი</h3>\n    <p>როგორ შევინარჩუნოთ მოტივაცია</p>\n  </aside>\n</main>\n```\n\n### მარტივი ტესტი\n\n- შეგიძლია მეგობარს ისე გაუგზავნო და მაინც გასაგები იქნება? → `<article>`\n- უფრო დიდი რაღაცის თავია, სათაურით? → `<section>`\n- თუ ამოიღებ, მთავარი შინაარსი მაინც იმუშავებს? → `<aside>`\n- არცერთი — უბრალოდ ყუთი გჭირდება სტილისთვის? → `<div>` (შემდეგი გაკვეთილი)"
+    "ka": "## მთავარი შინაარსის სტრუქტურა\n\n`<main>`-ის შიგნით კიდევ სამი თეგი გეხმარება შინაარსის ორგანიზებაში:\n\n- `<article>` — **დამოუკიდებელი** ნაწილი, რომელსაც ცალკეც ექნებოდა აზრი: ბლოგის პოსტი, პროდუქტის ბარათი, სიახლე, კომენტარი.\n- `<section>` — შინაარსის **თემატური ჯგუფი** გვერდის ან სტატიის შიგნით, ჩვეულებრივ საკუთარი სათაურით.\n- `<aside>` — **დაკავშირებული, მაგრამ მეორეხარისხოვანი** შინაარსი: გვერდითი პანელი, რჩევები, „მსგავსი პოსტები“.\n\n```html\n<main>\n  <article>\n    <h2>რატომ მუშაობს სერიები</h2>\n    <section>\n      <h3>მეცნიერება</h3>\n      <p>პატარა ყოველდღიური ჩვევები...</p>\n    </section>\n    <section>\n      <h3>როგორ დავიწყოთ</h3>\n      <p>აირჩიე დღის დრო...</p>\n    </section>\n  </article>\n\n  <aside>\n    <h3>მსგავსი</h3>\n    <p>როგორ შევინარჩუნოთ მოტივაცია</p>\n  </aside>\n</main>\n```\n\n### მარტივი ტესტი\n\n- შეგიძლია მეგობარს ისე გაუგზავნო და მაინც გასაგები იქნება? → `<article>`\n- უფრო დიდი რაღაცის თავია, სათაურით? → `<section>`\n- თუ ამოიღებ, მთავარი შინაარსი მაინც იმუშავებს? → `<aside>`\n- არცერთი — უბრალოდ ყუთი გჭირდება სტილისთვის? → `<div>` (შემდეგი გაკვეთილი)",
+    "es": "## Organizar el contenido principal\n\nDentro de `<main>`, tres etiquetas más te ayudan a organizar el contenido:\n\n- `<article>` — una pieza **independiente** que tendría sentido por sí sola: una entrada de blog, una tarjeta de producto, una noticia, un comentario.\n- `<section>` — un **grupo temático** de contenido dentro de una página o artículo, normalmente con su propio encabezado.\n- `<aside>` — contenido **relacionado pero secundario**: una barra lateral, consejos, \"artículos relacionados\".\n\n```html\n<main>\n  <article>\n    <h2>Por qué funcionan las rachas</h2>\n    <section>\n      <h3>La ciencia</h3>\n      <p>Pequeños hábitos diarios...</p>\n    </section>\n    <section>\n      <h3>Cómo empezar</h3>\n      <p>Elige un momento del día...</p>\n    </section>\n  </article>\n\n  <aside>\n    <h3>Relacionado</h3>\n    <p>Cómo mantener la motivación</p>\n  </aside>\n</main>\n```\n\n### Una prueba sencilla\n\n- ¿Podrías enviárselo tal cual a un amigo y seguiría teniendo sentido? → `<article>`\n- ¿Es un capítulo de algo más grande, con encabezado? → `<section>`\n- ¿Podrías quitarlo y el contenido principal seguiría funcionando? → `<aside>`\n- Nada de lo anterior, ¿solo necesitas una caja para darle estilo? → `<div>` (próxima lección)",
+    "ru": "## Структурируем основное содержимое\n\nВнутри `<main>` упорядочить содержимое помогают ещё три тега:\n\n- `<article>` — **самостоятельный** фрагмент, который имеет смысл сам по себе: запись в блоге, карточка товара, новость, комментарий.\n- `<section>` — **тематическая группа** содержимого внутри страницы или статьи, обычно со своим заголовком.\n- `<aside>` — **связанное, но второстепенное** содержимое: боковая панель, советы, «похожие записи».\n\n```html\n<main>\n  <article>\n    <h2>Почему серии работают</h2>\n    <section>\n      <h3>Наука</h3>\n      <p>Маленькие ежедневные привычки...</p>\n    </section>\n    <section>\n      <h3>С чего начать</h3>\n      <p>Выбери время дня...</p>\n    </section>\n  </article>\n\n  <aside>\n    <h3>Похожее</h3>\n    <p>Как не терять мотивацию</p>\n  </aside>\n</main>\n```\n\n### Простой тест\n\n- Можно отправить это другу как есть, и всё будет понятно? → `<article>`\n- Это глава чего-то большего, с заголовком? → `<section>`\n- Если убрать это, основное содержимое всё равно работает? → `<aside>`\n- Ничего из этого, просто нужна коробка для стилей? → `<div>` (следующий урок)"
   },
   "exercise": {
     "language": "html",
     "instructions": {
       "en": "Inside `<main>`, add an `<article>` with an `<h2>` and **two** `<section>`s (each with an `<h3>`). After the article, add an `<aside>`.",
-      "ka": "`<main>`-ში დაამატე `<article>` `<h2>`-ით და **ორი** `<section>`-ით (თითოეულში `<h3>`). სტატიის შემდეგ დაამატე `<aside>`."
+      "ka": "`<main>`-ში დაამატე `<article>` `<h2>`-ით და **ორი** `<section>`-ით (თითოეულში `<h3>`). სტატიის შემდეგ დაამატე `<aside>`.",
+      "es": "Dentro de `<main>`, añade un `<article>` con un `<h2>` y **dos** `<section>` (cada una con un `<h3>`). Después del artículo, añade un `<aside>`.",
+      "ru": "Внутри `<main>` добавь `<article>` с `<h2>` и **двумя** `<section>` (в каждой по `<h3>`). После статьи добавь `<aside>`."
     },
     "starterCode": "<main>\n  <!-- article with h2 and two sections -->\n\n  <!-- aside -->\n</main>\n",
     "solution": "<main>\n  <article>\n    <h2>Why streaks work</h2>\n    <section>\n      <h3>The science</h3>\n      <p>Small daily habits add up.</p>\n    </section>\n    <section>\n      <h3>How to start</h3>\n      <p>Pick a fixed time of day.</p>\n    </section>\n  </article>\n\n  <aside>\n    <h3>Related</h3>\n    <p>How to stay motivated</p>\n  </aside>\n</main>\n",
@@ -25,7 +31,9 @@
         "selector": "main article h2",
         "message": {
           "en": "Add an `<article>` with an `<h2>` inside `<main>`.",
-          "ka": "`<main>`-ში დაამატე `<article>` `<h2>`-ით."
+          "ka": "`<main>`-ში დაამატე `<article>` `<h2>`-ით.",
+          "es": "Añade un `<article>` con un `<h2>` dentro de `<main>`.",
+          "ru": "Добавь `<article>` с `<h2>` внутрь `<main>`."
         }
       },
       {
@@ -34,7 +42,9 @@
         "count": 2,
         "message": {
           "en": "The article needs exactly 2 `<section>`s.",
-          "ka": "სტატიას სჭირდება ზუსტად 2 `<section>`."
+          "ka": "სტატიას სჭირდება ზუსტად 2 `<section>`.",
+          "es": "El artículo necesita exactamente 2 `<section>`.",
+          "ru": "В статье должно быть ровно 2 `<section>`."
         }
       },
       {
@@ -43,7 +53,9 @@
         "count": 2,
         "message": {
           "en": "Give each section an `<h3>` heading.",
-          "ka": "თითოეულ სექციას მიეცი `<h3>` სათაური."
+          "ka": "თითოეულ სექციას მიეცი `<h3>` სათაური.",
+          "es": "Dale a cada sección un encabezado `<h3>`.",
+          "ru": "Дай каждому разделу заголовок `<h3>`."
         }
       },
       {
@@ -51,7 +63,9 @@
         "selector": "main aside",
         "message": {
           "en": "Add an `<aside>` inside `<main>`.",
-          "ka": "`<main>`-ში დაამატე `<aside>`."
+          "ka": "`<main>`-ში დაამატე `<aside>`.",
+          "es": "Añade un `<aside>` dentro de `<main>`.",
+          "ru": "Добавь `<aside>` внутрь `<main>`."
         }
       }
     ]
