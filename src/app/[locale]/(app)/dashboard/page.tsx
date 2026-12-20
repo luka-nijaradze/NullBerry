@@ -85,7 +85,7 @@ async function DashboardContent({ params }: Pick<PageProps<"/[locale]/dashboard"
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
       {/* Sidebar: on top on phones, on the right on wide screens */}
-      <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:order-last">
+      <aside className="flex flex-col gap-4 lg:order-last">
         {/* Mini profile */}
         <Card className="flex flex-col gap-4">
           <div className="flex items-center gap-4">

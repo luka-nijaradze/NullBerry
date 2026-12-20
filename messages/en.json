@@ -83,7 +83,8 @@
       "checking": "Let me see…",
       "passed": "Nailed it! 🎉",
       "failed": "So close! Look at the red checks.",
-      "error": "Hmm, something got stuck. Try again?"
+      "error": "Hmm, something got stuck. Try again?",
+      "paste": "Type it yourself, your fingers will remember! ✍️"
     }
   },
   "Lesson": {
@@ -105,7 +106,8 @@
     "xpProgress": "{xp} / {total} XP",
     "xpToNext": "XP to level {level}",
     "goal": "Daily goal: {earned} / {goal} XP",
-    "levelUpShort": "Level up!"
+    "levelUpShort": "Level up!",
+    "pasteBlocked": "Pasting code from outside the editor is turned off. Type it yourself: that's how it sticks!"
   },
   "Checker": {
     "check": "Check answer",

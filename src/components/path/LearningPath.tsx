@@ -84,7 +84,11 @@ export function LearningPath({ units, outfit }: LearningPathProps) {
               {lessons.map((lesson, index) => (
                 <li
                   key={lesson.id}
-                  className="relative flex justify-center"
+                  className={cn(
+                    "relative flex justify-center focus-within:z-30 hover:z-30",
+                    // Room for the floating "Start" bubble, so it doesn't sit on the lesson above.
+                    lesson.state === "current" && "mt-8",
+                  )}
                   style={{ transform: `translateX(${WAVE[index % WAVE.length]}px)` }}
                 >
                   <PathNode
@@ -92,6 +96,7 @@ export function LearningPath({ units, outfit }: LearningPathProps) {
                     section={section}
                     // Nully sits on the inner side of the curve, so it stays on screen.
                     mascotSide={WAVE[index % WAVE.length] > 0 ? "left" : "right"}
+                    tooltipSide={WAVE[index % WAVE.length] > 0 ? "left" : "right"}
                     outfit={outfit}
                     labels={{
                       start: t("start"),
@@ -133,12 +138,15 @@ function PathNode({
   lesson,
   section,
   mascotSide,
+  tooltipSide,
   outfit,
   labels,
 }: {
   lesson: PathUnit["lessons"][number];
   section: Section;
   mascotSide: "left" | "right";
+  /** Which side the name tooltip opens on (toward the middle of the path). */
+  tooltipSide: "left" | "right";
   outfit: LearningPathProps["outfit"];
   labels: { start: string; name: string };
 }) {
@@ -146,14 +154,14 @@ function PathNode({
   const { state } = lesson;
 
   const bubble = cn(
-    "relative flex items-center justify-center rounded-full text-2xl font-black",
+    "relative flex items-center justify-center rounded-full pb-1.5 text-2xl font-black",
     "transition duration-150 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
     state === "current" ? "h-24 w-24 text-3xl" : "h-20 w-20",
     state === "locked"
-      ? "bg-[#e6e0ef] text-ink/40 shadow-[0_7px_0_#cfc6de]"
+      ? "bg-[#e6e0ef] text-ink/40 shadow-[inset_0_-7px_0_#cfc6de]"
       : cn(
           style.node,
-          "hover:-translate-y-1 hover:scale-105 active:translate-y-[7px] active:shadow-none",
+          "hover:-translate-y-1 hover:scale-105 active:translate-y-0.5 active:shadow-none",
           "focus-visible:outline-css focus-visible:outline-3 focus-visible:outline-offset-4",
         ),
     state === "done" && "opacity-90",
@@ -168,12 +176,14 @@ function PathNode({
       lesson.order
     );
 
-  // A tooltip with the lesson's name, shown on hover or keyboard focus.
+  // A tooltip with the lesson's name, shown on hover or keyboard focus. It opens beside the
+  // bubble (not below it, where the next lesson is).
   const tooltip = (
     <span
       role="tooltip"
       className={cn(
-        "bg-ink pointer-events-none absolute top-full left-1/2 z-20 mt-3 w-max max-w-52 -translate-x-1/2 rounded-xl px-3 py-1.5 text-center text-sm font-bold text-white",
+        "bg-ink pointer-events-none absolute top-1/2 z-20 w-max max-w-40 -translate-y-1/2 rounded-xl px-3 py-1.5 text-center text-sm font-bold text-white",
+        tooltipSide === "left" ? "right-full mr-3" : "left-full ml-3",
         "opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100",
       )}
     >

@@ -14,6 +14,7 @@ import {
 } from "@/lib/cosmetics/catalog";
 import { getAdjacentLessons, getLesson } from "@/lib/content";
 import {
+  addDays,
   applyLessonCompletion,
   levelFromXp,
   NO_COINS,
@@ -68,32 +69,49 @@ export async function completeLesson(
   if (!isAdminConfigured()) return { status: "notSaved" };
 
   const db = createAdminClient();
+  const { previous } = getAdjacentLessons(lesson.id);
+  // "Today" depends on the profile's timezone, so fetch the activity of every date that is
+  // "today" somewhere on Earth and pick the right one below. That lets every read go at once.
+  const utcToday = localToday("UTC");
 
-  const { data: profile, error: profileError } = await db
-    .from("profiles")
-    .select(
-      "total_xp, current_streak, longest_streak, last_active_date, daily_goal_xp, timezone, coins",
-    )
-    .eq("id", user.id)
-    .single();
-  if (profileError || !profile) return { status: "error" };
-
-  const today = localToday(profile.timezone);
-
-  const [{ data: existing }, { data: activity }] = await Promise.all([
+  const [
+    { data: profile, error: profileError },
+    { data: existing },
+    { data: previousDone },
+    { data: recentActivity },
+  ] = await Promise.all([
+    db
+      .from("profiles")
+      .select(
+        "total_xp, current_streak, longest_streak, last_active_date, daily_goal_xp, timezone, coins",
+      )
+      .eq("id", user.id)
+      .single(),
     db
       .from("lesson_completions")
       .select("id")
       .eq("user_id", user.id)
       .eq("lesson_id", lesson.id)
       .maybeSingle(),
+    // Lessons unlock in order: the one before this must be done first (same rule as the path).
+    previous
+      ? db
+          .from("lesson_completions")
+          .select("id")
+          .eq("user_id", user.id)
+          .eq("lesson_id", previous.id)
+          .maybeSingle()
+      : Promise.resolve({ data: { id: "first-lesson" } }),
     db
       .from("daily_activity")
-      .select("xp_earned")
+      .select("activity_date, xp_earned")
       .eq("user_id", user.id)
-      .eq("activity_date", today)
-      .maybeSingle(),
+      .in("activity_date", [addDays(utcToday, -1), utcToday, addDays(utcToday, 1)]),
   ]);
+  if (profileError || !profile) return { status: "error" };
+
+  const today = localToday(profile.timezone);
+  const activity = (recentActivity ?? []).find((row) => row.activity_date === today);
 
   const streakBefore: StreakState = {
     currentStreak: profile.current_streak,
@@ -126,18 +144,7 @@ export async function completeLesson(
   } as const satisfies CompleteLessonResult;
 
   if (existing) return alreadyDone;
-
-  // Lessons unlock in order: the one before this must be done first (same rule as the path).
-  const { previous } = getAdjacentLessons(lesson.id);
-  if (previous) {
-    const { data: previousDone } = await db
-      .from("lesson_completions")
-      .select("id")
-      .eq("user_id", user.id)
-      .eq("lesson_id", previous.id)
-      .maybeSingle();
-    if (!previousDone) return { status: "error" };
-  }
+  if (!previousDone) return { status: "error" };
 
   // The unique (user_id, lesson_id) constraint is the real guard against double XP:
   // if two requests race (double click), only one insert can succeed.
@@ -151,7 +158,10 @@ export async function completeLesson(
     return insertError.code === "23505" ? alreadyDone : { status: "error" };
   }
 
-  const [{ error: updateError }, { error: activityError }] = await Promise.all([
+  // XP, streak, today's activity and coins are saved together (one round trip).
+  // Coins are added in the database (never read-then-write here), so a purchase in another tab
+  // can't be undone by this. If that fails, the lesson still counts: we just report no coins.
+  const [{ error: updateError }, { error: activityError }, coinResult] = await Promise.all([
     db
       .from("profiles")
       .update({
@@ -167,23 +177,20 @@ export async function completeLesson(
         { user_id: user.id, activity_date: today, xp_earned: result.xpToday },
         { onConflict: "user_id,activity_date" },
       ),
+    result.coins.total > 0
+      ? db.rpc("award_coins", { p_user: user.id, p_amount: result.coins.total })
+      : null,
   ]);
   if (updateError || activityError) return { status: "error" };
 
-  // Coins are added in the database (never read-then-write here), so a purchase in another tab
-  // can't be undone by this. If it fails, the lesson still counts: we just report no coins.
   let coins = result.coins;
   let coinBalance = profile.coins;
-  if (coins.total > 0) {
-    const { data: balance, error: coinError } = await db.rpc("award_coins", {
-      p_user: user.id,
-      p_amount: coins.total,
-    });
-    if (coinError || typeof balance !== "number") {
-      console.error("award_coins failed", coinError);
+  if (coinResult) {
+    if (coinResult.error || typeof coinResult.data !== "number") {
+      console.error("award_coins failed", coinResult.error);
       coins = NO_COINS;
     } else {
-      coinBalance = balance;
+      coinBalance = coinResult.data;
     }
   }
 

@@ -12,6 +12,7 @@ const moods: Record<Reaction, MascotMood> = {
   passed: "excited",
   failed: "worried",
   error: "worried",
+  paste: "happy",
 };
 
 /** Nully, dressed in the learner's outfit, cheering them on next to the task. */
@@ -49,7 +50,9 @@ export function LessonBuddy({ outfit }: { outfit: Pick<Loadout, "hat" | "eyewear
             ? "border-leaf bg-leaf-light before:border-leaf before:bg-leaf-light"
             : reaction === "failed" || reaction === "error"
               ? "border-berry bg-berry-light before:border-berry before:bg-berry-light"
-              : "border-line bg-cream before:border-line before:bg-cream",
+              : reaction === "paste"
+                ? "border-sun-400 bg-sun-100 before:border-sun-400 before:bg-sun-100"
+                : "border-line bg-cream before:border-line before:bg-cream",
         )}
       >
         {t(reaction)}

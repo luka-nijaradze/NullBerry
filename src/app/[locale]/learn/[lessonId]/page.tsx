@@ -6,6 +6,7 @@ import { LessonBuddy } from "@/components/lesson/LessonBuddy";
 import { LessonMarkdown } from "@/components/lesson/LessonMarkdown";
 import { LessonSessionProvider, type LessonStats } from "@/components/lesson/LessonSession";
 import { LessonStatsBar } from "@/components/lesson/LessonStatsBar";
+import { NoCopy } from "@/components/lesson/NoCopy";
 import { LessonWorkspace } from "@/components/lesson/LessonWorkspace";
 import { Badge, buttonStyles } from "@/components/ui";
 import { isLocale } from "@/i18n/locales";
@@ -95,15 +96,18 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
 
       {/* Explanation (left) and workspace (right). Stacked on phones. */}
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <article className="border-line flex flex-col gap-4 rounded-3xl border-2 bg-white p-6 shadow-[0_6px_0_var(--color-line)]">
-          <LessonMarkdown>{localize(lesson.body, locale)}</LessonMarkdown>
-          {progress && <LessonBuddy outfit={progress.loadout} />}
-          <div className="border-sun-400 bg-sun-100 rounded-2xl border-2 p-4">
-            <h2 className="text-sun-600 mb-1 text-sm font-black tracking-wide uppercase">
-              🎯 {t("task")}
-            </h2>
-            <LessonMarkdown>{localize(exercise.instructions, locale)}</LessonMarkdown>
-          </div>
+        {/* The explanation can't be copied: learners type the code themselves. */}
+        <article className="border-line rounded-3xl border-2 bg-white p-6 shadow-[0_6px_0_var(--color-line)]">
+          <NoCopy className="flex flex-col gap-4">
+            <LessonMarkdown>{localize(lesson.body, locale)}</LessonMarkdown>
+            {progress && <LessonBuddy outfit={progress.loadout} />}
+            <div className="border-sun-400 bg-sun-100 rounded-2xl border-2 p-4">
+              <h2 className="text-sun-600 mb-1 text-sm font-black tracking-wide uppercase">
+                🎯 {t("task")}
+              </h2>
+              <LessonMarkdown>{localize(exercise.instructions, locale)}</LessonMarkdown>
+            </div>
+          </NoCopy>
         </article>
 
         {/* `key` resets the editor state when moving to another lesson. */}

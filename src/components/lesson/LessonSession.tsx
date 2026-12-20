@@ -16,7 +16,7 @@ export type LessonStats = {
 };
 
 /** How Nully reacts to what's happening in the editor. */
-export type Reaction = "idle" | "checking" | "passed" | "failed" | "error";
+export type Reaction = "idle" | "checking" | "passed" | "failed" | "error" | "paste";
 
 /** The last reward, for the "+10 XP" / "+5 🪙" pops. `id` changes on every gain to replay them. */
 export type Gain = { xp: number; coins: number; leveledUp: boolean; id: number };

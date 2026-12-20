@@ -83,7 +83,8 @@
       "checking": "A ver…",
       "passed": "¡Lo clavaste! 🎉",
       "failed": "¡Casi! Mira las comprobaciones en rojo.",
-      "error": "Mmm, algo se atascó. ¿Lo intentas otra vez?"
+      "error": "Mmm, algo se atascó. ¿Lo intentas otra vez?",
+      "paste": "¡Escríbelo tú, tus dedos lo recordarán! ✍️"
     }
   },
   "Lesson": {
@@ -105,7 +106,8 @@
     "xpProgress": "{xp} / {total} XP",
     "xpToNext": "XP para el nivel {level}",
     "goal": "Meta diaria: {earned} / {goal} XP",
-    "levelUpShort": "¡Subes de nivel!"
+    "levelUpShort": "¡Subes de nivel!",
+    "pasteBlocked": "Pegar código de fuera del editor está desactivado. Escríbelo tú: ¡así se te queda!"
   },
   "Checker": {
     "check": "Comprobar respuesta",

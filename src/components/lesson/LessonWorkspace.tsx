@@ -35,6 +35,8 @@ export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: Lesson
   const [outcome, setOutcome] = useState<CheckOutcome | null>(null);
   /** What the server saved for a passed answer ("saving" while the request runs). */
   const [saved, setSaved] = useState<CompleteLessonResult | "saving" | null>(null);
+  /** True right after a paste from outside the editor was refused (until the next edit). */
+  const [pasteBlocked, setPasteBlocked] = useState(false);
   const isChecking = checkRun !== null && outcome === null;
   const isJs = exercise.language === "js";
   // Stats bar + Nully (null when the page couldn't load the learner's progress).
@@ -50,6 +52,7 @@ export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: Lesson
   function handleCodeChange(value: string) {
     setCode(value);
     setCheckRun(null); // back to the live preview; the last feedback stays visible
+    setPasteBlocked(false);
     setReaction?.("idle");
   }
 
@@ -59,6 +62,11 @@ export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: Lesson
     setReaction?.("checking");
     setCheckRun({ runId: crypto.randomUUID(), checks: exercise.checks });
   }
+
+  const handleBlockedPaste = useCallback(() => {
+    setPasteBlocked(true);
+    setReaction?.("paste");
+  }, [setReaction]);
 
   /** Shows the result and plays a matching sound (a happy chime or a friendly "bonk"). */
   const showOutcome = useCallback(
@@ -120,7 +128,16 @@ export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: Lesson
           value={code}
           onChange={handleCodeChange}
           label={t("editorLabel")}
+          onBlockedPaste={handleBlockedPaste}
         />
+        {pasteBlocked && (
+          <p
+            role="status"
+            className="animate-pop border-sun-400 bg-sun-100 border-t-2 px-4 py-2 text-sm font-bold"
+          >
+            ✍️ {t("pasteBlocked")}
+          </p>
+        )}
       </Panel>
 
       <Button variant="success" size="lg" onClick={handleCheck} disabled={isChecking}>

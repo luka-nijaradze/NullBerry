@@ -234,7 +234,7 @@ function PathPreview({
   goal: string;
   mascotLabel: string;
 }) {
-  const node = "flex h-16 w-16 items-center justify-center rounded-full text-2xl font-black";
+  const node = "flex h-16 w-16 items-center justify-center rounded-full pb-1 text-2xl font-black";
   return (
     <div className="relative mx-auto flex w-full max-w-sm flex-col items-center">
       <div
@@ -253,7 +253,10 @@ function PathPreview({
           <span className={cn(node, sectionStyles.css.node, "relative h-20 w-20")}>3</span>
         </span>
         <span
-          className={cn(node, "text-ink/40 translate-x-2 bg-[#e6e0ef] shadow-[0_7px_0_#cfc6de]")}
+          className={cn(
+            node,
+            "text-ink/40 translate-x-2 bg-[#e6e0ef] shadow-[inset_0_-7px_0_#cfc6de]",
+          )}
         >
           🔒
         </span>
