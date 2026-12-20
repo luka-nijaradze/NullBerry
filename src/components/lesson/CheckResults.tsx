@@ -8,6 +8,7 @@ import type { CheckOutcome, CheckResult } from "@/lib/checker/types";
 import { cn } from "@/lib/cn";
 import { localize } from "@/lib/content/schema";
 import { getCosmetic } from "@/lib/cosmetics/catalog";
+import type { CoinReward } from "@/lib/gamification/coins";
 import type { CompleteLessonResult } from "@/lib/progress/actions";
 import { InlineCode } from "./InlineCode";
 
@@ -47,6 +48,9 @@ export function CheckResults({ outcome, xp, saved, nextLessonId }: CheckResultsP
             </Link>
           )}
         </div>
+        {saved && saved !== "saving" && saved.status === "saved" && saved.coins.total > 0 && (
+          <CoinsEarned coins={saved.coins} balance={saved.coinBalance} />
+        )}
         {saved && saved !== "saving" && saved.status === "saved" && saved.leveledUp && (
           <LevelUp level={saved.level} unlocked={saved.unlocked} />
         )}
@@ -115,6 +119,25 @@ function SavedLine({ saved, xp }: { saved?: CompleteLessonResult | "saving" | nu
   }
 }
 
+/** "+15 🪙" with where the coins came from (lesson, daily goal, streak, level-up). */
+function CoinsEarned({ coins, balance }: { coins: CoinReward; balance: number }) {
+  const t = useTranslations("Coins");
+  const parts = (["lesson", "dailyGoal", "streak", "levelUp"] as const).filter((k) => coins[k] > 0);
+  return (
+    <div className="animate-pop mt-4 flex flex-wrap items-center gap-2">
+      <span className="bg-sun-400 rounded-full px-3 py-1 font-black text-white">
+        {t("gain", { coins: coins.total })}
+      </span>
+      {parts.map((part) => (
+        <span key={part} className="rounded-full bg-white px-3 py-1 text-sm font-extrabold">
+          {t(`reasons.${part}`, { coins: coins[part] })}
+        </span>
+      ))}
+      <span className="text-ink-soft text-sm font-bold">{t("total", { coins: balance })}</span>
+    </div>
+  );
+}
+
 /** Shown inside the success box when this lesson pushed the learner to a new level. */
 function LevelUp({ level, unlocked }: { level: number; unlocked: string[] }) {
   const t = useTranslations("Progress");
@@ -129,7 +152,7 @@ function LevelUp({ level, unlocked }: { level: number; unlocked: string[] }) {
           <ul className="mt-2 flex flex-wrap gap-2">
             {items.map((item) => (
               <li key={item.id} className="rounded-full bg-white px-3 py-1 text-sm font-extrabold">
-                🎁 {localize(item.name, locale)}
+                🛍️ {localize(item.name, locale)}
               </li>
             ))}
           </ul>

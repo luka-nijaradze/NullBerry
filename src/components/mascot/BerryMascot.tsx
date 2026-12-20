@@ -1,7 +1,7 @@
 import { getCosmetic, type Loadout } from "@/lib/cosmetics/catalog";
 import { cn } from "@/lib/cn";
 
-export type MascotMood = "happy" | "excited" | "sleepy";
+export type MascotMood = "happy" | "excited" | "sleepy" | "worried";
 
 type BerryMascotProps = {
   mood?: MascotMood;
@@ -29,11 +29,13 @@ const LOOK_RANGE = 3;
  *   happy   → default
  *   excited → lesson passed / level up
  *   sleepy  → streak is 0 (faded, eyes closed)
+ *   worried → a check failed (raised brows, wavy mouth, a sweat drop)
  */
 const palettes = {
   happy: { body: "#5b5fd6", shine: "#8e92f0", crown: "#3a3c9e", leaf: "#3fbf6f" },
   excited: { body: "#6366f1", shine: "#a5a8ff", crown: "#3f41b0", leaf: "#34d17a" },
   sleepy: { body: "#9aa3c7", shine: "#c9cfe6", crown: "#6f7799", leaf: "#a9c9b4" },
+  worried: { body: "#5b5fd6", shine: "#8e92f0", crown: "#3a3c9e", leaf: "#3fbf6f" },
 } as const;
 
 const INK = "#2b2340";
@@ -162,6 +164,36 @@ export function BerryMascot({
           {/* z z */}
           <path d="M80 36H88L80 46H88" strokeWidth="2.5" />
           <path d="M92 20H98L92 28H98" strokeWidth="2" />
+        </g>
+      )}
+      {mood === "worried" && (
+        <g>
+          {/* Brows raised in the middle */}
+          <g stroke={face} strokeWidth="2.6" fill="none" strokeLinecap="round">
+            <path d="M31 63L43 58" />
+            <path d="M57 58L69 63" />
+          </g>
+          <g transform={`translate(${dx} ${dy})`}>
+            <circle cx="38" cy="72" r="4.5" fill={face} />
+            <circle cx="62" cy="72" r="4.5" fill={face} />
+            <circle cx="39.5" cy="70.5" r="1.5" fill="#fff" />
+            <circle cx="63.5" cy="70.5" r="1.5" fill="#fff" />
+          </g>
+          {/* Wavy mouth */}
+          <path
+            d="M40 87Q43.3 83.5 46.7 87T53.3 87T60 87"
+            stroke={face}
+            strokeWidth="2.8"
+            fill="none"
+            strokeLinecap="round"
+          />
+          {/* Sweat drop */}
+          <path
+            d="M79 46Q85 55 82 58Q78 61 75.5 57Q74 54 79 46Z"
+            fill="#9fdcff"
+            stroke="#3ba7ff"
+            strokeWidth="1.2"
+          />
         </g>
       )}
       {eyewear && <Eyewear id={eyewear} />}

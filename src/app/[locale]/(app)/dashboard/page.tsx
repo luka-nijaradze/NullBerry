@@ -101,7 +101,10 @@ async function DashboardContent({ params }: Pick<PageProps<"/[locale]/dashboard"
           </div>
           <div className="flex flex-col gap-1.5">
             <div className="flex justify-between text-sm font-extrabold">
-              <span>⭐ {t("level", { level: level.level })}</span>
+              <span>
+                ⭐ {t("level", { level: level.level })}{" "}
+                <span className="text-sun-600 ml-1">🪙 {progress.coins}</span>
+              </span>
               <span className="text-ink-soft">
                 {level.xpIntoLevel} / {level.xpForThisLevel} XP
               </span>

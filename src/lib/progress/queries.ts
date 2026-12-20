@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { getProfile } from "@/lib/auth/session";
-import { resolveLoadout, type Loadout } from "@/lib/cosmetics/catalog";
+import { resolveLoadout, type Loadout, type Owned } from "@/lib/cosmetics/catalog";
 import {
   getDailyGoalProgress,
   getDisplayedStreak,
@@ -18,6 +18,9 @@ export type LearnerProgress = {
   profile: Profile;
   level: LevelProgress;
   loadout: Loadout;
+  /** Cosmetic ids the learner bought (free level-1 items are owned implicitly). */
+  owned: Owned;
+  coins: number;
   streak: number;
   activeToday: boolean;
   dailyGoal: DailyGoalProgress;
@@ -28,13 +31,23 @@ export type LearnerProgress = {
  * Everything the dashboard, wardrobe and lesson pages need about the signed-in learner,
  * read with THEIR session (so Row Level Security applies). Cached per request.
  */
+/** Item ids the learner bought (RLS: only their own). Cached per request, shared with the header. */
+export const getOwnedCosmetics = cache(async (userId: string): Promise<Owned> => {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("cosmetic_purchases")
+    .select("item_id")
+    .eq("user_id", userId);
+  return new Set((data ?? []).map((row) => row.item_id));
+});
+
 export const getLearnerProgress = cache(async (userId: string): Promise<LearnerProgress | null> => {
   const profile = await getProfile(userId);
   if (!profile) return null;
 
   const today = localToday(profile.timezone);
   const supabase = await createClient();
-  const [{ data: completions }, { data: activity }] = await Promise.all([
+  const [{ data: completions }, { data: activity }, owned] = await Promise.all([
     supabase.from("lesson_completions").select("lesson_id").eq("user_id", userId),
     supabase
       .from("daily_activity")
@@ -42,6 +55,7 @@ export const getLearnerProgress = cache(async (userId: string): Promise<LearnerP
       .eq("user_id", userId)
       .eq("activity_date", today)
       .maybeSingle(),
+    getOwnedCosmetics(userId),
   ]);
 
   const streakState = {
@@ -54,7 +68,9 @@ export const getLearnerProgress = cache(async (userId: string): Promise<LearnerP
   return {
     profile,
     level,
-    loadout: resolveLoadout(profile.cosmetics, level.level),
+    loadout: resolveLoadout(profile.cosmetics, level.level, owned),
+    owned,
+    coins: profile.coins,
     streak: getDisplayedStreak(streakState, today),
     activeToday: isActiveToday(streakState, today),
     dailyGoal: getDailyGoalProgress(activity?.xp_earned ?? 0, profile.daily_goal_xp),

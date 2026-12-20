@@ -10,6 +10,7 @@ import { completeLesson, type CompleteLessonResult } from "@/lib/progress/action
 import { playSound } from "@/lib/sound/player";
 import { CheckResults } from "./CheckResults";
 import { CodeEditor } from "./CodeEditor";
+import { useLessonSession } from "./LessonSession";
 import { Preview } from "./Preview";
 
 /** If the preview hasn't answered by then, something is stuck. */
@@ -36,6 +37,10 @@ export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: Lesson
   const [saved, setSaved] = useState<CompleteLessonResult | "saving" | null>(null);
   const isChecking = checkRun !== null && outcome === null;
   const isJs = exercise.language === "js";
+  // Stats bar + Nully (null when the page couldn't load the learner's progress).
+  const session = useLessonSession();
+  const setReaction = session?.setReaction;
+  const applyResult = session?.applyResult;
 
   const consoleText = useMemo(
     () => ({ empty: t("consoleEmpty"), timeout: t("consoleTimeout") }),
@@ -45,11 +50,13 @@ export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: Lesson
   function handleCodeChange(value: string) {
     setCode(value);
     setCheckRun(null); // back to the live preview; the last feedback stays visible
+    setReaction?.("idle");
   }
 
   function handleCheck() {
     setOutcome(null);
     setSaved(null);
+    setReaction?.("checking");
     setCheckRun({ runId: crypto.randomUUID(), checks: exercise.checks });
   }
 
@@ -57,23 +64,28 @@ export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: Lesson
   const showOutcome = useCallback(
     (result: CheckOutcome) => {
       setOutcome(result);
+      setReaction?.(
+        result.status === "passed" ? "passed" : result.status === "failed" ? "failed" : "error",
+      );
       if (result.status !== "passed") {
         playSound("fail");
         return;
       }
       playSound("success");
-      // Ask the server to record the completion. It decides the XP, streak and unlocks.
+      // Ask the server to record the completion. It decides the XP, coins, streak and unlocks,
+      // and refreshes the page (header, "Next lesson" link) once it's saved.
       setSaved("saving");
       completeLesson(lessonId, code)
         .then((progress) => {
           setSaved(progress);
+          applyResult?.(progress);
           if (progress.status === "saved" && progress.leveledUp) {
             setTimeout(() => playSound("levelUp"), 450);
           }
         })
         .catch(() => setSaved({ status: "error" }));
     },
-    [lessonId, code],
+    [lessonId, code, setReaction, applyResult],
   );
 
   const handleCheckerMessage = useCallback(
