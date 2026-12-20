@@ -125,7 +125,7 @@ function CoinsEarned({ coins, balance }: { coins: CoinReward; balance: number })
   const parts = (["lesson", "dailyGoal", "streak", "levelUp"] as const).filter((k) => coins[k] > 0);
   return (
     <div className="animate-pop mt-4 flex flex-wrap items-center gap-2">
-      <span className="bg-sun-400 rounded-full px-3 py-1 font-black text-white">
+      <span className="border-sun-400 bg-sun-100 text-sun-600 rounded-full border-2 px-3 py-0.5 font-black">
         {t("gain", { coins: coins.total })}
       </span>
       {parts.map((part) => (

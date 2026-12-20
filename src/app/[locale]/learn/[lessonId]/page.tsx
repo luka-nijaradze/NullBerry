@@ -94,7 +94,7 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
       </div>
 
       {/* Explanation (left) and workspace (right). Stacked on phones. */}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <article className="border-line flex flex-col gap-4 rounded-3xl border-2 bg-white p-6 shadow-[0_6px_0_var(--color-line)]">
           <LessonMarkdown>{localize(lesson.body, locale)}</LessonMarkdown>
           {progress && <LessonBuddy outfit={progress.loadout} />}

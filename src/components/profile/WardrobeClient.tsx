@@ -111,7 +111,7 @@ export function WardrobeClient({
       badgeClass = "text-ink-soft";
     } else if (affordable) {
       badge = t("buy", { price });
-      badgeClass = "bg-sun-400 text-white";
+      badgeClass = "border-sun-400 bg-sun-100 text-sun-600 border";
     } else {
       badge = t("needMore", { price });
       badgeClass = "bg-ink/10 text-ink-soft";
@@ -157,7 +157,8 @@ export function WardrobeClient({
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-3 lg:sticky lg:top-20 lg:z-10">
+      {/* Only the preview sticks while scrolling; the header keeps showing the coin balance. */}
+      <div className="lg:sticky lg:top-20 lg:z-10">
         <ProfileCard
           displayName={displayName}
           loadout={shop.loadout}
@@ -165,12 +166,12 @@ export function WardrobeClient({
           levelLabel={t("level", { level })}
           className={cn(isPending && "opacity-90")}
         />
-        <div className="border-sun-400 bg-sun-100 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border-2 px-4 py-2">
-          <span className="text-xl font-black tabular-nums">
-            🪙 {tCoins("balance", { coins: shop.coins })}
-          </span>
-          <span className="text-ink-soft text-sm font-bold">{t("coinsHint")}</span>
-        </div>
+      </div>
+      <div className="border-sun-400 bg-sun-100 -mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border-2 px-4 py-2">
+        <span className="text-xl font-black tabular-nums">
+          🪙 {tCoins("balance", { coins: shop.coins })}
+        </span>
+        <span className="text-ink-soft text-sm font-bold">{t("coinsHint")}</span>
       </div>
 
       <div aria-live="polite">
