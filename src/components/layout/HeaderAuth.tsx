@@ -18,10 +18,7 @@ export async function HeaderAuth() {
         <Link href="/login" className={buttonStyles({ variant: "ghost", size: "sm" })}>
           {t("login")}
         </Link>
-        <Link
-          href="/signup"
-          className={buttonStyles({ size: "sm", className: "hidden sm:inline-flex" })}
-        >
+        <Link href="/signup" className={buttonStyles({ size: "sm", className: "max-sm:hidden" })}>
           {t("signup")}
         </Link>
       </div>

@@ -35,12 +35,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <Badge tone="flame">{t("badge")}</Badge>
           <h1 className="text-4xl leading-[1.05] font-black tracking-tight sm:text-6xl">
             {t("titleStart")}{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10">{t("titleHighlight")}</span>
-              <span
-                className="bg-sun-400 absolute inset-x-0 bottom-1 -z-0 h-4 -rotate-1 rounded-full sm:h-5"
-                aria-hidden
-              />
+            {/* An inline background (cloned onto each line) so the marker follows the words
+                when the phrase wraps, instead of spanning the widest line. */}
+            <span className="bg-[linear-gradient(to_top,transparent_0.06em,var(--color-sun-400)_0.06em,var(--color-sun-400)_0.36em,transparent_0.36em)] box-decoration-clone px-1">
+              {t("titleHighlight")}
             </span>
           </h1>
           <p className="text-ink/85 max-w-lg text-lg font-semibold sm:text-xl">{t("subtitle")}</p>
@@ -245,9 +243,11 @@ function PathPreview({
       >
         <span className={cn(node, sectionStyles.html.node, "-translate-x-10")}>✓</span>
         <span className={cn(node, sectionStyles.html.node, "translate-x-6")}>✓</span>
-        <span className="relative mt-10 translate-x-12">
-          <span className="animate-float bg-ink absolute -top-11 left-1/2 -translate-x-1/2 rounded-xl px-3 py-1 text-xs font-black whitespace-nowrap text-white uppercase">
+        <span className="relative mt-14 translate-x-12">
+          {/* Speech bubble with a pointer, close to "3" so it can't be read as labelling the ✓ above. */}
+          <span className="animate-float bg-ink absolute -top-10 left-1/2 z-10 -translate-x-1/2 rounded-xl px-3 py-1 text-xs font-black whitespace-nowrap text-white uppercase">
             {start}
+            <span className="border-t-ink absolute top-full left-1/2 -translate-x-1/2 border-x-[6px] border-t-[6px] border-x-transparent" />
           </span>
           <span className="bg-css-light absolute -inset-2.5 animate-pulse rounded-full" />
           <span className={cn(node, sectionStyles.css.node, "relative h-20 w-20")}>3</span>
