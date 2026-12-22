@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { signInWithGoogleIdToken, type AuthFormState } from "@/lib/auth/actions";
+import { cn } from "@/lib/cn";
 
 /*
  * Google's own "Sign in with Google" button (Google Identity Services).
@@ -48,13 +49,27 @@ type Props = {
   text: "signin_with" | "signup_with" | "continue_with";
   disabled?: boolean;
   onResult: (state: AuthFormState) => void;
+  /** Shown instead when Google's script can't load (ad blocker, blocked network). */
+  fallback: React.ReactNode;
 };
 
-export function GoogleSignInButton({ clientId, locale, next, text, disabled, onResult }: Props) {
+/** How long to wait for Google's script before showing the fallback. */
+const LOAD_TIMEOUT_MS = 5000;
+
+export function GoogleSignInButton({
+  clientId,
+  locale,
+  next,
+  text,
+  disabled,
+  onResult,
+  fallback,
+}: Props) {
   const container = useRef<HTMLDivElement>(null);
-  const [scriptReady, setScriptReady] = useState(
-    () => typeof window !== "undefined" && Boolean(window.google?.accounts?.id),
-  );
+  // Google's script is loaded per language (`hl`), so remember which one is ready.
+  const [readyLocale, setReadyLocale] = useState<string | null>(null);
+  const scriptReady = readyLocale === locale;
+  const [failed, setFailed] = useState(false);
   const [isPending, startTransition] = useTransition();
   // Bumped after a failed try: a nonce works once, so the button is set up again.
   const [attempt, setAttempt] = useState(0);
@@ -103,22 +118,33 @@ export function GoogleSignInButton({ clientId, locale, next, text, disabled, onR
     if (scriptReady) void render();
   }, [scriptReady, render, attempt]);
 
+  useEffect(() => {
+    if (scriptReady) return;
+    const timer = setTimeout(() => setFailed(true), LOAD_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [scriptReady]);
+
   const busy = disabled || isPending;
+  const showFallback = failed && !scriptReady;
   return (
     <>
       <Script
-        src="https://accounts.google.com/gsi/client"
+        key={locale}
+        src={`https://accounts.google.com/gsi/client?hl=${encodeURIComponent(locale)}`}
         strategy="afterInteractive"
-        onReady={() => setScriptReady(true)}
+        onReady={() => setReadyLocale(locale)}
+        onError={() => setFailed(true)}
       />
+      {showFallback && fallback}
       <div
         ref={container}
-        aria-busy={busy}
-        className={
-          busy
-            ? "pointer-events-none flex min-h-11 justify-center opacity-60"
-            : "flex min-h-11 justify-center"
-        }
+        aria-busy={busy || !scriptReady}
+        className={cn(
+          "flex min-h-11 justify-center",
+          !scriptReady && "bg-ink/5 animate-pulse rounded-full",
+          busy && "pointer-events-none opacity-60",
+          showFallback && "hidden",
+        )}
       />
     </>
   );

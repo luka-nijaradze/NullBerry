@@ -60,6 +60,24 @@ export function AuthForm({ mode, action, next, initialError }: AuthFormProps) {
 
   const formError = state.error ?? googleState.error ?? gisState.error ?? initialError;
 
+  // Goes through Supabase's redirect: used without a client ID, or when Google's script is blocked.
+  const googleRedirectForm = (
+    <form action={googleAction}>
+      <input type="hidden" name="locale" value={locale} />
+      {next && <input type="hidden" name="next" value={next} />}
+      <Button
+        type="submit"
+        variant="secondary"
+        size="lg"
+        fullWidth
+        disabled={isGooglePending || isPending}
+      >
+        <GoogleLogo />
+        {isGooglePending ? t("submitting") : t("continueWithGoogle")}
+      </Button>
+    </form>
+  );
+
   return (
     <Card className="flex flex-col gap-6">
       <div className="flex flex-col items-center gap-2 text-center">
@@ -69,7 +87,7 @@ export function AuthForm({ mode, action, next, initialError }: AuthFormProps) {
       </div>
 
       {formError && (
-        <p role="alert" className="bg-berry-light text-berry-dark rounded-2xl p-3 font-bold">
+        <p role="alert" className="bg-berry-light text-berry-deep rounded-2xl p-3 font-bold">
           {t(`errors.${formError}`)}
         </p>
       )}
@@ -82,22 +100,10 @@ export function AuthForm({ mode, action, next, initialError }: AuthFormProps) {
           text={isSignup ? "signup_with" : "continue_with"}
           disabled={isPending}
           onResult={setGisState}
+          fallback={googleRedirectForm}
         />
       ) : (
-        <form action={googleAction}>
-          <input type="hidden" name="locale" value={locale} />
-          {next && <input type="hidden" name="next" value={next} />}
-          <Button
-            type="submit"
-            variant="secondary"
-            size="lg"
-            fullWidth
-            disabled={isGooglePending || isPending}
-          >
-            <GoogleLogo />
-            {isGooglePending ? t("submitting") : t("continueWithGoogle")}
-          </Button>
-        </form>
+        googleRedirectForm
       )}
 
       <div className="text-ink-soft flex items-center gap-3 text-sm font-bold">
@@ -145,7 +151,7 @@ export function AuthForm({ mode, action, next, initialError }: AuthFormProps) {
         {isSignup ? t("haveAccount") : t("noAccount")}{" "}
         <Link
           href={isSignup ? "/login" : "/signup"}
-          className="text-flame-600 font-extrabold hover:underline"
+          className="text-flame-700 font-extrabold hover:underline"
         >
           {isSignup ? t("login") : t("signup")}
         </Link>
@@ -195,7 +201,7 @@ function Field({
         )}
       />
       {error ? (
-        <p id={`${id}-error`} className="text-berry-dark text-sm font-bold">
+        <p id={`${id}-error`} className="text-berry-deep text-sm font-bold">
           {error}
         </p>
       ) : (

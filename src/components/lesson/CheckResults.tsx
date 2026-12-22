@@ -2,12 +2,13 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { BerryMascot } from "@/components/mascot/BerryMascot";
-import { buttonStyles, Confetti } from "@/components/ui";
+import { Button, buttonStyles, Confetti } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { CheckOutcome, CheckResult } from "@/lib/checker/types";
 import { cn } from "@/lib/cn";
 import { localize } from "@/lib/content/schema";
 import { getCosmetic } from "@/lib/cosmetics/catalog";
+import type { CoinReward } from "@/lib/gamification/coins";
 import type { CompleteLessonResult } from "@/lib/progress/actions";
 import { InlineCode } from "./InlineCode";
 
@@ -28,25 +29,37 @@ export function CheckResults({ outcome, xp, saved, nextLessonId }: CheckResultsP
     return (
       <Box tone="leaf" className="animate-pop relative">
         <Confetti />
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <div className="animate-pop shrink-0">
             <BerryMascot mood="excited" size={64} />
           </div>
-          <div className="flex-1">
-            <h2 className="text-leaf-dark text-2xl font-black">{t("passedTitle")}</h2>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-leaf-deep text-2xl font-black">{t("passedTitle")}</h2>
             <p className="font-bold">
               <SavedLine saved={saved} xp={xp} />
             </p>
           </div>
-          {nextLessonId && (
+          {/* The next lesson opens once this one is SAVED: going earlier would find it locked. */}
+          {nextLessonId && saved === "saving" && (
+            <Button variant="success" disabled className="shrink-0 max-sm:w-full">
+              {tLesson("next")} →
+            </Button>
+          )}
+          {nextLessonId && saved && saved !== "saving" && saved.status === "saved" && (
             <Link
               href={`/learn/${nextLessonId}`}
-              className={buttonStyles({ variant: "success", className: "shrink-0" })}
+              className={buttonStyles({
+                variant: "success",
+                className: "shrink-0 max-sm:w-full",
+              })}
             >
               {tLesson("next")} →
             </Link>
           )}
         </div>
+        {saved && saved !== "saving" && saved.status === "saved" && saved.coins.total > 0 && (
+          <CoinsEarned coins={saved.coins} balance={saved.coinBalance} />
+        )}
         {saved && saved !== "saving" && saved.status === "saved" && saved.leveledUp && (
           <LevelUp level={saved.level} unlocked={saved.unlocked} />
         )}
@@ -58,7 +71,7 @@ export function CheckResults({ outcome, xp, saved, nextLessonId }: CheckResultsP
     const passed = outcome.results.filter((r) => r.passed).length;
     return (
       <Box tone="berry" className="animate-wiggle">
-        <h2 className="text-berry-dark text-xl font-black">{t("failedTitle")}</h2>
+        <h2 className="text-berry-deep text-xl font-black">{t("failedTitle")}</h2>
         <p className="text-ink-soft mb-3">
           {t("failedText", { passed, total: outcome.results.length })}
         </p>
@@ -74,7 +87,7 @@ export function CheckResults({ outcome, xp, saved, nextLessonId }: CheckResultsP
   if (outcome.status === "codeError") {
     return (
       <Box tone="berry">
-        <h2 className="text-berry-dark text-xl font-black">{t("codeErrorTitle")}</h2>
+        <h2 className="text-berry-deep text-xl font-black">{t("codeErrorTitle")}</h2>
         <p className="text-ink-soft mb-2">{t("codeErrorText")}</p>
         <pre className="bg-ink text-berry-light overflow-x-auto rounded-xl p-3 font-mono text-sm">
           {outcome.error}
@@ -86,7 +99,7 @@ export function CheckResults({ outcome, xp, saved, nextLessonId }: CheckResultsP
   const key = outcome.status === "timeout" ? "timeout" : "error";
   return (
     <Box tone="sun">
-      <h2 className="text-sun-600 text-xl font-black">{t(`${key}Title`)}</h2>
+      <h2 className="text-sun-700 text-xl font-black">{t(`${key}Title`)}</h2>
       <p className="text-ink-soft">{t(`${key}Text`)}</p>
     </Box>
   );
@@ -115,6 +128,25 @@ function SavedLine({ saved, xp }: { saved?: CompleteLessonResult | "saving" | nu
   }
 }
 
+/** "+15 🪙" with where the coins came from (lesson, daily goal, streak, level-up). */
+function CoinsEarned({ coins, balance }: { coins: CoinReward; balance: number }) {
+  const t = useTranslations("Coins");
+  const parts = (["lesson", "dailyGoal", "streak", "levelUp"] as const).filter((k) => coins[k] > 0);
+  return (
+    <div className="animate-pop mt-4 flex flex-wrap items-center gap-2">
+      <span className="border-sun-400 bg-sun-100 text-sun-700 rounded-full border-2 px-3 py-0.5 font-black">
+        {t("gain", { coins: coins.total })}
+      </span>
+      {parts.map((part) => (
+        <span key={part} className="rounded-full bg-white px-3 py-1 text-sm font-extrabold">
+          {t(`reasons.${part}`, { coins: coins[part] })}
+        </span>
+      ))}
+      <span className="text-ink-soft text-sm font-bold">{t("total", { coins: balance })}</span>
+    </div>
+  );
+}
+
 /** Shown inside the success box when this lesson pushed the learner to a new level. */
 function LevelUp({ level, unlocked }: { level: number; unlocked: string[] }) {
   const t = useTranslations("Progress");
@@ -122,14 +154,14 @@ function LevelUp({ level, unlocked }: { level: number; unlocked: string[] }) {
   const items = unlocked.map(getCosmetic).filter((item) => item !== undefined);
   return (
     <div className="animate-pop border-sun-400 bg-sun-100 mt-4 rounded-2xl border-2 p-4">
-      <p className="text-sun-600 text-xl font-black">⭐ {t("levelUp", { level })}</p>
+      <p className="text-sun-700 text-xl font-black">⭐ {t("levelUp", { level })}</p>
       {items.length > 0 && (
         <>
           <p className="mt-1 font-bold">{t("unlocked")}</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {items.map((item) => (
               <li key={item.id} className="rounded-full bg-white px-3 py-1 text-sm font-extrabold">
-                🎁 {localize(item.name, locale)}
+                🛍️ {localize(item.name, locale)}
               </li>
             ))}
           </ul>
@@ -155,7 +187,7 @@ function ResultRow({ result }: { result: CheckResult }) {
       <span
         className={cn(
           "flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-black text-white",
-          result.passed ? "bg-leaf" : "bg-berry",
+          result.passed ? "bg-leaf-deep" : "bg-berry-deep",
         )}
       >
         <span aria-hidden>{result.passed ? "✓" : "✗"}</span>

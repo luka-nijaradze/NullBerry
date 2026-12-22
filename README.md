@@ -17,7 +17,8 @@ XP, levels, streaks and unlockable cosmetics keep you coming back.
 - **Progress saved on the server**: XP, levels, daily streaks and a daily XP goal
 - **Unlockable cosmetics**: level-ups unlock hats, glasses and skins for the mascot Nully, plus
   profile frames, banners and titles, equipped from a wardrobe page
-- **Two languages**: English and Georgian, with fully translated lessons and interface
+- **Four languages**: English, Spanish, Russian and Georgian, with fully translated lessons and
+  interface
 - Sound effects, animations and an interactive mascot
 
 ## Tech stack
@@ -35,7 +36,7 @@ XP, levels, streaks and unlockable cosmetics keep you coming back.
 
 ## How it is built
 
-- **Lessons are data, not code.** Each lesson is a JSON file with text in both languages,
+- **Lessons are data, not code.** Each lesson is a JSON file with text in every language,
   starter code, a reference solution and declarative checks. A schema validates every file,
   and a test proves that each solution passes its checks and each starter code fails them.
 - **The server is the source of truth.** The browser reports that a lesson passed; the

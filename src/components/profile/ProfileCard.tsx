@@ -12,6 +12,8 @@ type ProfileCardProps = {
   levelLabel: string;
   /** Optional buttons on the right (e.g. "Customize"). */
   actions?: React.ReactNode;
+  /** Keep the centered phone layout on wide screens too, for narrow columns. */
+  stackedOnLarge?: boolean;
   className?: string;
 };
 
@@ -26,6 +28,7 @@ export function ProfileCard({
   locale,
   levelLabel,
   actions,
+  stackedOnLarge = false,
   className,
 }: ProfileCardProps) {
   const banner = getCosmetic(loadout.banner);
@@ -39,11 +42,30 @@ export function ProfileCard({
       )}
     >
       <div className="h-28 sm:h-32" style={{ background: banner?.background }} aria-hidden />
-      <div className="flex flex-col gap-4 px-6 pb-6 sm:flex-row sm:items-end">
-        <ProfileAvatar loadout={loadout} size={104} className="-mt-16 self-center sm:self-auto" />
-        <div className="flex flex-1 flex-col items-center gap-1 text-center sm:items-start sm:text-left">
-          <h1 className="text-3xl font-black break-all">{displayName}</h1>
-          <div className="flex flex-wrap items-center justify-center gap-2">
+      <div
+        className={cn(
+          "flex flex-col gap-4 px-6 pb-6 sm:flex-row sm:items-end",
+          stackedOnLarge && "lg:flex-col lg:items-stretch",
+        )}
+      >
+        <ProfileAvatar
+          loadout={loadout}
+          size={104}
+          className={cn("-mt-16 self-center sm:self-auto", stackedOnLarge && "lg:self-center")}
+        />
+        <div
+          className={cn(
+            "flex min-w-0 flex-1 flex-col items-center gap-1 text-center sm:items-start sm:pt-3 sm:text-left",
+            stackedOnLarge && "lg:items-center lg:pt-0 lg:text-center",
+          )}
+        >
+          <h2 className="text-3xl font-black break-words">{displayName}</h2>
+          <div
+            className={cn(
+              "flex flex-wrap items-center justify-center gap-2 sm:justify-start",
+              stackedOnLarge && "lg:justify-center",
+            )}
+          >
             {title && (
               <span
                 className={cn(
@@ -54,7 +76,7 @@ export function ProfileCard({
                 {localize(title.name, locale)}
               </span>
             )}
-            <span className="bg-sun-100 text-sun-600 rounded-full px-3 py-1 text-sm font-extrabold">
+            <span className="bg-sun-100 text-sun-700 rounded-full px-3 py-1 text-sm font-extrabold">
               ⭐ {levelLabel}
             </span>
           </div>

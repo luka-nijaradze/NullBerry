@@ -3,14 +3,19 @@ import { cn } from "@/lib/cn";
 /*
  * Big, bold decorative shapes behind every page (berries, code "stickers", a star, a squiggle).
  * Pure decoration: fixed behind the content, ignored by screen readers and the mouse.
- * They hug the edges of the screen so they don't sit behind text; on phones (where there
- * are no side margins) only a few smaller ones are shown.
+ * They hug the edges of the screen so they don't sit behind text. The page content is up to
+ * 1024px wide (max-w-5xl), so the side margins are 0 below lg, 128px at xl and 256px at 2xl:
+ * each shape is sized and placed so its visible part fits the margin at the sizes it shows.
+ * Below xl only the two corner shapes show, small and mostly tucked behind the header/edge.
  */
 export function BackgroundShapes() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {/* Big pink berry blob, top left */}
-      <Shape className="-top-16 -left-20 w-56 rotate-12 sm:w-72" motion="animate-float-slow">
+      <Shape
+        className="-top-28 -left-28 w-48 rotate-12 2xl:-top-16 2xl:-left-20 2xl:w-72"
+        motion="animate-float-slow"
+      >
         <svg viewBox="0 0 200 200">
           <path
             d="M100 18c34 0 74 22 80 62s-14 92-62 102S20 166 18 114 52 18 100 18Z"
@@ -22,7 +27,7 @@ export function BackgroundShapes() {
 
       {/* Blue { } sticker, top right */}
       <Shape
-        className="top-24 -right-6 hidden w-44 -rotate-12 xl:block"
+        className="top-24 -right-12 hidden w-44 -rotate-12 xl:block"
         motion="animate-float [animation-delay:-1s]"
       >
         <svg viewBox="0 0 160 120">
@@ -44,7 +49,7 @@ export function BackgroundShapes() {
 
       {/* Orange </> circle, bottom right */}
       <Shape
-        className="-right-10 -bottom-10 w-44 rotate-6 sm:w-60"
+        className="-right-20 -bottom-20 hidden w-40 rotate-6 sm:block 2xl:-right-10 2xl:-bottom-10 2xl:w-60"
         motion="animate-float-slow [animation-delay:-3s]"
       >
         <svg viewBox="0 0 160 160">
@@ -82,7 +87,7 @@ export function BackgroundShapes() {
 
       {/* Green squiggle, middle right */}
       <Shape
-        className="top-1/2 right-6 hidden w-28 xl:block"
+        className="top-1/2 right-2 hidden w-28 xl:block"
         motion="animate-float [animation-delay:-2s]"
       >
         <svg viewBox="0 0 120 40">
@@ -107,9 +112,9 @@ export function BackgroundShapes() {
       </Shape>
 
       {/* Little blueberries */}
-      <Blueberry className="top-[30%] left-[4%] hidden w-14 lg:block" />
-      <Blueberry className="top-[70%] right-[5%] hidden w-16 rotate-12 lg:block" />
-      <Blueberry className="top-20 left-[38%] hidden w-10 -rotate-12 xl:block" />
+      <Blueberry className="top-[30%] left-[4%] hidden w-14 xl:block" />
+      <Blueberry className="top-[70%] right-[5%] hidden w-16 rotate-12 xl:block" />
+      <Blueberry className="top-[58%] left-[5%] hidden w-10 -rotate-12 xl:block" />
     </div>
   );
 }

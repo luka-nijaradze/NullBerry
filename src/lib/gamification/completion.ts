@@ -1,3 +1,4 @@
+import { coinsForCompletion, NO_COINS, type CoinReward } from "./coins";
 import type { IsoDate } from "./dates";
 import { getDailyGoalProgress } from "./goal";
 import { levelFromXp } from "./level";
@@ -27,6 +28,8 @@ export type CompletionResult = {
   leveledUp: boolean;
   /** True only on the lesson that pushed today's XP over the goal (so we celebrate once). */
   dailyGoalJustMet: boolean;
+  /** Coins earned, with the reasons (for the "+15 🪙" breakdown). */
+  coins: CoinReward;
 };
 
 /**
@@ -50,6 +53,7 @@ export function applyLessonCompletion(input: CompletionInput): CompletionResult 
       level: levelBefore,
       leveledUp: false,
       dailyGoalJustMet: false,
+      coins: NO_COINS,
     };
   }
 
@@ -57,16 +61,26 @@ export function applyLessonCompletion(input: CompletionInput): CompletionResult 
   const newTotalXp = totalXp + xpAwarded;
   const newXpToday = xpToday + xpAwarded;
   const levelAfter = levelFromXp(newTotalXp);
+  const newStreak = applyActivity(streak, today);
+  const dailyGoalJustMet =
+    !getDailyGoalProgress(xpToday, dailyGoalXp).isMet &&
+    getDailyGoalProgress(newXpToday, dailyGoalXp).isMet;
 
   return {
     xpAwarded,
     totalXp: newTotalXp,
     xpToday: newXpToday,
-    streak: applyActivity(streak, today),
+    streak: newStreak,
     level: levelAfter,
     leveledUp: levelAfter > levelBefore,
-    dailyGoalJustMet:
-      !getDailyGoalProgress(xpToday, dailyGoalXp).isMet &&
-      getDailyGoalProgress(newXpToday, dailyGoalXp).isMet,
+    dailyGoalJustMet,
+    coins: coinsForCompletion({
+      newLesson: true,
+      dailyGoalJustMet,
+      streakBefore: streak.currentStreak,
+      streakAfter: newStreak.currentStreak,
+      levelBefore,
+      levelAfter,
+    }),
   };
 }

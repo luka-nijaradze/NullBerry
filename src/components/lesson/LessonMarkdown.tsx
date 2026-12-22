@@ -36,5 +36,10 @@ const components: Components = {
 };
 
 export function LessonMarkdown({ children }: { children: string }) {
-  return <Markdown components={components}>{children}</Markdown>;
+  // Its own block, so margins between elements collapse even inside a flex parent.
+  return (
+    <div className="[&>:first-child]:mt-0 [&>:last-child]:mb-0">
+      <Markdown components={components}>{children}</Markdown>
+    </div>
+  );
 }

@@ -51,7 +51,7 @@
       }
     },
     "rewardsTitle": "Sube de nivel y viste a tu estilo",
-    "rewardsText": "Cada nivel desbloquea algo nuevo para Nully, tu amigo arándano: sombreros, gafas, colores, además de marcos y títulos para tu perfil.",
+    "rewardsText": "Cada nivel trae cosas nuevas a la tienda para Nully, tu amigo arándano: sombreros, gafas, colores, además de marcos y títulos para tu perfil. Las lecciones te dan monedas para comprarlas.",
     "rewardLevel": "Nivel {level}",
     "finalTitle": "Tu primera lección dura dos minutos",
     "finalText": "Crea una cuenta, abre la primera burbuja de tu camino y escribe tu primera línea de HTML."
@@ -77,7 +77,15 @@
   },
   "Mascot": {
     "label": "Nully el arándano, la mascota de Nullberry",
-    "poke": "¡Toca a Nully!"
+    "poke": "¡Toca a Nully!",
+    "lines": {
+      "idle": "¡Tú puedes!",
+      "checking": "A ver…",
+      "passed": "¡Lo clavaste! 🎉",
+      "failed": "¡Casi! Mira las comprobaciones en rojo.",
+      "error": "Mmm, algo se atascó. ¿Lo intentas otra vez?",
+      "paste": "¡Escríbelo tú, tus dedos lo recordarán! ✍️"
+    }
   },
   "Lesson": {
     "backToCourse": "Curso",
@@ -92,7 +100,14 @@
     "livePreview": "Se actualiza mientras escribes",
     "previous": "Anterior",
     "next": "Siguiente lección",
-    "consoleTimeout": "⏱ Detenido: tu código se ejecutó durante más de 2 segundos."
+    "consoleTimeout": "⏱ Detenido: tu código se ejecutó durante más de 2 segundos.",
+    "statsLabel": "Tu progreso",
+    "level": "Nivel {level}",
+    "xpProgress": "{xp} / {total} XP",
+    "xpToNext": "XP para el nivel {level}",
+    "goal": "Meta diaria: {earned} / {goal} XP",
+    "levelUpShort": "¡Subes de nivel!",
+    "pasteBlocked": "Pegar código de fuera del editor está desactivado. Escríbelo tú: ¡así se te queda!"
   },
   "Checker": {
     "check": "Comprobar respuesta",
@@ -145,7 +160,8 @@
       "notConfigured": "El inicio de sesión aún no está configurado: faltan las claves de Supabase (consulta el README).",
       "generic": "Algo salió mal. Inténtalo de nuevo.",
       "callback": "Ese enlace no es válido o ha caducado. Inicia sesión."
-    }
+    },
+    "profileLink": "Tu panel: nivel {level}, {coins} monedas"
   },
   "Dashboard": {
     "title": "Panel",
@@ -164,9 +180,9 @@
     "goalTitle": "Meta diaria",
     "goalProgress": "{earned} / {goal} XP hoy",
     "courseComplete": "🎉 Terminaste todas las lecciones. ¡Increíble!",
-    "nextUnlockTitle": "Próximo desbloqueo",
-    "nextUnlockText": "Llega al nivel {level} para desbloquear:",
-    "allUnlocked": "Lo has desbloqueado todo. ¡Leyenda! 👑",
+    "nextUnlockTitle": "Pronto en la tienda",
+    "nextUnlockText": "Llega al nivel {level} para tenerlos en la tienda:",
+    "allUnlocked": "Ya está todo en la tienda. ¡Eres una leyenda! 👑",
     "lessonsTitle": "Lecciones",
     "pathHint": "Termina una lección para desbloquear la siguiente."
   },
@@ -176,7 +192,7 @@
   },
   "Wardrobe": {
     "title": "Armario",
-    "subtitle": "Viste a Nully y dale estilo a tu perfil. Sube de nivel para desbloquear más.",
+    "subtitle": "Viste a Nully y dale estilo a tu perfil. Cada nivel trae objetos nuevos a la tienda.",
     "back": "Panel",
     "level": "Nivel {level}",
     "characterTitle": "Tu personaje",
@@ -194,10 +210,17 @@
       "title": "Títulos"
     },
     "errors": {
-      "locked": "Ese objeto aún está bloqueado. ¡Sigue subiendo de nivel!",
+      "locked": "Ese objeto aún no está en la tienda. ¡Sigue subiendo de nivel!",
       "notSaved": "El guardado aún no está configurado en el servidor, así que tu elección no se guardó.",
-      "error": "Algo salió mal. Inténtalo de nuevo."
-    }
+      "error": "Algo salió mal. Inténtalo de nuevo.",
+      "notOwned": "Compra este objeto primero para ponértelo.",
+      "owned": "Ya tienes ese objeto.",
+      "notEnoughCoins": "Aún no tienes suficientes monedas. ¡Termina más lecciones para ganar más!",
+      "unknown": "Ese objeto no existe."
+    },
+    "buy": "Comprar · {price} 🪙",
+    "needMore": "Necesitas {price} 🪙",
+    "coinsHint": "Gana monedas terminando lecciones, cumpliendo tu meta diaria y manteniendo tu racha."
   },
   "Progress": {
     "saving": "Guardando tu progreso…",
@@ -209,8 +232,8 @@
     "notSignedIn": "Inicia sesión para guardar tu progreso.",
     "error": "Todas las comprobaciones superadas, pero no pudimos guardar tu progreso. Inténtalo de nuevo.",
     "levelUp": "¡Subiste de nivel! Ahora eres nivel {level}",
-    "unlocked": "Nuevos objetos desbloqueados:",
-    "openWardrobe": "Abrir armario"
+    "unlocked": "Nuevo en la tienda:",
+    "openWardrobe": "Ir a la tienda"
   },
   "Path": {
     "unit": "Unidad {number}",
@@ -224,5 +247,16 @@
     },
     "trophyEarned": "¡{section} completado!",
     "trophyLocked": "Termina todas las lecciones de {section} para ganar este trofeo"
+  },
+  "Coins": {
+    "balance": "{coins, plural, one {# moneda} other {# monedas}}",
+    "gain": "+{coins} 🪙",
+    "total": "Tienes {coins} 🪙",
+    "reasons": {
+      "lesson": "Lección +{coins}",
+      "dailyGoal": "Meta diaria +{coins}",
+      "streak": "Bonus de racha +{coins}",
+      "levelUp": "Nuevo nivel +{coins}"
+    }
   }
 }

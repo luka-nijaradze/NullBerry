@@ -9,17 +9,17 @@ import { cn } from "@/lib/cn";
  *   <Link className={buttonStyles({ variant: "primary" })}>…</Link>
  */
 const variants = {
-  primary: "bg-flame-500 text-white shadow-[0_5px_0_var(--color-flame-700)] hover:bg-flame-600",
+  primary: "bg-flame-600 text-white shadow-[0_5px_0_var(--color-flame-700)] hover:brightness-105",
   secondary:
     "bg-white text-ink border-2 border-line shadow-[0_5px_0_var(--color-line)] hover:bg-flame-100",
-  success: "bg-leaf text-white shadow-[0_5px_0_var(--color-leaf-dark)] hover:brightness-105",
+  success: "bg-leaf text-ink shadow-[0_5px_0_var(--color-leaf-dark)] hover:brightness-105",
   ghost: "text-ink-soft hover:bg-ink/5 hover:text-ink",
 } as const;
 
 const sizes = {
-  sm: "h-9 px-3 text-sm rounded-xl",
-  md: "h-12 px-5 text-base rounded-2xl",
-  lg: "h-14 px-7 text-lg rounded-2xl",
+  sm: "min-h-9 px-3 py-1 text-sm rounded-xl",
+  md: "min-h-12 px-5 py-2 text-base rounded-2xl",
+  lg: "min-h-14 px-7 py-2 text-lg rounded-2xl",
 } as const;
 
 export type ButtonVariant = keyof typeof variants;
@@ -32,7 +32,7 @@ export function buttonStyles({
   className,
 }: { variant?: ButtonVariant; size?: ButtonSize; fullWidth?: boolean; className?: string } = {}) {
   return cn(
-    "inline-flex select-none items-center justify-center gap-2 font-extrabold tracking-wide",
+    "inline-flex select-none items-center justify-center gap-2 text-center font-extrabold tracking-wide",
     // Springy feel: the slight overshoot curve makes buttons "bounce" into place.
     "transition duration-150 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
     "hover:-translate-y-0.5 hover:scale-[1.03]",

@@ -51,7 +51,7 @@
       }
     },
     "rewardsTitle": "Level up, dress up",
-    "rewardsText": "Every level unlocks something new for Nully, your blueberry buddy: hats, glasses, skins, plus frames and titles for your profile.",
+    "rewardsText": "Every level brings new things to the shop for Nully, your blueberry buddy: hats, glasses, skins, plus frames and titles for your profile. Lessons earn the coins to buy them.",
     "rewardLevel": "Level {level}",
     "finalTitle": "Your first lesson takes two minutes",
     "finalText": "Make an account, open the first bubble on your path and write your first line of HTML."
@@ -77,7 +77,15 @@
   },
   "Mascot": {
     "label": "Nully the blueberry, the Nullberry mascot",
-    "poke": "Poke Nully!"
+    "poke": "Poke Nully!",
+    "lines": {
+      "idle": "You've got this!",
+      "checking": "Let me see…",
+      "passed": "Nailed it! 🎉",
+      "failed": "So close! Look at the red checks.",
+      "error": "Hmm, something got stuck. Try again?",
+      "paste": "Type it yourself, your fingers will remember! ✍️"
+    }
   },
   "Lesson": {
     "backToCourse": "Course",
@@ -92,7 +100,14 @@
     "livePreview": "Updates as you type",
     "previous": "Previous",
     "next": "Next lesson",
-    "consoleTimeout": "⏱ Stopped: your code ran for more than 2 seconds."
+    "consoleTimeout": "⏱ Stopped: your code ran for more than 2 seconds.",
+    "statsLabel": "Your progress",
+    "level": "Level {level}",
+    "xpProgress": "{xp} / {total} XP",
+    "xpToNext": "XP to level {level}",
+    "goal": "Daily goal: {earned} / {goal} XP",
+    "levelUpShort": "Level up!",
+    "pasteBlocked": "Pasting code from outside the editor is turned off. Type it yourself: that's how it sticks!"
   },
   "Checker": {
     "check": "Check answer",
@@ -145,7 +160,8 @@
       "notConfigured": "Login isn't set up yet: the Supabase keys are missing (see the README).",
       "generic": "Something went wrong. Please try again.",
       "callback": "That link is invalid or has expired. Please log in."
-    }
+    },
+    "profileLink": "Your dashboard: level {level}, {coins} coins"
   },
   "Dashboard": {
     "title": "Dashboard",
@@ -164,9 +180,9 @@
     "goalTitle": "Daily goal",
     "goalProgress": "{earned} / {goal} XP today",
     "courseComplete": "🎉 You finished every lesson. Amazing work!",
-    "nextUnlockTitle": "Next unlock",
-    "nextUnlockText": "Reach level {level} to unlock:",
-    "allUnlocked": "You've unlocked everything. Legend! 👑",
+    "nextUnlockTitle": "Coming to the shop",
+    "nextUnlockText": "Reach level {level} to add these to the shop:",
+    "allUnlocked": "Everything is in the shop now. Legend! 👑",
     "lessonsTitle": "Lessons",
     "pathHint": "Finish a lesson to unlock the next one."
   },
@@ -176,7 +192,7 @@
   },
   "Wardrobe": {
     "title": "Wardrobe",
-    "subtitle": "Dress up Nully and style your profile. Level up to unlock more.",
+    "subtitle": "Dress up Nully and style your profile. New levels bring new items to the shop.",
     "back": "Dashboard",
     "level": "Level {level}",
     "characterTitle": "Your character",
@@ -194,23 +210,30 @@
       "title": "Titles"
     },
     "errors": {
-      "locked": "That item is still locked. Keep leveling up!",
+      "locked": "That item isn't in the shop yet. Keep leveling up!",
       "notSaved": "Saving isn't set up on the server yet, so your choice wasn't saved.",
-      "error": "Something went wrong. Please try again."
-    }
+      "error": "Something went wrong. Please try again.",
+      "notOwned": "Buy this item first to wear it.",
+      "owned": "You already own that item.",
+      "notEnoughCoins": "Not enough coins yet. Finish more lessons to earn some!",
+      "unknown": "That item doesn't exist."
+    },
+    "buy": "Buy · {price} 🪙",
+    "needMore": "{price} 🪙 needed",
+    "coinsHint": "Earn coins by finishing lessons, reaching your daily goal and keeping your streak."
   },
   "Progress": {
     "saving": "Saving your progress…",
     "earned": "+{xp} XP saved · {total} XP total",
-    "streak": "{days, plural, one {# day} other {# days}} streak",
+    "streak": "{days}-day streak",
     "goalMet": "Daily goal reached!",
     "practice": "Practice round: you already completed this lesson, so there's no extra XP.",
     "notSaved": "All checks passed (+{xp} XP), but progress can't be saved yet: the server isn't fully set up.",
     "notSignedIn": "Log in to save your progress.",
     "error": "All checks passed, but we couldn't save your progress. Please try again.",
     "levelUp": "Level up! You're now level {level}",
-    "unlocked": "New items unlocked:",
-    "openWardrobe": "Open wardrobe"
+    "unlocked": "New in the shop:",
+    "openWardrobe": "Go to the shop"
   },
   "Path": {
     "unit": "Unit {number}",
@@ -224,5 +247,16 @@
     },
     "trophyEarned": "{section} complete!",
     "trophyLocked": "Finish every {section} lesson to win this trophy"
+  },
+  "Coins": {
+    "balance": "{coins, plural, one {# coin} other {# coins}}",
+    "gain": "+{coins} 🪙",
+    "total": "You have {coins} 🪙",
+    "reasons": {
+      "lesson": "Lesson +{coins}",
+      "dailyGoal": "Daily goal +{coins}",
+      "streak": "Streak bonus +{coins}",
+      "levelUp": "Level up +{coins}"
+    }
   }
 }

@@ -21,11 +21,14 @@ export type CurrentUser = { id: string; email: string };
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   if (!isSupabaseConfigured()) return null;
   const supabase = await createClient();
-  // getUser() asks Supabase Auth to confirm the session is real and not revoked —
-  // never trust the cookie alone for anything that matters.
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) return null;
-  return { id: data.user.id, email: data.user.email ?? "" };
+  // getClaims() checks the login token's signature against the project's public signing key
+  // (cached), so it needs no round trip to Supabase Auth on every page. Never trust the cookie
+  // without this check. Trade-off: a session revoked elsewhere stays usable until its token
+  // expires (1 hour at most), which is fine for a learning app.
+  const { data, error } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (error || !claims?.sub) return null;
+  return { id: claims.sub, email: typeof claims.email === "string" ? claims.email : "" };
 });
 
 /** For pages that need login: returns the user, or sends them to the login page. */

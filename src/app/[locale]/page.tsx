@@ -35,12 +35,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <Badge tone="flame">{t("badge")}</Badge>
           <h1 className="text-4xl leading-[1.05] font-black tracking-tight sm:text-6xl">
             {t("titleStart")}{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10">{t("titleHighlight")}</span>
-              <span
-                className="bg-sun-400 absolute inset-x-0 bottom-1 -z-0 h-4 -rotate-1 rounded-full sm:h-5"
-                aria-hidden
-              />
+            {/* An inline background (cloned onto each line) so the marker follows the words
+                when the phrase wraps, instead of spanning the widest line. */}
+            <span className="bg-[linear-gradient(to_top,transparent_0.06em,var(--color-sun-400)_0.06em,var(--color-sun-400)_0.36em,transparent_0.36em)] box-decoration-clone px-1">
+              {t("titleHighlight")}
             </span>
           </h1>
           <p className="text-ink/85 max-w-lg text-lg font-semibold sm:text-xl">{t("subtitle")}</p>
@@ -159,10 +157,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Final call to action */}
-      <section className="bg-flame-500 relative flex flex-col items-center gap-5 overflow-hidden rounded-[2rem] px-6 py-12 text-center text-white shadow-[0_8px_0_var(--color-flame-700)]">
+      <section className="bg-flame-600 relative flex flex-col items-center gap-5 overflow-hidden rounded-[2rem] px-6 py-12 text-center text-white shadow-[0_8px_0_var(--color-flame-700)]">
         <BerryMascot mood="excited" size={88} />
         <h2 className="max-w-xl text-3xl font-black sm:text-4xl">{t("finalTitle")}</h2>
-        <p className="max-w-md text-lg font-bold text-white/90">{t("finalText")}</p>
+        <p className="max-w-md text-lg font-bold text-white">{t("finalText")}</p>
         <Suspense fallback={<FinalAction signedIn={false} />}>
           <FinalActionForUser />
         </Suspense>
@@ -236,24 +234,29 @@ function PathPreview({
   goal: string;
   mascotLabel: string;
 }) {
-  const node = "flex h-16 w-16 items-center justify-center rounded-full text-2xl font-black";
+  const node = "flex h-16 w-16 items-center justify-center rounded-full pb-1 text-2xl font-black";
   return (
     <div className="relative mx-auto flex w-full max-w-sm flex-col items-center">
       <div
         aria-hidden
-        className="border-line relative flex w-full flex-col items-center gap-5 rounded-[2rem] border-2 bg-white/80 px-6 pt-8 pb-32 shadow-[0_6px_0_var(--color-line)]"
+        className="border-line relative flex w-full flex-col items-center gap-5 rounded-[2rem] border-2 bg-white/80 px-6 pt-8 pb-40 shadow-[0_6px_0_var(--color-line)]"
       >
         <span className={cn(node, sectionStyles.html.node, "-translate-x-10")}>✓</span>
         <span className={cn(node, sectionStyles.html.node, "translate-x-6")}>✓</span>
-        <span className="relative mt-10 translate-x-12">
-          <span className="animate-float bg-ink absolute -top-11 left-1/2 -translate-x-1/2 rounded-xl px-3 py-1 text-xs font-black whitespace-nowrap text-white uppercase">
+        <span className="relative mt-14 translate-x-12">
+          {/* Speech bubble with a pointer, close to "3" so it can't be read as labelling the ✓ above. */}
+          <span className="animate-float bg-ink absolute -top-10 left-1/2 z-10 -translate-x-1/2 rounded-xl px-3 py-1 text-xs font-black whitespace-nowrap text-white uppercase">
             {start}
+            <span className="border-t-ink absolute top-full left-1/2 -translate-x-1/2 border-x-[6px] border-t-[6px] border-x-transparent" />
           </span>
           <span className="bg-css-light absolute -inset-2.5 animate-pulse rounded-full" />
           <span className={cn(node, sectionStyles.css.node, "relative h-20 w-20")}>3</span>
         </span>
         <span
-          className={cn(node, "text-ink/40 translate-x-2 bg-[#e6e0ef] shadow-[0_7px_0_#cfc6de]")}
+          className={cn(
+            node,
+            "text-ink/40 translate-x-2 bg-[#e6e0ef] shadow-[inset_0_-7px_0_#cfc6de]",
+          )}
         >
           🔒
         </span>
@@ -287,7 +290,7 @@ function RewardShowcase({
         <li key={item.id}>
           <Card
             className={cn(
-              "flex flex-col items-center gap-2 p-4 text-center",
+              "flex h-full flex-col items-center justify-between gap-2 p-4 text-center",
               index % 2 === 0 ? "-rotate-2" : "rotate-2",
             )}
           >

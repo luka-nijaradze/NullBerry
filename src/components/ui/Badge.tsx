@@ -3,11 +3,11 @@ import { cn } from "@/lib/cn";
 
 const tones = {
   flame: "bg-flame-100 text-flame-700",
-  sun: "bg-sun-100 text-sun-600",
-  leaf: "bg-leaf-light text-leaf-dark",
-  html: "bg-html-light text-html-dark",
-  css: "bg-css-light text-css-dark",
-  js: "bg-js-light text-js-dark",
+  sun: "bg-sun-100 text-sun-700",
+  leaf: "bg-leaf-light text-leaf-deep",
+  html: "bg-html-light text-html-deep",
+  css: "bg-css-light text-css-deep",
+  js: "bg-js-light text-sun-700",
 } as const;
 
 export function Badge({

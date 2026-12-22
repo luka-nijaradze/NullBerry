@@ -26,7 +26,8 @@ const CURRENT_ID = "path-current";
 
 /**
  * The winding learning path on the dashboard: one unit per section, one bubble per lesson.
- * Done lessons show a tick, the current one glows and bounces, later ones are locked.
+ * Done lessons show a tick, the current one glows and bounces, later ones are locked. Each
+ * lesson's name sits beside its bubble, on the side facing the middle of the path.
  */
 export function LearningPath({ units, outfit }: LearningPathProps) {
   const t = useTranslations("Path");
@@ -50,19 +51,19 @@ export function LearningPath({ units, outfit }: LearningPathProps) {
               )}
             >
               <span
-                className="flex h-12 min-w-12 items-center justify-center rounded-2xl bg-white/25 px-2 font-mono text-lg font-bold"
+                className="bg-ink/25 flex h-12 min-w-12 items-center justify-center rounded-2xl px-2 font-mono text-lg font-bold"
                 aria-hidden
               >
                 {style.glyph}
               </span>
               <div className="flex-1">
-                <p className="text-sm font-extrabold tracking-wide uppercase opacity-80">
+                <p className="text-sm font-extrabold tracking-wide uppercase">
                   {t("unit", { number: unitIndex + 1 })}
                 </p>
                 <h2 id={`unit-${section}`} className="text-2xl leading-tight font-black">
                   {sectionName}
                 </h2>
-                <p className="hidden text-sm font-bold opacity-90 sm:block">
+                <p className="hidden text-sm font-bold sm:block">
                   {tSections(`${section}.description`)}
                 </p>
               </div>
@@ -81,25 +82,33 @@ export function LearningPath({ units, outfit }: LearningPathProps) {
 
             {/* The bubbles */}
             <ol className="mt-10 flex flex-col items-center gap-7">
-              {lessons.map((lesson, index) => (
-                <li
-                  key={lesson.id}
-                  className="relative flex justify-center"
-                  style={{ transform: `translateX(${WAVE[index % WAVE.length]}px)` }}
-                >
-                  <PathNode
-                    lesson={lesson}
-                    section={section}
-                    // Nully sits on the inner side of the curve, so it stays on screen.
-                    mascotSide={WAVE[index % WAVE.length] > 0 ? "left" : "right"}
-                    outfit={outfit}
-                    labels={{
-                      start: t("start"),
-                      name: t(`node.${lesson.state}`, { title: lesson.title }),
-                    }}
-                  />
-                </li>
-              ))}
+              {lessons.map((lesson, index) => {
+                const shift = WAVE[index % WAVE.length];
+                return (
+                  <li
+                    key={lesson.id}
+                    className={cn(
+                      "relative flex justify-center",
+                      // Room for the floating "Start" bubble, so it doesn't sit on the lesson above.
+                      lesson.state === "current" && "mt-8",
+                    )}
+                    style={{ transform: `translateX(${shift}px)` }}
+                  >
+                    <PathNode
+                      lesson={lesson}
+                      section={section}
+                      // The name goes on the inner side of the curve, where there's the most room.
+                      titleSide={shift > 0 ? "left" : "right"}
+                      centered={shift === 0}
+                      outfit={outfit}
+                      labels={{
+                        start: t("start"),
+                        name: t(`node.${lesson.state}`, { title: lesson.title }),
+                      }}
+                    />
+                  </li>
+                );
+              })}
 
               {/* Trophy at the end of each unit */}
               <li className="mt-2 flex flex-col items-center gap-1">
@@ -132,49 +141,53 @@ export function LearningPath({ units, outfit }: LearningPathProps) {
 function PathNode({
   lesson,
   section,
-  mascotSide,
+  titleSide,
+  centered,
   outfit,
   labels,
 }: {
   lesson: PathUnit["lessons"][number];
   section: Section;
-  mascotSide: "left" | "right";
+  /** Which side of the bubble the lesson's name is on (toward the middle of the path). */
+  titleSide: "left" | "right";
+  /** The bubble is in the middle of the path: the least room for the name on phones. */
+  centered: boolean;
   outfit: LearningPathProps["outfit"];
   labels: { start: string; name: string };
 }) {
   const style = sectionStyles[section];
   const { state } = lesson;
 
-  const bubble = cn(
-    "relative flex items-center justify-center rounded-full text-2xl font-black",
-    "transition duration-150 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
-    state === "current" ? "h-24 w-24 text-3xl" : "h-20 w-20",
-    state === "locked"
-      ? "bg-[#e6e0ef] text-ink/40 shadow-[0_7px_0_#cfc6de]"
-      : cn(
-          style.node,
-          "hover:-translate-y-1 hover:scale-105 active:translate-y-[7px] active:shadow-none",
-          "focus-visible:outline-css focus-visible:outline-3 focus-visible:outline-offset-4",
-        ),
-    state === "done" && "opacity-90",
+  const bubble = (
+    <span
+      aria-hidden
+      className={cn(
+        "relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full pb-1.5 text-2xl font-black",
+        "transition duration-150 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+        state === "current" && "h-24 w-24 text-3xl",
+        state === "locked"
+          ? "text-ink/40 bg-[#e6e0ef] shadow-[inset_0_-7px_0_#cfc6de]"
+          : cn(
+              style.node,
+              "group-hover:-translate-y-1 group-hover:scale-105 group-active:translate-y-0.5",
+              "group-focus-visible:outline-css group-focus-visible:outline-3 group-focus-visible:outline-offset-4",
+            ),
+      )}
+    >
+      {state === "done" ? "✓" : state === "locked" ? "🔒" : lesson.order}
+    </span>
   );
 
-  const content =
-    state === "done" ? (
-      "✓"
-    ) : state === "locked" ? (
-      <span className="text-2xl">🔒</span>
-    ) : (
-      lesson.order
-    );
-
-  // A tooltip with the lesson's name, shown on hover or keyboard focus.
-  const tooltip = (
+  // Always visible, so learners can see what's ahead (on phones there is no hover).
+  const title = (
     <span
-      role="tooltip"
+      aria-hidden
       className={cn(
-        "bg-ink pointer-events-none absolute top-full left-1/2 z-20 mt-3 w-max max-w-52 -translate-x-1/2 rounded-xl px-3 py-1.5 text-center text-sm font-bold text-white",
-        "opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100",
+        "absolute top-1/2 line-clamp-4 -translate-y-1/2 text-sm leading-tight font-extrabold break-words sm:w-44 sm:text-base sm:leading-tight",
+        centered ? "w-24" : "w-32",
+        titleSide === "left" ? "right-full mr-4 text-right" : "left-full ml-4",
+        state === "current" && "font-black sm:text-lg sm:leading-tight",
+        state === "locked" ? "text-ink-soft" : "group-hover:underline",
       )}
     >
       {lesson.title}
@@ -183,11 +196,10 @@ function PathNode({
 
   if (state === "locked") {
     return (
-      <span className="group relative" tabIndex={0} aria-label={labels.name}>
-        <span className={bubble} aria-hidden>
-          {content}
-        </span>
-        {tooltip}
+      <span className="relative flex">
+        {bubble}
+        {title}
+        <span className="sr-only">{labels.name}</span>
       </span>
     );
   }
@@ -197,7 +209,10 @@ function PathNode({
       {state === "current" && (
         <>
           {/* "Start" speech bubble */}
-          <span className="animate-float bg-ink absolute -top-12 z-10 rounded-xl px-3 py-1.5 text-sm font-black tracking-wide whitespace-nowrap text-white uppercase">
+          <span
+            aria-hidden
+            className="animate-float bg-ink pointer-events-none absolute -top-12 z-10 rounded-xl px-3 py-1.5 text-sm font-black tracking-wide whitespace-nowrap text-white uppercase"
+          >
             {labels.start}
             <span className="border-t-ink absolute top-full left-1/2 -translate-x-1/2 border-x-8 border-t-8 border-x-transparent" />
           </span>
@@ -206,11 +221,11 @@ function PathNode({
             className={cn("absolute -inset-3 animate-pulse rounded-full", style.ring)}
             aria-hidden
           />
-          {/* Nully cheering next to the current lesson */}
+          {/* Nully cheering on the other side of the current lesson */}
           <span
             className={cn(
               "absolute top-2 hidden sm:block",
-              mascotSide === "left" ? "right-full mr-6" : "left-full ml-6",
+              titleSide === "left" ? "left-full ml-6" : "right-full mr-6",
             )}
             aria-hidden
           >
@@ -222,10 +237,10 @@ function PathNode({
         href={`/learn/${lesson.id}`}
         id={state === "current" ? CURRENT_ID : undefined}
         aria-label={labels.name}
-        className={cn("group", bubble)}
+        className="group relative flex outline-none"
       >
-        <span aria-hidden>{content}</span>
-        {tooltip}
+        {bubble}
+        {title}
       </Link>
     </div>
   );
