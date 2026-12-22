@@ -73,7 +73,7 @@ async function LessonContent({ params }: Pick<PageProps<"/[locale]/learn/[lesson
 
   const taskCard = (
     <div className="border-sun-400 bg-sun-100 rounded-2xl border-2 p-4">
-      <h2 className="text-sun-600 mb-1 text-sm font-black tracking-wide uppercase">
+      <h2 className="text-sun-700 mb-1 text-sm font-black tracking-wide uppercase">
         🎯 {t("task")}
       </h2>
       <LessonMarkdown>{localize(exercise.instructions, locale)}</LessonMarkdown>

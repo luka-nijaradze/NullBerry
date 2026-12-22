@@ -225,7 +225,7 @@
   "Progress": {
     "saving": "Saving your progress…",
     "earned": "+{xp} XP saved · {total} XP total",
-    "streak": "{days, plural, one {# day} other {# days}} streak",
+    "streak": "{days}-day streak",
     "goalMet": "Daily goal reached!",
     "practice": "Practice round: you already completed this lesson, so there's no extra XP.",
     "notSaved": "All checks passed (+{xp} XP), but progress can't be saved yet: the server isn't fully set up.",

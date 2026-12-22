@@ -105,6 +105,8 @@ export function CodeEditor({ language, value, onChange, label, onBlockedPaste }:
       value={value}
       onChange={onChange}
       extensions={extensions}
+      // Same height before CodeMirror loads, so the page below does not jump.
+      className="min-h-[220px]"
       minHeight="220px"
       maxHeight="420px"
       basicSetup={{ foldGutter: false, highlightActiveLine: true, autocompletion: true }}

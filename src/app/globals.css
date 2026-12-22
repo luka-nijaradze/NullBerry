@@ -18,20 +18,23 @@
   --color-flame-300: #ffb36b;
   --color-flame-500: #ff7a1a;
   --color-flame-600: #ef6407;
-  --color-flame-700: #c24a00;
+  --color-flame-700: #ad4200;
 
   /* Sunny yellow: XP and rewards */
   --color-sun-100: #fff4cc;
   --color-sun-400: #ffc93c;
   --color-sun-600: #d99e00;
+  --color-sun-700: #8a6100; /* yellow for TEXT: readable on white and sun-100 */
 
   /* One colour per course section (plus a darker shade for chunky 3D edges) */
   --color-html: #ff6b4a;
   --color-html-dark: #d34528;
   --color-html-light: #ffe3dc;
+  --color-html-deep: #a83218;
   --color-css: #3ba7ff;
-  --color-css-dark: #1a7ed4;
+  --color-css-dark: #1973c4;
   --color-css-light: #dcefff;
+  --color-css-deep: #125d9e;
   --color-js: #ffc93c;
   --color-js-dark: #d99e00;
   --color-js-light: #fff4cc;
@@ -40,16 +43,18 @@
   --color-leaf: #3dd68c;
   --color-leaf-dark: #22a867;
   --color-leaf-light: #dcf8ea;
+  --color-leaf-deep: #187a49;
   --color-berry: #ff5c7a;
   --color-berry-dark: #d63a59;
   --color-berry-light: #ffe0e6;
+  --color-berry-deep: #b0233f;
 
   /* Nunito: rounded and friendly. Georgian letters fall back to Noto Sans Georgian. */
   --font-sans: var(--font-nunito), var(--font-georgian), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* Animations */
-  --animate-flicker: flicker 1.6s ease-in-out infinite;
+  --animate-flicker: flicker 2.4s ease-in-out infinite;
   --animate-float: float 3s ease-in-out infinite;
   --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-wiggle: wiggle 0.5s ease-in-out;
@@ -60,16 +65,17 @@
   --animate-rise: rise 1.6s ease-out both;
   --animate-burst: burst 0.9s ease-out both;
 
+  /* Nully's idle sway. Never scale x and y differently here: it turns the berry into an egg. */
   @keyframes flicker {
     0%,
     100% {
-      transform: scale(1, 1) skewX(0deg);
+      transform: translateY(0) rotate(0deg);
     }
     33% {
-      transform: scale(0.97, 1.04) skewX(-2deg);
+      transform: translateY(-2px) rotate(-2deg);
     }
     66% {
-      transform: scale(1.02, 0.98) skewX(2deg);
+      transform: translateY(0) rotate(2deg);
     }
   }
   @keyframes float {

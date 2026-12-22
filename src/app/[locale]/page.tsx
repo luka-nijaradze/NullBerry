@@ -157,10 +157,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Final call to action */}
-      <section className="bg-flame-500 relative flex flex-col items-center gap-5 overflow-hidden rounded-[2rem] px-6 py-12 text-center text-white shadow-[0_8px_0_var(--color-flame-700)]">
+      <section className="bg-flame-600 relative flex flex-col items-center gap-5 overflow-hidden rounded-[2rem] px-6 py-12 text-center text-white shadow-[0_8px_0_var(--color-flame-700)]">
         <BerryMascot mood="excited" size={88} />
         <h2 className="max-w-xl text-3xl font-black sm:text-4xl">{t("finalTitle")}</h2>
-        <p className="max-w-md text-lg font-bold text-white/90">{t("finalText")}</p>
+        <p className="max-w-md text-lg font-bold text-white">{t("finalText")}</p>
         <Suspense fallback={<FinalAction signedIn={false} />}>
           <FinalActionForUser />
         </Suspense>
@@ -239,7 +239,7 @@ function PathPreview({
     <div className="relative mx-auto flex w-full max-w-sm flex-col items-center">
       <div
         aria-hidden
-        className="border-line relative flex w-full flex-col items-center gap-5 rounded-[2rem] border-2 bg-white/80 px-6 pt-8 pb-32 shadow-[0_6px_0_var(--color-line)]"
+        className="border-line relative flex w-full flex-col items-center gap-5 rounded-[2rem] border-2 bg-white/80 px-6 pt-8 pb-40 shadow-[0_6px_0_var(--color-line)]"
       >
         <span className={cn(node, sectionStyles.html.node, "-translate-x-10")}>✓</span>
         <span className={cn(node, sectionStyles.html.node, "translate-x-6")}>✓</span>
@@ -290,7 +290,7 @@ function RewardShowcase({
         <li key={item.id}>
           <Card
             className={cn(
-              "flex flex-col items-center gap-2 p-4 text-center",
+              "flex h-full flex-col items-center justify-between gap-2 p-4 text-center",
               index % 2 === 0 ? "-rotate-2" : "rotate-2",
             )}
           >

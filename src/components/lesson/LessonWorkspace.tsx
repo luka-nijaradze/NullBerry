@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui";
 import { toOutcome, type CheckerPayload } from "@/lib/checker/protocol";
 import type { CheckOutcome } from "@/lib/checker/types";
@@ -39,6 +39,7 @@ export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: Lesson
   const [pasteBlocked, setPasteBlocked] = useState(false);
   const isChecking = checkRun !== null && outcome === null;
   const isJs = exercise.language === "js";
+  const resultsRef = useRef<HTMLDivElement>(null);
   // Stats bar + Nully (null when the page couldn't load the learner's progress).
   const session = useLessonSession();
   const setReaction = session?.setReaction;
@@ -108,6 +109,11 @@ export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: Lesson
     return () => clearTimeout(timer);
   }, [isChecking, showOutcome]);
 
+  // Bring the feedback on screen if it opened below the fold (it often does on phones).
+  useEffect(() => {
+    if (outcome) resultsRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [outcome]);
+
   return (
     <div className="flex flex-col gap-4">
       <Panel
@@ -147,7 +153,7 @@ export function LessonWorkspace({ lessonId, exercise, xp, nextLessonId }: Lesson
       </Button>
 
       {/* aria-live: screen readers announce the result when it appears */}
-      <div aria-live="polite">
+      <div ref={resultsRef} aria-live="polite" className="scroll-mt-20 scroll-mb-4">
         {outcome && (
           <CheckResults outcome={outcome} xp={xp} saved={saved} nextLessonId={nextLessonId} />
         )}

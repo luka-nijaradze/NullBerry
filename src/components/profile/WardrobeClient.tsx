@@ -102,7 +102,7 @@ export function WardrobeClient({
     let badgeClass: string;
     if (equipped) {
       badge = `✓ ${t("equipped")}`;
-      badgeClass = "bg-leaf text-white";
+      badgeClass = "bg-leaf-deep text-white";
     } else if (!unlocked) {
       badge = `🔒 ${t("unlocksAt", { level: item.level })}`;
       badgeClass = "bg-ink/10 text-ink-soft";
@@ -111,7 +111,7 @@ export function WardrobeClient({
       badgeClass = "text-ink-soft";
     } else if (affordable) {
       badge = t("buy", { price });
-      badgeClass = "border-sun-400 bg-sun-100 text-sun-600 border";
+      badgeClass = "border-sun-400 bg-sun-100 text-sun-700 border";
     } else {
       badge = t("needMore", { price });
       badgeClass = "bg-ink/10 text-ink-soft";
@@ -148,7 +148,7 @@ export function WardrobeClient({
     return (
       <section key={slot} className="flex flex-col gap-3">
         <h3 className="text-lg font-black">{t(`slots.${slot}`)}</h3>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {getCosmeticsBySlot(slot).map(renderItem)}
         </ul>
       </section>
@@ -156,37 +156,41 @@ export function WardrobeClient({
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      {/* Only the preview sticks while scrolling; the header keeps showing the coin balance. */}
-      <div className="lg:sticky lg:top-20 lg:z-10">
+    <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
+      {/* The preview and coins stay beside the shop while scrolling on wide screens. */}
+      <div className="flex flex-col gap-4 lg:sticky lg:top-24">
         <ProfileCard
+          stackedOnLarge
           displayName={displayName}
           loadout={shop.loadout}
           locale={locale}
           levelLabel={t("level", { level })}
           className={cn(isPending && "opacity-90")}
         />
-      </div>
-      <div className="border-sun-400 bg-sun-100 -mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border-2 px-4 py-2">
-        <span className="text-xl font-black tabular-nums">
-          🪙 {tCoins("balance", { coins: shop.coins })}
-        </span>
-        <span className="text-ink-soft text-sm font-bold">{t("coinsHint")}</span>
+        <div className="border-sun-400 bg-sun-100 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border-2 px-4 py-2">
+          <span className="text-xl font-black tabular-nums">
+            🪙 {tCoins("balance", { coins: shop.coins })}
+          </span>
+          <span className="text-ink-soft text-sm font-bold">{t("coinsHint")}</span>
+        </div>
+        <div aria-live="polite">
+          {error && (
+            <p className="border-berry bg-berry-light rounded-2xl border-2 p-3 font-bold">
+              {error}
+            </p>
+          )}
+        </div>
       </div>
 
-      <div aria-live="polite">
-        {error && (
-          <p className="border-berry bg-berry-light rounded-2xl border-2 p-3 font-bold">{error}</p>
-        )}
-      </div>
-
-      <div className="flex flex-col gap-6">
-        <h2 className="text-2xl font-black">🫐 {t("characterTitle")}</h2>
-        {CHARACTER_SLOTS.map(renderSlot)}
-      </div>
-      <div className="flex flex-col gap-6">
-        <h2 className="text-2xl font-black">🪪 {t("profileTitle")}</h2>
-        {PROFILE_SLOTS.map(renderSlot)}
+      <div className="flex min-w-0 flex-col gap-10">
+        <div className="flex flex-col gap-6">
+          <h2 className="text-2xl font-black">🫐 {t("characterTitle")}</h2>
+          {CHARACTER_SLOTS.map(renderSlot)}
+        </div>
+        <div className="flex flex-col gap-6">
+          <h2 className="text-2xl font-black">🪪 {t("profileTitle")}</h2>
+          {PROFILE_SLOTS.map(renderSlot)}
+        </div>
       </div>
     </div>
   );

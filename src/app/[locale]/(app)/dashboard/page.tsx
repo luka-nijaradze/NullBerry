@@ -103,7 +103,7 @@ async function DashboardContent({ params }: Pick<PageProps<"/[locale]/dashboard"
             <div className="flex justify-between text-sm font-extrabold">
               <span>
                 ⭐ {t("level", { level: level.level })}{" "}
-                <span className="text-sun-600 ml-1">🪙 {progress.coins}</span>
+                <span className="text-sun-700 ml-1">🪙 {progress.coins}</span>
               </span>
               <span className="text-ink-soft">
                 {level.xpIntoLevel} / {level.xpForThisLevel} XP
@@ -213,10 +213,19 @@ function StatTile({
   dim?: boolean;
 }) {
   return (
-    <Card className="flex flex-col items-center gap-1 p-3 text-center lg:items-start lg:p-5 lg:text-left">
-      <p className="text-ink-soft text-xs font-black tracking-wide uppercase">{label}</p>
-      <p className={cn("text-2xl font-black lg:text-3xl", dim && "opacity-60")}>
-        {icon} {value}
+    <Card className="flex flex-col items-center gap-1 px-1.5 py-3 text-center lg:items-start lg:p-5 lg:text-left">
+      {/* On phones the label goes last, so the numbers line up even when a label wraps. */}
+      <p className="text-ink-soft order-last text-[0.7rem] leading-tight font-black uppercase lg:order-none lg:text-xs lg:tracking-wide">
+        {label}
+      </p>
+      <p
+        className={cn(
+          "flex flex-col items-center text-xl font-black whitespace-nowrap tabular-nums lg:flex-row lg:gap-2 lg:text-3xl",
+          dim && "opacity-60",
+        )}
+      >
+        <span aria-hidden>{icon}</span>
+        {value}
       </p>
       {bar !== undefined && (
         <ProgressBar value={bar} label={label} tone="leaf" className="hidden h-3 lg:block" />

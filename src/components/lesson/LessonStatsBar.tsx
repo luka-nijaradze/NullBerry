@@ -52,7 +52,7 @@ export function LessonStatsBar({ loadout }: { loadout: Loadout }) {
           />
         </div>
         {lastGain && lastGain.xp > 0 && (
-          <Pop key={`xp-${lastGain.id}`} className="bg-sun-100 text-sun-600 -top-3 right-0">
+          <Pop key={`xp-${lastGain.id}`} className="bg-sun-100 text-sun-700 -top-3 right-0">
             {t("xp", { xp: lastGain.xp })}
           </Pop>
         )}
@@ -100,7 +100,7 @@ export function LessonStatsBar({ loadout }: { loadout: Loadout }) {
           <span aria-hidden>{coins}</span>
           <span className="sr-only">{tCoins("balance", { coins: stats.coins })}</span>
           {lastGain && lastGain.coins > 0 && (
-            <Pop key={`coins-${lastGain.id}`} className="bg-sun-100 text-sun-600 -top-6 right-0">
+            <Pop key={`coins-${lastGain.id}`} className="bg-sun-100 text-sun-700 -top-6 right-0">
               {tCoins("gain", { coins: lastGain.coins })}
             </Pop>
           )}

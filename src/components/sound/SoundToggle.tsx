@@ -32,7 +32,9 @@ export function SoundToggle() {
       className={buttonStyles({
         variant: "secondary",
         size: "sm",
-        className: "w-9 shrink-0 rounded-full! px-0!",
+        // The edge is an inset shadow, like the path bubbles, so the button stays a circle.
+        className:
+          "h-9 w-9 shrink-0 rounded-full px-0 shadow-[inset_0_-3px_0_var(--color-line)] active:translate-y-0.5",
       })}
     >
       <SpeakerIcon muted={!enabled} />

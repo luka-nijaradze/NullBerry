@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import type { Database } from "./database.types";
 import { getSupabaseEnv } from "./env";
@@ -12,6 +13,9 @@ import { getSupabaseEnv } from "./env";
 export async function createClient() {
   const { url, publishableKey } = getSupabaseEnv();
   const cookieStore = await cookies();
+  // Supabase reads the clock (is the session expired?), which must never be prerendered.
+  // cookies() alone doesn't guarantee that: with partialPrefetching it resolves in prefetches.
+  await io();
 
   return createServerClient<Database>(url, publishableKey, {
     cookies: {

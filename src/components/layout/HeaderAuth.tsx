@@ -63,8 +63,27 @@ export async function HeaderAuth() {
       )}
       <form action={signOut}>
         <input type="hidden" name="locale" value={locale} />
-        <button type="submit" className={buttonStyles({ variant: "secondary", size: "sm" })}>
-          {t("logout")}
+        {/* Just the icon on phones: long translations don't fit in the header there. */}
+        <button
+          type="submit"
+          title={t("logout")}
+          className={buttonStyles({ variant: "secondary", size: "sm", className: "max-sm:px-2" })}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            aria-hidden
+            className="sm:hidden"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H10" />
+          </svg>
+          <span className="max-sm:sr-only">{t("logout")}</span>
         </button>
       </form>
     </div>
